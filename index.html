@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#100B19">
+    <meta name="google" content="notranslate">
 
     <meta name="description"
         content="Projeto independente para reunir referências, links e informações sobre Becky Armstrong e sua passagem pelo Brasil.">
@@ -190,6 +191,32 @@
 
         nav a:hover {
             color: var(--amarelo);
+        }
+
+        .language-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            color: var(--texto);
+            font-size: 11px;
+        }
+
+        .language-option {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--texto);
+            padding: 7px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .language-option.active {
+            color: var(--amarelo-claro);
+            border-color: var(--borda);
+            background: rgba(117,68,154,.18);
         }
 
         .menu-button {
@@ -381,7 +408,7 @@
         }
 
         .unspoken-module-body {
-            padding: 22px;
+            padding: 16px 18px;
         }
 
         .unspoken-module-heading {
@@ -389,15 +416,24 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 14px;
+            margin: 0 2px 10px;
             color: var(--amarelo);
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.5px;
         }
 
+        .spotify-player-large {
+            width: 100%;
+            margin: 0;
+            line-height: 0;
+        }
+
         .spotify-player-large iframe {
+            display: block;
+            width: 100%;
             height: 352px;
+            margin: 0;
         }
 
         .unspoken-video-body {
@@ -549,6 +585,41 @@
             margin: 0 auto !important;
             min-width: 0 !important;
             max-width: 100% !important;
+        }
+
+
+        /* VÍDEO DO PRIMEIRO LIVE SHOW NA ABERTURA */
+        .hero-live-highlight {
+            margin: 26px 0 30px;
+            padding: 15px;
+            max-width: 510px;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(117,68,154,.18), rgba(25,18,36,.78));
+            box-shadow: 0 14px 34px rgba(0,0,0,.18);
+        }
+        .hero-live-heading {
+            color: var(--amarelo);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 2px 10px;
+        }
+        .hero-live-post { min-width: 0; overflow: hidden; }
+        .hero-live-post .twitter-tweet {
+            margin: 0 auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .hero-live-credit {
+            margin-top: 8px;
+            color: var(--texto);
+            font-size: 10px;
+            text-align: right;
+        }
+        .hero-live-credit a { color: var(--amarelo-claro); }
+        @media (max-width: 760px) {
+            .hero-live-highlight { margin: 22px 0 26px; padding: 12px; }
         }
 
         .project-fallback {
@@ -809,6 +880,16 @@
         .info-card p {
             color: var(--texto);
             font-size: 13px;
+        }
+
+        .info-card .project-link {
+            display: inline-block;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .info-card p {
+            line-height: 1.65;
         }
 
         .coming-soon {
@@ -1187,6 +1268,12 @@
                 <a href="#novidades">NOVIDADES</a>
             </nav>
 
+            <div class="language-switch" aria-label="Choose language">
+                <button type="button" class="language-option active" data-language="pt" aria-pressed="true">🇧🇷 PT</button>
+                <span aria-hidden="true">|</span>
+                <button type="button" class="language-option" data-language="en" aria-pressed="false">🇬🇧 EN</button>
+            </div>
+
         </div>
     </header>
 
@@ -1219,6 +1306,17 @@
                         sobre Becky Armstrong e sua passagem pelo Brasil,
                         incluindo o show, música, projetos de fãs e links úteis.
                     </p>
+
+                    <!-- DESTAQUE TEMPORÁRIO PARA TESTE LOCAL: VÍDEO DO PRIMEIRO LIVE SHOW -->
+                    <div class="hero-live-highlight" id="primeiro-live">
+                        <p class="hero-live-heading">LIVE SHOW</p>
+                        <div class="hero-live-post">
+                            <blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true">
+                                <a href="https://x.com/ckrotokki_2/status/2130004934154428486">Ver publicação no X</a>
+                            </blockquote>
+                        </div>
+                        <p class="hero-live-credit">Edit original: <a href="https://x.com/ckrotokki_2" target="_blank" rel="noopener noreferrer">@ckrotokki_2</a></p>
+                    </div>
 
                     <div class="event-details">
 
@@ -1624,91 +1722,111 @@
         </section>
 
         <!-- GUIA DO SHOW -->
-
         <section class="section show" id="show">
-
             <div class="container">
-
                 <p class="section-tag">PLANEJE SUA EXPERIÊNCIA</p>
-
-                <h2 class="section-title">
-                    Guia do <span class="pink">show</span>
-                </h2>
-
+                <h2 class="section-title">Guia do <span class="pink">show</span></h2>
                 <p class="section-description">
-                    Reuniremos aqui as informações necessárias
-                    para você se organizar e aproveitar o evento
-                    com tranquilidade.
+                    Um guia prático para quem vai ao show em São Paulo — especialmente
+                    para quem vem de outra cidade. Confira as informações oficiais e
+                    planeje seu deslocamento com antecedência.
                 </p>
 
                 <div class="info-grid">
-
                     <article class="info-card">
                         <div class="info-icon">📅</div>
                         <h3>Data e local</h3>
                         <p>
                             <strong>Domingo, 24 de janeiro de 2027</strong><br>
-                            Abertura do show: 20h<br>
+                            Início do show: <strong>20h</strong><br>
                             Teatro Renault<br>
                             Avenida Brigadeiro Luís Antônio, 411 — República,
-                            São Paulo - SP.
+                            São Paulo - SP, CEP 01317-000.<br><br>
+                            Os lugares são numerados. Consulte a página do evento
+                            para comunicados e eventuais atualizações.
                         </p>
-                        <a class="project-link"
-                            href="https://www.pixelticket.com.br/eventos/33657/rebecca"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            CONFERIR INFORMAÇÕES NA PIXELTICKET ↗
-                        </a>
+                        <a class="project-link" href="https://www.pixelticket.com.br/eventos/33657/rebecca" target="_blank" rel="noopener noreferrer">DETALHES OFICIAIS NA PIXELTICKET ↗</a>
                     </article>
 
                     <article class="info-card">
                         <div class="info-icon">🎟️</div>
                         <h3>Ingressos</h3>
-                        <p>Compra oficial, setores, benefícios e orientações.</p>
-                        <a class="project-link"
-                            href="https://pixelticket.com.br/eventos/33657/rebecca/ingressos"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            COMPRAR NA PIXELTICKET ↗
-                        </a>
+                        <p>
+                            A venda é feita pela PixelTicket. A página apresenta setores,
+                            assentos e benefícios. Gold, Silver e Bronze têm benefícios
+                            próprios; os add-ons são vendidos separadamente e não
+                            substituem o ingresso do show. Confira as regras de meia-entrada
+                            e a disponibilidade antes de pagar.
+                        </p>
+                        <a class="project-link" href="https://pixelticket.com.br/eventos/33657/rebecca/ingressos" target="_blank" rel="noopener noreferrer">ESCOLHER INGRESSO ↗</a>
                     </article>
 
                     <article class="info-card">
                         <div class="info-icon">🚇</div>
                         <h3>Como chegar</h3>
-                        <p>Transporte público, aplicativos e orientações de acesso.</p>
-                        <span class="coming-soon">Guia em construção</span>
+                        <p>
+                            O teatro fica na região central. É possível consultar trajetos
+                            de metrô e ônibus; estações como São Joaquim e Anhangabaú
+                            aparecem como opções nas rotas da região. O caminho e o tempo
+                            a pé variam conforme a saída escolhida. De carro ou aplicativo,
+                            combine o ponto de embarque/desembarque e considere o trânsito.
+                        </p>
+                        <a class="project-link" href="https://www.google.com/maps/dir/?api=1&destination=Teatro+Renault,+Avenida+Brigadeiro+Luis+Antonio+411,+Sao+Paulo" target="_blank" rel="noopener noreferrer">TRAÇAR ROTA ATÉ O TEATRO ↗</a><br>
+                        <a class="project-link" href="https://www.metro.sp.gov.br/" target="_blank" rel="noopener noreferrer">SITE OFICIAL DO METRÔ ↗</a>
                     </article>
 
                     <article class="info-card">
                         <div class="info-icon">✈️</div>
                         <h3>Vindo de outros estados?</h3>
-                        <p>Aeroportos, rodoviárias e deslocamento até São Paulo.</p>
-                        <span class="coming-soon">Guia em construção</span>
+                        <p>
+                            <strong>De avião:</strong> São Paulo é atendida por Guarulhos (GRU)
+                            e Congonhas (CGH). Compare o aeroporto, o preço da passagem e
+                            o custo do deslocamento até a hospedagem/teatro.<br><br>
+                            <strong>De ônibus:</strong> os terminais Tietê e Barra Funda têm
+                            integração com o transporte sobre trilhos. Planeje a conexão
+                            até a região central.
+                        </p>
+                        <a class="project-link" href="https://www.gru.com.br/pt/passageiro/como-chegar-sair/onibus/" target="_blank" rel="noopener noreferrer">ÔNIBUS E TRANSPORTE — GRU ↗</a><br>
+                        <a class="project-link" href="https://www.aenabrasil.com.br/pt/aeroportos/aeroporto-de-congonhas/como-chegar.html" target="_blank" rel="noopener noreferrer">COMO CHEGAR — CONGONHAS ↗</a>
                     </article>
 
                     <article class="info-card">
                         <div class="info-icon">🏨</div>
                         <h3>Onde ficar</h3>
-                        <p>Regiões, hospedagem e dicas para organizar sua estadia.</p>
-                        <span class="coming-soon">Guia em construção</span>
+                        <p>
+                            Para facilitar o deslocamento, pesquise hospedagens na República,
+                            Bela Vista, Liberdade e região da Avenida Paulista. Compare a
+                            distância real até o Teatro Renault, avaliações recentes,
+                            política de cancelamento, horário de check-in e acesso ao metrô.
+                            Não escolha apenas pelo menor preço ou pela distância indicada.
+                        </p>
+                        <a class="project-link" href="https://www.booking.com/searchresults.pt-br.html?ss=Teatro+Renault%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">PESQUISAR HOSPEDAGEM NA REGIÃO ↗</a>
                     </article>
 
                     <article class="info-card">
                         <div class="info-icon">💜</div>
                         <h3>Dicas para os fãs</h3>
-                        <p>Informações úteis para se preparar e aproveitar o evento.</p>
-                        <span class="coming-soon">Novidades em breve</span>
+                        <p>
+                            • Salve o ingresso no celular e leve um documento com foto.<br>
+                            • Se usar meia-entrada, confira qual comprovante deve apresentar.<br>
+                            • Acompanhe a GIG Music para horários de soundcheck, foto e hi-bye.<br>
+                            • Confira com a organização as regras para bolsas, câmeras,
+                            presentes e entrada antes de viajar.<br>
+                            • Planeje a volta, principalmente se depender do transporte público.
+                        </p>
+                        <a class="project-link" href="https://www.instagram.com/gigmusicoficial/" target="_blank" rel="noopener noreferrer">ACOMPANHAR A GIG MUSIC ↗</a>
                     </article>
-
                 </div>
-
+                <p class="news-disclaimer">
+                    Este guia é independente e reúne orientações iniciais. Horários de transporte,
+                    rotas, regras de acesso, benefícios e disponibilidade podem mudar. Confirme
+                    os detalhes com a PixelTicket, a GIG Music e os operadores oficiais perto da data.
+                </p>
             </div>
-
         </section>
 
 
-        <!-- NOTÍCIAS E MATÉRIAS -->
+                <!-- NOTÍCIAS E MATÉRIAS -->
         <section class="section news" id="novidades">
             <div class="container">
                 <p class="section-tag">NA IMPRENSA</p>
@@ -1716,9 +1834,9 @@
                     Becky em <span class="pink">destaque.</span>
                 </h2>
                 <p class="section-description">
-                    Matérias e notícias encontradas em veículos de comunicação.
-                    A lista é carregada automaticamente a partir de uma busca do Google Notícias;
-                    abra cada publicação para ler o conteúdo no site de origem.
+                    Notícias e entrevistas sobre Becky Armstrong em veículos de imprensa.
+                    A busca prioriza publicações que mencionam o nome completo da artista,
+                    filtra títulos que não parecem ser sobre ela e mostra as mais recentes primeiro.
                 </p>
 
                 <div class="news-toolbar">
@@ -1739,9 +1857,11 @@
                 </div>
 
                 <p class="news-disclaimer">
-                    A seleção depende dos resultados indexados pelo Google Notícias e do serviço
-                    externo de leitura RSS. Nem toda publicação será exibida; confira sempre
-                    a matéria original, a data e o veículo responsável.
+                    A busca é atualizada quando a página é aberta ou quando você toca em atualizar;
+                    não é uma transmissão em tempo real. A seleção depende da indexação do Google
+                    Notícias e do serviço RSS externo. Confira sempre a matéria original, a data
+                    e o veículo responsável. Publicações de fãs e posts de redes sociais não são
+                    tratados como matérias jornalísticas.
                 </p>
 
                 <a
@@ -1837,65 +1957,96 @@
 
 
 
-        // NOTÍCIAS: busca RSS do Google Notícias por meio do serviço RSS2JSON.
+        // NOTÍCIAS: dois feeds (Brasil + internacional), filtro por nome no título e ordem mais recente primeiro.
         const newsGrid = document.getElementById("newsGrid");
         const newsStatus = document.getElementById("newsStatus");
         const refreshNewsButton = document.getElementById("refreshNews");
 
+        const trustedSources = [
+            "globo.com", "g1.globo.com", "abs-cbn.com", "billboardphilippines.com",
+            "harpersbazaar.com.sg", "tatlerasia.com", "bangkokpost.com",
+            "thestandard.co", "variety.com", "vogue.com.tw", "elle.com.sg"
+        ];
+
         const newsSearchTerms =
             '"Becky Armstrong" OR "Rebecca Armstrong" ' +
-            '(site:billboardphilippines.com OR site:abs-cbn.com OR site:standard.co.th ' +
-            'OR site:tatlerasia.com OR site:harpersbazaar.com.sg OR site:elle.com.sg ' +
-            'OR site:variety.com OR site:vogue.com.tw)';
+            '(site:globo.com OR site:g1.globo.com OR site:abs-cbn.com ' +
+            'OR site:billboardphilippines.com OR site:harpersbazaar.com.sg ' +
+            'OR site:tatlerasia.com OR site:bangkokpost.com OR site:thestandard.co ' +
+            'OR site:variety.com OR site:vogue.com.tw OR site:elle.com.sg)';
 
-        const googleNewsFeed =
-            "https://news.google.com/rss/search?q=" +
-            encodeURIComponent(newsSearchTerms) +
-            "&hl=en-US&gl=US&ceid=US:en";
+        const newsFeeds = [
+            "https://news.google.com/rss/search?q=" + encodeURIComponent(newsSearchTerms) + "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+            "https://news.google.com/rss/search?q=" + encodeURIComponent(newsSearchTerms) + "&hl=en-US&gl=US&ceid=US:en"
+        ];
 
         function formatNewsDate(dateString) {
             const date = new Date(dateString);
             if (Number.isNaN(date.getTime())) return "Data não informada";
             return date.toLocaleDateString("pt-BR", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric"
+                day: "2-digit", month: "short", year: "numeric"
             });
         }
 
+        function isAboutBecky(item) {
+            const title = (item.title || "").toLowerCase();
+            return title.includes("becky armstrong") || title.includes("rebecca armstrong");
+        }
+
+        function isTrustedResult(item) {
+            const author = (item.author || "").toLowerCase();
+            const title = (item.title || "").toLowerCase();
+            const link = (item.link || "").toLowerCase();
+            return trustedSources.some(function (domain) {
+                return author.includes(domain) || title.includes(domain) || link.includes(domain);
+            }) || link.includes("news.google.com");
+        }
+
         async function loadNews() {
-            newsStatus.textContent = "Buscando matérias recentes…";
+            newsStatus.textContent = "Buscando notícias recentes…";
             refreshNewsButton.disabled = true;
             refreshNewsButton.textContent = "CARREGANDO…";
 
             try {
-                const apiUrl =
-                    "https://api.rss2json.com/v1/api.json?rss_url=" +
-                    encodeURIComponent(googleNewsFeed);
+                const results = await Promise.allSettled(newsFeeds.map(function (feed) {
+                    const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed);
+                    return fetch(apiUrl).then(function (response) {
+                        if (!response.ok) throw new Error("Falha ao consultar feed");
+                        return response.json();
+                    });
+                }));
 
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error("Não foi possível consultar o feed.");
+                let items = [];
+                results.forEach(function (result) {
+                    if (result.status === "fulfilled" && result.value.status === "ok" && Array.isArray(result.value.items)) {
+                        items = items.concat(result.value.items);
+                    }
+                });
 
-                const data = await response.json();
-                if (data.status !== "ok" || !Array.isArray(data.items)) {
-                    throw new Error("O feed não retornou matérias.");
-                }
+                const seen = new Set();
+                items = items.filter(function (item) {
+                    if (!isAboutBecky(item) || !isTrustedResult(item)) return false;
+                    const key = (item.title || "").toLowerCase().trim();
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                });
 
-                const items = data.items.slice(0, 6);
+                items.sort(function (a, b) {
+                    return new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime();
+                });
+                items = items.slice(0, 9);
 
-                if (items.length === 0) {
-                    throw new Error("Nenhuma matéria encontrada neste momento.");
-                }
+                if (items.length === 0) throw new Error("Nenhuma matéria qualificada encontrada agora.");
 
                 newsGrid.innerHTML = "";
-
                 items.forEach(function (item) {
                     const card = document.createElement("article");
                     card.className = "news-card";
 
                     const category = document.createElement("span");
                     category.className = "news-category";
-                    category.textContent = "NA IMPRENSA";
+                    category.textContent = "IMPRENSA · MAIS RECENTE";
 
                     const title = document.createElement("h3");
                     title.textContent = item.title || "Abrir matéria";
@@ -1919,33 +2070,24 @@
                     newsGrid.appendChild(card);
                 });
 
-                newsStatus.textContent =
-                    "Resultados encontrados · " + items.length + " matérias";
+                newsStatus.textContent = items.length + " matérias verificadas pelo título · mais recentes primeiro";
             } catch (error) {
                 newsGrid.innerHTML = "";
                 const card = document.createElement("article");
                 card.className = "news-card";
-
                 const title = document.createElement("h3");
-                title.textContent = "Não foi possível carregar as matérias agora.";
-
+                title.textContent = "Não foi possível carregar matérias qualificadas agora.";
                 const message = document.createElement("p");
-                message.textContent =
-                    "Você ainda pode consultar as publicações diretamente no Google Notícias.";
-
+                message.textContent = "Tente atualizar novamente ou consulte a busca diretamente nos veículos e no Google Notícias.";
                 const link = document.createElement("a");
                 link.className = "project-link";
-                link.href =
-                    "https://news.google.com/search?q=" +
-                    encodeURIComponent(newsSearchTerms) +
-                    "&hl=en-US&gl=US&ceid=US:en";
+                link.href = "https://news.google.com/search?q=" + encodeURIComponent('"Becky Armstrong" OR "Rebecca Armstrong"') + "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
-                link.textContent = "ABRIR GOOGLE NOTÍCIAS ↗";
-
+                link.textContent = "BUSCAR BECKY ARMSTRONG ↗";
                 card.append(title, message, link);
                 newsGrid.appendChild(card);
-                newsStatus.textContent = "Feed temporariamente indisponível.";
+                newsStatus.textContent = "Feed externo indisponível ou sem resultados qualificados.";
             } finally {
                 refreshNewsButton.disabled = false;
                 refreshNewsButton.textContent = "ATUALIZAR NOTÍCIAS ↻";
@@ -1980,6 +2122,141 @@
             });
 
         });
+
+
+        // IDIOMAS: português como padrão e inglês opcional.
+        // A tradução é local, sem serviços externos ou consumo adicional de dados.
+        const languageButtons = document.querySelectorAll(".language-option");
+        const originalLanguage = document.documentElement.lang || "pt-BR";
+
+        const translations = {
+            "LIVE SHOW": "LIVE SHOW",
+            "Um registro em vídeo de um momento marcante da trajetória musical da Becky. Este destaque está em teste e incorpora a publicação original da criadora do edit.": "A video record of a special moment in Becky's musical journey. This feature is being tested and embeds the original post by the edit creator.",
+            "Ver publicação no X": "View post on X",
+            "Edit original:": "Original edit:",
+            "publicação incorporada do X": "post embedded from X",
+            "O PROJETO": "ABOUT THE PROJECT",
+            "CANAIS OFICIAIS": "OFFICIAL CHANNELS",
+            "GUIA DO SHOW": "SHOW GUIDE",
+            "PROJETOS DE FÃS": "FAN PROJECTS",
+            "NOVIDADES": "LATEST NEWS",
+            "BECKY": "BECKY",
+            "NO": "IN",
+            "BRASIL.": "BRAZIL.",
+            "INDEPENDENT FAN PROJECT · BRASIL": "INDEPENDENT FAN PROJECT · BRAZIL",
+            "Um espaço independente para reunir e organizar informações sobre Becky Armstrong e sua passagem pelo Brasil, incluindo o show, música, projetos de fãs e links úteis.": "An independent space to gather and organize information about Becky Armstrong and her visit to Brazil, including the show, music, fan projects and useful links.",
+            "DATA": "DATE",
+            "HORÁRIO": "TIME",
+            "LOCAL": "VENUE",
+            "CIDADE": "CITY",
+            "Domingo, 24 de janeiro de 2027": "Sunday, January 24, 2027",
+            "20h": "8:00 PM",
+            "São Paulo, Brasil": "São Paulo, Brazil",
+            "🎟 COMPRE SEU INGRESSO": "🎟 BUY TICKETS",
+            "CONHEÇA O GUIA": "EXPLORE THE GUIDE",
+            "Compra diretamente na plataforma oficial PixelTicket.": "Tickets are sold through the official PixelTicket platform.",
+            "OUÇA O EP": "LISTEN TO THE EP",
+            "HERE RIGHT NOW": "HERE RIGHT NOW",
+            "ASSISTIR NO CANAL DA WILD ↗": "WATCH ON WILD'S CHANNEL ↗",
+            "MÚSICA · REBECCA ARMSTRONG": "MUSIC · REBECCA ARMSTRONG",
+            "Entre no universo": "Explore the",
+            "primeiro EP de Rebecca Armstrong": "Rebecca Armstrong's debut EP",
+            "PLANEJE SUA EXPERIÊNCIA": "PLAN YOUR EXPERIENCE",
+            "Guia do": "The",
+            "show": "Show Guide",
+            "Um guia prático para quem vai ao show em São Paulo — especialmente para quem vem de outra cidade. Confira as informações oficiais e planeje seu deslocamento com antecedência.": "A practical guide for anyone attending the show in São Paulo — especially visitors travelling from other cities. Check official information and plan your journey ahead of time.",
+            "Data e local": "Date & venue",
+            "Domingo, 24 de janeiro de 2027": "Sunday, January 24, 2027",
+            "Início do show:": "Show starts:",
+            "Teatro Renault": "Teatro Renault",
+            "Os lugares são numerados. Consulte a página do evento para comunicados e eventuais atualizações.": "Seats are numbered. Check the event page for announcements and updates.",
+            "DETALHES OFICIAIS NA PIXELTICKET ↗": "OFFICIAL DETAILS ON PIXELTICKET ↗",
+            "Ingressos": "Tickets",
+            "A venda é feita pela PixelTicket. A página apresenta setores, assentos e benefícios. Gold, Silver e Bronze têm benefícios próprios; os add-ons são vendidos separadamente e não substituem o ingresso do show. Confira as regras de meia-entrada e a disponibilidade antes de pagar.": "Tickets are sold through PixelTicket. The page lists sections, seats and benefits. Gold, Silver and Bronze have their own benefits; add-ons are sold separately and do not replace the show ticket. Check eligibility for discounts and availability before purchasing.",
+            "ESCOLHER INGRESSO ↗": "CHOOSE TICKETS ↗",
+            "Como chegar": "Getting there",
+            "O teatro fica na região central. É possível consultar trajetos de metrô e ônibus; estações como São Joaquim e Anhangabaú aparecem como opções nas rotas da região. O caminho e o tempo a pé variam conforme a saída escolhida. De carro ou aplicativo, combine o ponto de embarque/desembarque e considere o trânsito.": "The theatre is in the city centre. You can check subway and bus routes; stations such as São Joaquim and Anhangabaú may appear as options in the area. Walking routes and times vary depending on the exit you choose. If travelling by car or ride-hailing service, agree on a pick-up/drop-off point and allow for traffic.",
+            "TRAÇAR ROTA ATÉ O TEATRO ↗": "GET DIRECTIONS TO THE THEATRE ↗",
+            "SITE OFICIAL DO METRÔ ↗": "OFFICIAL METRO WEBSITE ↗",
+            "Vindo de outros estados?": "Travelling from elsewhere?",
+            "De avião:": "By air:",
+            "São Paulo é atendida por Guarulhos (GRU) e Congonhas (CGH). Compare o aeroporto, o preço da passagem e o custo do deslocamento até a hospedagem/teatro.": "São Paulo is served by Guarulhos (GRU) and Congonhas (CGH) airports. Compare flight prices and the cost of travelling from the airport to your accommodation or the theatre.",
+            "De ônibus:": "By bus:",
+            "os terminais Tietê e Barra Funda têm integração com o transporte sobre trilhos. Planeje a conexão até a região central.": "Tietê and Barra Funda bus terminals connect with the rail network. Plan your onward journey to the city centre.",
+            "ÔNIBUS E TRANSPORTE — GRU ↗": "BUSES & TRANSPORT — GRU ↗",
+            "COMO CHEGAR — CONGONHAS ↗": "GETTING THERE — CONGONHAS ↗",
+            "Onde ficar": "Where to stay",
+            "Para facilitar o deslocamento, pesquise hospedagens na República, Bela Vista, Liberdade e região da Avenida Paulista. Compare a distância real até o Teatro Renault, avaliações recentes, política de cancelamento, horário de check-in e acesso ao metrô. Não escolha apenas pelo menor preço ou pela distância indicada.": "For easier travel, look for accommodation in República, Bela Vista, Liberdade or near Avenida Paulista. Compare the actual distance to Teatro Renault, recent reviews, cancellation policies, check-in times and subway access. Don't choose based only on the lowest price or the listed distance.",
+            "PESQUISAR HOSPEDAGEM NA REGIÃO ↗": "SEARCH FOR ACCOMMODATION NEARBY ↗",
+            "Dicas para os fãs": "Fan tips",
+            "Salve o ingresso no celular e leve um documento com foto.": "Save your ticket on your phone and bring a photo ID.",
+            "Se usar meia-entrada, confira qual comprovante deve apresentar.": "If using a discounted ticket, check which proof you must present.",
+            "Acompanhe a GIG Music para horários de soundcheck, foto e hi-bye.": "Follow GIG Music for soundcheck, photo and hi-bye schedules.",
+            "Confira com a organização as regras para bolsas, câmeras, presentes e entrada antes de viajar.": "Before travelling, check the organizer's rules for bags, cameras, gifts and entry.",
+            "Planeje a volta, principalmente se depender do transporte público.": "Plan your return journey, especially if relying on public transport.",
+            "ACOMPANHAR A GIG MUSIC ↗": "FOLLOW GIG MUSIC ↗",
+            "Este guia é independente e reúne orientações iniciais. Horários de transporte, rotas, regras de acesso, benefícios e disponibilidade podem mudar. Confirme os detalhes com a PixelTicket, a GIG Music e os operadores oficiais perto da data.": "This is an independent guide with preliminary information. Transport schedules, routes, entry rules, benefits and availability may change. Confirm details with PixelTicket, GIG Music and official operators closer to the event.",
+            "NA IMPRENSA": "IN THE PRESS",
+            "Becky em": "Becky in the",
+            "destaque.": "spotlight.",
+            "Notícias e entrevistas sobre Becky Armstrong em veículos de imprensa. A busca prioriza publicações que mencionam o nome completo da artista, filtra títulos que não parecem ser sobre ela e mostra as mais recentes primeiro.": "News stories and interviews about Becky Armstrong from media outlets. The search prioritizes articles mentioning the artist's full name, filters titles that do not appear to be about her, and displays the newest first.",
+            "ATUALIZAR NOTÍCIAS ↻": "REFRESH NEWS ↻",
+            "Preparando as notícias…": "Preparing news…",
+            "Buscando notícias recentes…": "Searching for recent news…",
+            "NOTÍCIAS": "NEWS",
+            "VER RESULTADOS NO GOOGLE NOTÍCIAS ↗": "VIEW RESULTS ON GOOGLE NEWS ↗",
+            "Idealizado e desenvolvido por": "Created and developed by",
+            "Projeto independente criado por fãs. Não possui vínculo oficial com Becky Armstrong, sua equipe, produtores, local do evento ou plataforma de venda de ingressos. Todos os direitos de imagens, marcas e conteúdos pertencem aos seus respectivos proprietários.": "An independent fan project. Not officially affiliated with Becky Armstrong, her team, producers, the event venue or the ticketing platform. All image, trademark and content rights belong to their respective owners."
+        };
+
+        // Guarda os textos originais para alternar de idioma sem recarregar a página.
+        const languageTextNodes = [];
+        const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = textWalker.nextNode())) {
+            const value = textNode.nodeValue;
+            const trimmed = value.trim().replace(/\s+/g, " ");
+            if (trimmed && translations[trimmed]) {
+                languageTextNodes.push({
+                    node: textNode,
+                    original: value,
+                    translated: translations[trimmed]
+                });
+            }
+        }
+
+        function setLanguage(language) {
+            languageTextNodes.forEach(function (entry) {
+                if (language === "en") {
+                    const leading = entry.original.match(/^\s*/)[0];
+                    const trailing = entry.original.match(/\s*$/)[0];
+                    entry.node.nodeValue = leading + entry.translated + trailing;
+                } else {
+                    entry.node.nodeValue = entry.original;
+                }
+            });
+
+            document.documentElement.lang = language === "en" ? "en" : "pt-BR";
+            languageButtons.forEach(function (button) {
+                const active = button.dataset.language === language;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+
+            const newsLanguage = language === "en" ? "en-US" : "pt-BR";
+            newsStatus.textContent = language === "en"
+                ? "News are searched when the page opens or when you refresh."
+                : "As notícias são consultadas quando a página abre ou quando você atualiza.";
+            refreshNewsButton.textContent = language === "en" ? "REFRESH NEWS ↻" : "ATUALIZAR NOTÍCIAS ↻";
+        }
+
+        languageButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                setLanguage(button.dataset.language);
+            });
+        });
+
+        // Português é o idioma inicial; a tradução para inglês é acionada pelo visitante.
 
     </script>
 
