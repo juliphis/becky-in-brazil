@@ -727,59 +727,104 @@
         }
 
         .shop-feature {
-            border-color: rgba(216,182,106,.35);
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+            align-items: center;
+            gap: 42px;
+            width: 100%;
+            max-width: 100%;
+            margin-top: 30px;
+            padding: clamp(24px, 3.5vw, 40px);
+            border: 1px solid rgba(216,182,106,.35);
+            border-radius: 10px;
             background: linear-gradient(135deg, rgba(117,68,154,.16), rgba(25,18,36,.96));
         }
         .shop-feature .section-tag { margin-bottom: 10px; }
         .shop-feature h3 { margin-bottom: 12px; }
         .shop-feature .button { margin-top: 4px; }
-        .shop-feature {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(190px, .85fr);
-            align-items: center;
-            gap: 26px;
-            width: 100%;
-            max-width: 100%;
-        }
-        .shop-copy { min-width: 0; }
-        .shop-product-visual {
-            position: relative;
-            display: flex;
+        .shop-copy { min-width: 0; max-width: 100%; }
+        .shop-copy > p:not(.section-tag):not(.spotify-note) { max-width: 650px; }
+        .shop-carousel {
+            justify-self: end;
+            width: min(100%, 390px);
+            align-self: center;
             min-width: 0;
-            min-height: 250px;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
             border: 1px solid var(--borda);
             border-radius: 10px;
-            background: #F3F0F4;
+            padding: 14px;
+            background: rgba(12,8,20,.28);
         }
-        .shop-product-visual img {
+        .shop-carousel-window {
+            overflow: hidden;
+            border-radius: 8px;
+            background: #F3F0F4;
+            touch-action: pan-y;
+        }
+        .shop-carousel-track {
+            display: flex;
+            transition: transform .35s ease;
+            will-change: transform;
+        }
+        .shop-product-slide {
+            flex: 0 0 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 12px 14px;
+            color: #241a2c;
+            text-decoration: none;
+            text-align: center;
+        }
+        .shop-product-slide img {
             display: block;
             width: 100%;
-            height: 280px;
+            height: 225px;
             object-fit: contain;
-            padding: 12px;
-            transition: transform .3s ease;
         }
-        .shop-product-visual:hover img { transform: scale(1.04); }
-        .shop-product-visual span {
-            position: absolute;
-            right: 10px;
-            bottom: 10px;
-            padding: 7px 9px;
-            border-radius: 4px;
-            background: rgba(16,11,25,.88);
-            color: var(--amarelo-claro);
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: .8px;
+        .shop-product-slide strong {
+            color: #34263d;
+            font-size: 12px;
+            line-height: 1.35;
         }
+        .shop-carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+        }
+        .shop-carousel-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--borda);
+            border-radius: 50%;
+            background: rgba(117,68,154,.18);
+            color: var(--texto);
+            cursor: pointer;
+            font-size: 17px;
+        }
+        .shop-carousel-dots { display: flex; align-items: center; justify-content: center; gap: 7px; }
+        .shop-carousel-dot {
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.3);
+            cursor: pointer;
+        }
+        .shop-carousel-dot[aria-current="true"] { width: 19px; border-radius: 8px; background: var(--amarelo); }
+        .shop-carousel-count { color: var(--texto-suave); font-size: 10px; white-space: nowrap; }
         @media (max-width: 760px) {
-            .shop-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-            .shop-product-visual { min-height: 220px; }
-            .shop-product-visual img { height: 240px; }
+            .shop-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px; }
+            .shop-carousel { width: 100%; max-width: 420px; justify-self: center; }
+            .shop-product-slide img { height: 230px; }
         }
 
         .database-mark,
@@ -1424,6 +1469,7 @@
             .footer-content { min-width: 0; }
         }
 
+
     </style>
 </head>
 
@@ -1873,7 +1919,8 @@
                         ABRIR UNSPOKEN NO SPOTIFY ↗
                         </a>
                     </div>
-                <div class="music-content shop-feature">
+                </div>
+                <div class="shop-feature">
                     <div class="shop-copy">
                         <p class="section-tag">LOJA · WILD THE LABEL</p>
                         <h3>Leve um pedacinho da era <span class="yellow">UNSPOKEN.</span></h3>
@@ -1888,16 +1935,44 @@
                            class="button button-outline">VER COLEÇÃO NA WILD ↗</a>
                         <p class="spotify-note">Loja externa. O Becky Database não vende produtos nem processa pagamentos.</p>
                     </div>
-                    <a class="shop-product-visual"
-                       href="https://wildthelabel.shop/collections/rebecca-armstrong"
-                       target="_blank" rel="noopener noreferrer"
-                       aria-label="Ver os produtos da coleção Rebecca Armstrong na WILD THE LABEL">
-                        <img src="https://wildthelabel.shop/cdn/shop/files/Becky_Stuck_front-cutout.png?v=1795157655&amp;width=533"
-                             alt="Camiseta azul-clara Stuck in Between da coleção Rebecca Armstrong, na WILD THE LABEL"
-                             loading="lazy">
-                        <span>VER PRODUTOS DA COLEÇÃO ↗</span>
-                    </a>
-                </div>
+                    <div class="shop-carousel" aria-label="Produtos da coleção Rebecca Armstrong na WILD THE LABEL">
+                        <div class="shop-carousel-window" id="shopCarouselWindow">
+                            <div class="shop-carousel-track" id="shopCarouselTrack">
+                                <a class="shop-product-slide" href="https://wildthelabel.shop/products/stuck-in-between-light-blue-tee" target="_blank" rel="noopener noreferrer">
+                                    <img src="https://wildthelabel.shop/cdn/shop/files/Becky_Stuck_front-cutout.png?v=1795157655&amp;width=533" alt="Camiseta Stuck in Between azul-clara da coleção oficial WILD" loading="lazy">
+                                    <strong>Stuck in Between Light Blue Tee</strong>
+                                </a>
+                                <a class="shop-product-slide" href="https://wildthelabel.shop/products/unsaid-beige-tee" target="_blank" rel="noopener noreferrer">
+                                    <img src="https://wildthelabel.shop/cdn/shop/files/Becky_Unsaid_front-cutout.png?v=1795157655&amp;width=533" alt="Camiseta Unsaid bege da coleção oficial WILD" loading="lazy">
+                                    <strong>Unsaid Beige Tee</strong>
+                                </a>
+                                <a class="shop-product-slide" href="https://wildthelabel.shop/products/unspoken-grey-hoodie" target="_blank" rel="noopener noreferrer">
+                                    <img src="https://wildthelabel.shop/cdn/shop/files/Becky_Hoodie_front-cutout.png?v=1795157656&amp;width=533" alt="Moletom Unspoken cinza da coleção oficial WILD" loading="lazy">
+                                    <strong>Unspoken Grey Hoodie</strong>
+                                </a>
+                                <a class="shop-product-slide" href="https://wildthelabel.shop/products/unspoken-keychain" target="_blank" rel="noopener noreferrer">
+                                    <img src="https://wildthelabel.shop/cdn/shop/files/Becky_Keychain_front-cutout.png?v=1795157655&amp;width=533" alt="Chaveiro Unspoken da coleção oficial WILD" loading="lazy">
+                                    <strong>Unspoken Keychain</strong>
+                                </a>
+                                <a class="shop-product-slide" href="https://wildthelabel.shop/products/unspoken-stickers" target="_blank" rel="noopener noreferrer">
+                                    <img src="https://wildthelabel.shop/cdn/shop/files/Becky_Stickers_front-cutout.png?v=1795157656&amp;width=533" alt="Cartela de adesivos Unspoken da coleção oficial WILD" loading="lazy">
+                                    <strong>Unspoken Stickers</strong>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="shop-carousel-controls">
+                            <button class="shop-carousel-arrow" type="button" id="shopPrev" aria-label="Produto anterior">‹</button>
+                            <div class="shop-carousel-dots" id="shopCarouselDots" aria-label="Selecionar produto">
+                                <button class="shop-carousel-dot" type="button" aria-label="Produto 1" aria-current="true"></button>
+                                <button class="shop-carousel-dot" type="button" aria-label="Produto 2" aria-current="false"></button>
+                                <button class="shop-carousel-dot" type="button" aria-label="Produto 3" aria-current="false"></button>
+                                <button class="shop-carousel-dot" type="button" aria-label="Produto 4" aria-current="false"></button>
+                                <button class="shop-carousel-dot" type="button" aria-label="Produto 5" aria-current="false"></button>
+                            </div>
+                            <span class="shop-carousel-count" id="shopCarouselCount">1 / 5</span>
+                            <button class="shop-carousel-arrow" type="button" id="shopNext" aria-label="Próximo produto">›</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2542,6 +2617,41 @@
         });
 
         // Português é o idioma inicial; a tradução para inglês é acionada pelo visitante.
+
+        // Carrossel de produtos reais da coleção WILD THE LABEL.
+        (function () {
+            const track = document.getElementById("shopCarouselTrack");
+            const windowEl = document.getElementById("shopCarouselWindow");
+            const prev = document.getElementById("shopPrev");
+            const next = document.getElementById("shopNext");
+            const dots = Array.from(document.querySelectorAll("#shopCarouselDots .shop-carousel-dot"));
+            const count = document.getElementById("shopCarouselCount");
+            if (!track || !windowEl || !prev || !next || !dots.length || !count) return;
+            let current = 0;
+            let touchStartX = 0;
+            const total = track.children.length;
+            function showProduct(index) {
+                current = (index + total) % total;
+                track.style.transform = "translateX(-" + (current * 100) + "%)";
+                dots.forEach(function (dot, i) {
+                    dot.setAttribute("aria-current", i === current ? "true" : "false");
+                });
+                count.textContent = (current + 1) + " / " + total;
+            }
+            prev.addEventListener("click", function () { showProduct(current - 1); });
+            next.addEventListener("click", function () { showProduct(current + 1); });
+            dots.forEach(function (dot, i) {
+                dot.addEventListener("click", function () { showProduct(i); });
+            });
+            windowEl.addEventListener("touchstart", function (event) {
+                touchStartX = event.changedTouches[0].clientX;
+            }, { passive: true });
+            windowEl.addEventListener("touchend", function (event) {
+                const delta = event.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(delta) > 35) showProduct(current + (delta < 0 ? 1 : -1));
+            }, { passive: true });
+            showProduct(0);
+        })();
 
     </script>
 
