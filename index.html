@@ -1119,6 +1119,116 @@
             font-size: 11px;
         }
 
+
+        /* NOTÍCIAS SELECIONADAS: curadoria manual independente do RSS */
+        .selected-news {
+            margin: 34px 0 42px;
+            padding: 26px;
+            border: 1px solid rgba(216,182,106,.28);
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(117,68,154,.16), rgba(25,18,36,.88));
+        }
+        .selected-news-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        .selected-news-heading .section-tag { margin-bottom: 8px; }
+        .selected-news-heading h3 {
+            color: var(--branco);
+            font-size: clamp(21px, 3vw, 27px);
+            line-height: 1.2;
+        }
+        .selected-news-heading > p {
+            max-width: 390px;
+            color: var(--texto);
+            font-size: 12px;
+        }
+        .selected-news-track {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .selected-news-card {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            min-width: 0;
+            min-height: 205px;
+            padding: 20px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: rgba(16,11,25,.72);
+            transition: border-color .2s, transform .2s;
+        }
+        .selected-news-card:hover {
+            border-color: var(--amarelo);
+            transform: translateY(-3px);
+        }
+        .selected-news-source {
+            color: var(--amarelo);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .selected-news-card h4 {
+            margin: 13px 0 10px;
+            color: var(--rosa);
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        .selected-news-date {
+            /* Mantém o rótulo da publicação alinhado no topo dos três cards */
+            margin: 14px 0 0;
+            padding-top: 0;
+            color: var(--texto);
+            font-size: 11px;
+        }
+        .selected-news-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--amarelo-claro);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+        .selected-news-link:hover { color: var(--rosa); }
+        .selected-news-preview {
+            width: 100%;
+            min-width: 0;
+            margin-top: 12px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .selected-news-preview .twitter-tweet {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+        }
+        .selected-news-preview iframe {
+            max-width: 100% !important;
+        }
+        .selected-news-card .selected-news-link {
+            align-self: flex-start;
+        }
+        .selected-news-editor-note {
+            margin-top: 15px;
+            color: var(--texto);
+            font-size: 10px;
+        }
+        @media (max-width: 900px) {
+            .selected-news-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .selected-news { padding: 20px 16px; }
+            .selected-news-heading { align-items: flex-start; flex-direction: column; }
+            .selected-news-track { grid-template-columns: minmax(0, 1fr); }
+        }
+
         /* NOTÍCIAS CARREGADAS POR RSS */
         .news-toolbar {
             display: flex;
@@ -1273,6 +1383,60 @@
         .official-link-card small { color:var(--texto); font-size:10px; }
         .official-link-card b { margin-left:auto; color:var(--amarelo); font-size:9px; letter-spacing:1px; }
         @media (max-width:760px) { .feature-panel,.official-feature { grid-template-columns:1fr; } .feature-image-wrap,.official-visual { min-height:230px; } .feature-copy,.official-links-panel { padding:22px; } }
+
+
+        /* AGENDA OFICIAL DA BECKY — publicação incorporada do X */
+        .official-calendar {
+            margin-top: 24px;
+            padding: clamp(20px, 3vw, 30px);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            background: var(--fundo2);
+            box-shadow: 0 18px 48px rgba(0,0,0,.16);
+        }
+        .official-calendar-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .official-calendar-heading h3 {
+            margin: 0;
+            color: var(--rosa);
+            font-size: clamp(19px, 2.5vw, 25px);
+        }
+        .official-calendar-heading p {
+            margin: 6px 0 0;
+            color: var(--texto);
+            font-size: 12px;
+        }
+        .official-calendar-link {
+            color: var(--amarelo-claro);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-decoration: none;
+        }
+        .official-calendar-embed {
+            max-width: 620px;
+            margin: 0 auto;
+            min-width: 0;
+        }
+        .official-calendar-embed .twitter-tweet {
+            margin: 0 auto !important;
+        }
+        .official-calendar-fallback {
+            margin: 12px 0 0;
+            text-align: center;
+            color: var(--texto);
+            font-size: 11px;
+        }
+        .official-calendar-fallback a {
+            color: var(--rosa);
+            font-weight: 700;
+        }
 
         /* ==================================
            14. RESPONSIVIDADE
@@ -1562,10 +1726,10 @@
                         <p class="hero-live-heading">LIVE SHOW</p>
                         <div class="hero-live-post">
                             <blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true">
-                                <a href="https://x.com/ckrotokki_2/status/2130004934154428486">Ver publicação no X</a>
+                                <a href="https://x.com/CMOGroupTH/status/2131381011284197685">Ver publicação no X</a>
                             </blockquote>
                         </div>
-                        <p class="hero-live-credit">Edit original: <a href="https://x.com/ckrotokki_2" target="_blank" rel="noopener noreferrer">@ckrotokki_2</a></p>
+                        <p class="hero-live-credit">Edit original: <a href="https://x.com/CMOGroupTH" target="_blank" rel="noopener noreferrer">@CMOGroupTH</a></p>
                     </div>
 
                     <div class="event-details">
@@ -2008,9 +2172,13 @@
                         <a class="official-link-card" href="https://www.beckyentertainment.co/" target="_blank" rel="noopener noreferrer">
                             <span class="official-link-mark">B</span><span><strong>BECKY ENTERTAINMENT</strong><small>Site da empresa / equipe</small></span><b>ABRIR</b>
                         </a>
+                        <a class="official-link-card" href="https://x.com/beckyentofc/status/2121913683983094260" target="_blank" rel="noopener noreferrer">
+                            <span class="official-link-mark">▦</span><span><strong>AGENDA / CALENDÁRIO</strong><small>Programação publicada pela equipe no X</small></span><b>VER ↗</b>
+                        </a>
                         <p class="spotify-note">Os links levam a páginas externas. A identidade visual desta área é ilustrativa; consulte os próprios canais para confirmar publicações e comunicados.</p>
                     </div>
                 </div>
+
             </div>
         </section>
 
@@ -2131,6 +2299,63 @@
                     A busca prioriza publicações que mencionam o nome completo da artista,
                     filtra títulos que não parecem ser sobre ela e mostra as mais recentes primeiro.
                 </p>
+
+
+                <!-- |Inclisão manual: independente da busca automática por RSS -->
+                <section class="selected-news" aria-labelledby="selectedNewsTitle">
+                    <div class="selected-news-heading">
+                        <div>
+                            <p class="section-tag">ÚLTIMOS EVENTOS</p>
+                            <h3 id="selectedNewsTitle">Notícias <span class="pink">selecionadas.</span></h3>
+                        </div>
+                        <p>Seleção em destaque</p>
+                    </div>
+
+                    <div class="selected-news-track">
+                        <article class="selected-news-card">
+                            <span class="selected-news-source">MIU MIU</span>
+                            <h4>Miu Miu Brand Ambassador</h4>
+                            <p class="selected-news-date">Publicação no X</p>
+                            <div class="selected-news-preview">
+                                <blockquote class="twitter-tweet" data-dnt="true">
+                                    <a href="https://x.com/MIUMIUofficial/status/2124791286935007504?s=46">Ver publicação da Miu Miu no X</a>
+                                </blockquote>
+                            </div>
+                            <a class="selected-news-link" href="https://x.com/MIUMIUofficial/status/2124791286935007504?s=46" target="_blank" rel="noopener noreferrer">
+                                VER PUBLICAÇÃO NO X ↗
+                            </a>
+                        </article>
+
+                        <article class="selected-news-card">
+                            <span class="selected-news-source">TOD'S</span>
+                            <h4>Becky Armstrong — publicação da Tod's</h4>
+                            <p class="selected-news-date">Publicação no X</p>
+                            <div class="selected-news-preview">
+                                <blockquote class="twitter-tweet" data-dnt="true">
+                                    <a href="https://x.com/Tods/status/2127682593508270276?s=46">Ver publicação da Tod's no X</a>
+                                </blockquote>
+                            </div>
+                            <a class="selected-news-link" href="https://x.com/Tods/status/2127682593508270276?s=46" target="_blank" rel="noopener noreferrer">
+                                VER PUBLICAÇÃO NO X ↗
+                            </a>
+                        </article>
+
+                        <article class="selected-news-card">
+                            <span class="selected-news-source">VARIETY</span>
+                            <h4>Becky Armstrong — publicação da Variety</h4>
+                            <p class="selected-news-date">Publicação no X</p>
+                            <div class="selected-news-preview">
+                                <blockquote class="twitter-tweet" data-dnt="true">
+                                    <a href="https://x.com/Variety/status/2047654301389008960?s=46">Ver publicação da Variety no X</a>
+                                </blockquote>
+                            </div>
+                            <a class="selected-news-link" href="https://x.com/Variety/status/2047654301389008960?s=46" target="_blank" rel="noopener noreferrer">
+                                VER PUBLICAÇÃO NO X ↗
+                            </a>
+                        </article>
+                    </div>
+                    <p class="selected-news-editor-note">Notícias inseridas manualmente.</p>
+                </section>
 
                 <div class="news-toolbar">
                     <span id="newsStatus" class="news-status" aria-live="polite">
@@ -2556,6 +2781,17 @@
             "Planeje a volta, principalmente se depender do transporte público.": "Plan your return journey, especially if relying on public transport.",
             "ACOMPANHAR A GIG MUSIC ↗": "FOLLOW GIG MUSIC ↗",
             "Este guia é independente e reúne orientações iniciais. Horários de transporte, rotas, regras de acesso, benefícios e disponibilidade podem mudar. Confirme os detalhes com a PixelTicket, a GIG Music e os operadores oficiais perto da data.": "This is an independent guide with preliminary information. Transport schedules, routes, entry rules, benefits and availability may change. Confirm details with PixelTicket, GIG Music and official operators closer to the event.",
+            "CURADORIA DO BECKY DATABASE": "BECKY DATABASE PICKS",
+            "Notícias": "Selected",
+            "selecionadas.": "news.",
+            "Uma seleção manual de matérias e entrevistas que merecem destaque, organizada pela equipe do portal.": "A handpicked selection of news stories and interviews highlighted by the portal.",
+            "NOME DO VEÍCULO": "PUBLICATION NAME",
+            "Título da matéria selecionada": "Selected article headline",
+            "Título da entrevista ou notícia": "Interview or news headline",
+            "Outro destaque sobre Becky Armstrong": "Another Becky Armstrong highlight",
+            "Data de publicação": "Publication date",
+            "ADICIONE O LINK DA MATÉRIA ↗": "ADD THE ARTICLE LINK ↗",
+            "Área de curadoria manual: substitua os textos pelos dados da publicação e transforme a chamada em um link para a matéria original antes de publicar.": "Manual editorial area: replace the text with the publication details and turn the headline into a link to the original article before publishing.",
             "NA IMPRENSA": "IN THE PRESS",
             "Becky em": "Becky in the",
             "destaque.": "spotlight.",
@@ -2565,6 +2801,12 @@
             "Buscando notícias recentes…": "Searching for recent news…",
             "NOTÍCIAS": "NEWS",
             "VER RESULTADOS NO GOOGLE NOTÍCIAS ↗": "VIEW RESULTS ON GOOGLE NEWS ↗",
+            "NOTÍCIAS SELECIONADAS": "SELECTED NEWS",
+            "Publicação no X": "Post on X",
+            "VER PUBLICAÇÃO NO X ↗": "VIEW POST ON X ↗",
+            "Becky Armstrong — publicação da Tod's": "Becky Armstrong — Tod's post",
+            "Becky Armstrong — publicação da Variety": "Becky Armstrong — Variety post",
+
             "Idealizado e desenvolvido por": "Created and developed by",
             "Projeto independente criado por fãs. Não possui vínculo oficial com Becky Armstrong, sua equipe, produtores, local do evento ou plataforma de venda de ingressos. Todos os direitos de imagens, marcas e conteúdos pertencem aos seus respectivos proprietários.": "An independent fan project. Not officially affiliated with Becky Armstrong, her team, producers, the event venue or the ticketing platform. All image, trademark and content rights belong to their respective owners."
         };
