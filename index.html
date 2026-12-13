@@ -1918,6 +1918,36 @@
             .character-card { padding: 15px; }
         }
 
+
+
+        /* CORREÇÃO FINAL DO RODAPÉ EM TELAS MENORES */
+        @media (max-width: 760px) {
+            footer .footer-content {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                justify-content: flex-start !important;
+                gap: 22px !important;
+                width: 100%;
+            }
+
+            footer .footer-content > div,
+            footer .footer-disclaimer {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                box-sizing: border-box;
+            }
+
+            footer .footer-credit {
+                overflow-wrap: normal;
+                word-break: normal;
+            }
+
+            footer .footer-disclaimer {
+                text-align: left !important;
+            }
+        }
 </style>
 </head>
 
@@ -2872,7 +2902,7 @@
                     Desenvolvido por <strong>Juliana Carolina</strong>
                 </p>
                 <p class="footer-credit">
-                    Com ideias e colaboração de <strong>Scarlatt</strong>
+                    Colaboração de <strong>Scarlatt</strong>
                 </p>
 
             </div>
