@@ -2260,6 +2260,8 @@
                     </p>
 </div>
 <!-- MÓDULO ÚNICO: ERA UNSPOKEN -->
+<!-- Ponto original do módulo: preserva a ordem desktop -->
+<!-- MOBILE_PLAYER_ORIGINAL_POSITION -->
 <div class="unspoken-module">
 <div class="unspoken-cover">
 <img alt="Imagem de Rebecca Armstrong na era UNSPOKEN" loading="eager" src="https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg"/>
@@ -3732,5 +3734,35 @@
   });
 })();
 </script>
+
+<script id="mobile-show-location-player-order">
+(function(){
+  var module = document.querySelector('.hero-grid > .unspoken-module');
+  var locationSection = document.getElementById('local-show');
+  var originalMarker = document.createComment('posição original do módulo UNSPOKEN');
+  var marker = null;
+  // Localiza o marcador textual pelo nó de comentário.
+  if (!module || !locationSection) return;
+  var walker = document.createTreeWalker(document.querySelector('.hero-grid'), NodeFilter.SHOW_COMMENT);
+  while (walker.nextNode()) {
+    if (walker.currentNode.nodeValue.trim() === 'MOBILE_PLAYER_ORIGINAL_POSITION') { marker = walker.currentNode; break; }
+  }
+  if (!marker || !marker.parentNode) return;
+  var media = window.matchMedia('(max-width: 760px)');
+  function arrange(){
+    if (media.matches) {
+      if (module.parentNode !== locationSection.parentNode || module.previousElementSibling !== locationSection) {
+        locationSection.insertAdjacentElement('afterend', module);
+      }
+    } else if (module.parentNode !== marker.parentNode || marker.nextSibling !== module) {
+      marker.parentNode.insertBefore(module, marker.nextSibling);
+    }
+  }
+  arrange();
+  if (media.addEventListener) media.addEventListener('change', arrange);
+  else media.addListener(arrange);
+})();
+</script>
+
 </body>
 </html>
