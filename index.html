@@ -1142,18 +1142,25 @@
             color: var(--texto);
             font-size: 12px;
         }
+        .selected-news-carousel-tools { display:flex; align-items:center; gap:16px; }
         .selected-news-track {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            display: flex;
             gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 4px 2px 14px;
+            scrollbar-color: var(--roxo) var(--fundo);
         }
         .selected-news-card {
             display: flex;
             flex-direction: column;
             align-items: stretch;
+            flex: 0 0 320px;
             min-width: 0;
-            min-height: 205px;
+            min-height: 245px;
             padding: 20px;
+            scroll-snap-align: start;
             border: 1px solid var(--borda);
             border-radius: 9px;
             background: rgba(16,11,25,.72);
@@ -1192,6 +1199,11 @@
             letter-spacing: .8px;
         }
         .selected-news-link:hover { color: var(--rosa); }
+        .selected-news-excerpt {
+            color: var(--texto);
+            font-size: 13px;
+            line-height: 1.65;
+        }
         .selected-news-preview {
             width: 100%;
             min-width: 0;
@@ -1216,13 +1228,11 @@
             color: var(--texto);
             font-size: 10px;
         }
-        @media (max-width: 900px) {
-            .selected-news-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
         @media (max-width: 600px) {
             .selected-news { padding: 20px 16px; }
             .selected-news-heading { align-items: flex-start; flex-direction: column; }
-            .selected-news-track { grid-template-columns: minmax(0, 1fr); }
+            .selected-news-carousel-tools { width:100%; justify-content:space-between; }
+            .selected-news-card { flex-basis: min(86%, 320px); }
         }
 
         /* NOTÍCIAS CARREGADAS POR RSS */
@@ -2154,6 +2164,66 @@
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7b1ccd78c5ca466eb22f2a74d57efda5"}'></script>
 <!-- End Cloudflare Web Analytics -->
+
+<style id="header-navigation-spacing-fix">
+/* Navegação desktop: espaçamento uniforme entre todos os itens */
+@media (min-width: 1051px) {
+  header .header-content {
+    gap: 16px !important;
+  }
+  header #mainNav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  header #mainNav a {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 0 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    letter-spacing: .12px !important;
+  }
+}
+</style>
+
+
+<style id="active-navigation-indicator">
+#mainNav a {
+  position: relative;
+  transition: color .18s ease, background-color .18s ease;
+}
+#mainNav a[aria-current="location"] {
+  color: var(--rosa, #e8a0d5) !important;
+  font-weight: 700 !important;
+}
+@media (min-width: 1051px) {
+  #mainNav a[aria-current="location"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--rosa, #e8a0d5);
+  }
+}
+@media (max-width: 1050px) {
+  #mainNav a[aria-current="location"] {
+    padding-left: 11px !important;
+    border-left: 2px solid var(--rosa, #e8a0d5);
+    background: rgba(232,160,213,.08);
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -2175,18 +2245,16 @@
 <button aria-controls="mainNav" aria-expanded="false" class="menu-button" id="menuButton">
                 ☰ MENU
             </button>
-<nav aria-label="Navegação principal" id="mainNav">
-<a href="#inicio">INÍCIO</a>
-<a href="#projetos">FÃS</a>
+<nav aria-label="Navegação principal" id="mainNav"><a href="#inicio">INÍCIO</a>
 <a href="#characters">PERSONAGENS</a>
+<a href="#projetos">FÃS</a>
 <a href="#musica">UNSPOKEN</a>
-<a href="#timeline">EXPLORAR</a>
 <a href="#canais-oficiais">CANAIS OFICIAIS</a>
-<a href="#show">GUIA DO SHOW</a>
 <a href="#calendar">CALENDÁRIO</a>
+<a href="#show">GUIA DO SHOW</a>
+<a href="#timeline">TRAJETÓRIA</a>
 <a href="#novidades">NOVIDADES</a>
-<a href="#sobre">PORTAL</a>
-</nav>
+<a href="#sobre">PORTAL</a></nav>
 <div aria-label="Escolher idioma / Choose language" class="language-switch">
 <button aria-label="Português" aria-pressed="true" class="language-option active" data-language="pt" type="button">
 
@@ -2862,9 +2930,15 @@
 <p class="section-tag">ÚLTIMOS EVENTOS</p>
 <h3 id="selectedNewsTitle">Notícias <span class="pink">selecionadas.</span></h3>
 </div>
+<div class="selected-news-carousel-tools">
 <p>Seleção em destaque</p>
+<div class="carousel-controls">
+<button aria-label="Notícias anteriores" class="carousel-button" id="previousNews">←</button>
+<button aria-label="Próximas notícias" class="carousel-button" id="nextNews">→</button>
 </div>
-<div class="selected-news-track">
+</div>
+</div>
+<div class="selected-news-track" id="selectedNewsTrack">
 <article class="selected-news-card">
 <span class="selected-news-source">MIU MIU</span>
 <h4>Miu Miu Brand Ambassador</h4>
@@ -2904,8 +2978,26 @@
                                 VER PUBLICAÇÃO NO X ↗
                             </a>
 </article>
+<article class="selected-news-card">
+<span class="selected-news-source">NEXT APPLE NEWS · TAIWAN</span>
+<h4>Becky Armstrong participa de The Sound of MAX&Co. em Taipei</h4>
+<p class="selected-news-date">11 de dezembro de 2026 · Moda e evento</p>
+<div class="selected-news-preview">
+<p class="selected-news-excerpt">A artista marcou presença na festa musical da MAX&Co. em Taipei, usando peças da coleção Primavera/Verão 2027. A publicação também destaca sua participação como convidada especial no evento.</p>
 </div>
-<p class="selected-news-editor-note">Notícias inseridas manualmente.</p>
+<a class="selected-news-link" href="https://news.nextapple.com/entertainment/20261211/E419893CE41AE162D8B711BB3220FE16" rel="noopener noreferrer" target="_blank">LER MATÉRIA ORIGINAL ↗</a>
+</article>
+<article class="selected-news-card">
+<span class="selected-news-source">WHAT'S ON MANILA</span>
+<h4>UNSPOKEN: Becky Armstrong abre sua primeira turnê mundial em Manila</h4>
+<p class="selected-news-date">13 de dezembro de 2026 · Música e turnê</p>
+<div class="selected-news-preview">
+<p class="selected-news-excerpt">Manila recebeu a abertura da primeira turnê mundial de Becky Armstrong. O show aconteceu no Samsung Hall, no SM Aura Premier, e celebrou o primeiro EP da artista, UNSPOKEN.</p>
+</div>
+<a class="selected-news-link" href="https://whatsonmnl.com/event/rebecca-armstrong-unspoken-tour-manila-2026" rel="noopener noreferrer" target="_blank">LER MATÉRIA / EVENTO ↗</a>
+</article>
+</div>
+<p class="selected-news-editor-note">Seleção editorial adicionada manualmente. As matérias abrem nas fontes originais.</p>
 </section>
 <div class="news-toolbar">
 <span aria-live="polite" class="news-status" id="newsStatus">
@@ -3032,6 +3124,19 @@
         });
 
 
+
+        // CARROSSEL DE PRESS & NEWS — acompanha o padrão visual de Projetos de Fãs.
+        const selectedNewsTrack = document.getElementById("selectedNewsTrack");
+        const nextNewsButton = document.getElementById("nextNews");
+        const previousNewsButton = document.getElementById("previousNews");
+        if (selectedNewsTrack && nextNewsButton && previousNewsButton) {
+            nextNewsButton.addEventListener("click", function () {
+                selectedNewsTrack.scrollBy({ left: 336, behavior: "smooth" });
+            });
+            previousNewsButton.addEventListener("click", function () {
+                selectedNewsTrack.scrollBy({ left: -336, behavior: "smooth" });
+            });
+        }
 
         // NOTÍCIAS: dois feeds (Brasil + internacional), filtro por nome no título e ordem mais recente primeiro.
         const newsGrid = document.getElementById("newsGrid");
@@ -3208,6 +3313,20 @@
         const originalLanguage = document.documentElement.lang || "pt-BR";
 
         const translations = {
+"ÚLTIMOS EVENTOS": "LATEST EVENTS",
+"Notícias selecionadas.": "Selected news.",
+"Seleção em destaque": "Featured selection",
+"Notícias anteriores": "Previous news",
+"Próximas notícias": "Next news",
+"Becky Armstrong participa de The Sound of MAX&Co. em Taipei": "Becky Armstrong attends The Sound of MAX&Co. in Taipei",
+"11 de dezembro de 2026 · Moda e evento": "December 11, 2026 · Fashion and event",
+"A artista marcou presença na festa musical da MAX&Co. em Taipei, usando peças da coleção Primavera/Verão 2027. A publicação também destaca sua participação como convidada especial no evento.": "The artist attended MAX&Co.’s music party in Taipei, wearing pieces from the Spring/Summer 2027 collection. The article also highlights her appearance as a special guest.",
+"LER MATÉRIA ORIGINAL ↗": "READ ORIGINAL ARTICLE ↗",
+"UNSPOKEN: Becky Armstrong abre sua primeira turnê mundial em Manila": "UNSPOKEN: Becky Armstrong opens her first world tour in Manila",
+"13 de dezembro de 2026 · Música e turnê": "December 13, 2026 · Music and tour",
+"Manila recebeu a abertura da primeira turnê mundial de Becky Armstrong. O show aconteceu no Samsung Hall, no SM Aura Premier, e celebrou o primeiro EP da artista, UNSPOKEN.": "Manila hosted the opening night of Becky Armstrong’s first world tour. The show took place at Samsung Hall, SM Aura Premier, celebrating the artist’s debut EP, UNSPOKEN.",
+"LER MATÉRIA / EVENTO ↗": "READ ARTICLE / EVENT ↗",
+"Seleção editorial adicionada manualmente. As matérias abrem nas fontes originais.": "Editorial selection added manually. Articles open at their original sources.",
 "Becky participa do videoclipe oficial de Natal de NuNew.": "Becky appears in NuNew’s official Christmas music video.",
 "Becky aparece no videoclipe oficial de “Waiting For”, de BADMIXY.": "Becky appears in BADMIXY’s official music video for “Waiting For”.",
 "Assistir ao MV ↗": "Watch the music video ↗",
@@ -4006,6 +4125,8 @@
 
                         Object.assign(translations, {"CALENDÁRIO": "CALENDAR"});
 
+                Object.assign(translations, {"TRAJETÓRIA": "CAREER"});
+
         // Guarda o idioma original de cada nó e reaplica a tradução também em conteúdo dinâmico.
         const originalTextByNode = new WeakMap();
         let activeLanguage = "pt";
@@ -4321,5 +4442,62 @@
   });
 })();
 </script>
+
+<script id="active-navigation-tracking">
+(function () {
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const targets = links.map(link => ({
+    link,
+    section: document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)))
+  })).filter(item => item.section);
+
+  function setActive(link) {
+    links.forEach(item => {
+      const active = item === link;
+      if (active) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    });
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', function () {
+      setActive(link);
+      const menuButton = document.getElementById('menuButton');
+      if (menuButton && window.matchMedia('(max-width: 1050px)').matches) {
+        nav.classList.remove('active');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const visible = new Map();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.set(entry.target, entry.boundingClientRect.top);
+        else visible.delete(entry.target);
+      });
+      const candidates = targets
+        .filter(item => visible.has(item.section))
+        .sort((a, b) => Math.abs(visible.get(a.section) - 115) - Math.abs(visible.get(b.section) - 115));
+      if (candidates.length) setActive(candidates[0].link);
+    }, {
+      root: null,
+      rootMargin: '-105px 0px -62% 0px',
+      threshold: 0
+    });
+    targets.forEach(item => observer.observe(item.section));
+  }
+
+  // Estado inicial: marca a seção atual se a página abrir com uma âncora.
+  const currentHash = decodeURIComponent(location.hash || '');
+  const initial = targets.find(item => '#' + item.section.id === currentHash);
+  if (initial) setActive(initial.link);
+  else if (targets.length) setActive(targets[0].link);
+})();
+</script>
+
 </body>
 </html>
