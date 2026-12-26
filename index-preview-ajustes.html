@@ -2207,9 +2207,7 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 #novidades{scroll-margin-top:0}
 #novidades .now-heading{scroll-margin-top:0}
 .now-experience-tabs,.now-memory-panel{scroll-margin-top:12px}
-.memory-card:before{content:none!important}
-.memory-card-mark{position:absolute;inset:0;width:62%;height:62%;margin:auto;z-index:1;filter:drop-shadow(0 0 10px rgba(183,122,232,.65));transition:opacity .2s}
-.memory-card.is-revealed .memory-card-mark,.memory-card.is-matched .memory-card-mark{opacity:0}
+.memory-card:before{content:"B"!important;opacity:1!important;display:grid!important;place-items:center!important;font:italic 700 46px Georgia,serif!important;color:#f7eaff!important;text-shadow:0 0 16px #a76cff!important;background:none!important;transition:opacity .2s}
 
 /* Ajustes de usabilidade — prévia 26/12 */
 .memory-board{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:760px;margin-inline:auto}
@@ -3243,6 +3241,22 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 
 
         
+        // Navegação principal: posiciona cada seção abaixo do cabeçalho fixo.
+        document.querySelectorAll("#mainNav a[href^='#']").forEach(link => {
+            link.addEventListener("click", event => {
+                const target = document.querySelector(link.getAttribute("href"));
+                if (!target) return;
+                event.preventDefault();
+                const header = document.querySelector("header");
+                const offset = (header?.getBoundingClientRect().height || 0) + 12;
+                const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                history.replaceState(null, "", link.getAttribute("href"));
+                window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+                document.getElementById("mainNav")?.classList.remove("active");
+                document.getElementById("menuButton")?.setAttribute("aria-expanded","false");
+            });
+        });
+
         // Becky Now: alterna notícias e jogo da memória com fotos da Becky.
         const newsTab = document.getElementById("nowNewsTab");
         const gameTab = document.getElementById("nowGameTab");
@@ -3261,8 +3275,15 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
             document.querySelector(".now-editorial-note")?.toggleAttribute("hidden", game);
             document.querySelector(".now-source-strip")?.toggleAttribute("hidden", game);
             if (game && memoryBoard && !memoryBoard.children.length) startMemoryGame();
-            // Leva o título da seção para o topo visível em desktop e mobile.
-            requestAnimationFrame(() => document.getElementById("novidades")?.scrollIntoView({block:"start",behavior:"smooth"}));
+            // Alinha o conteúdo selecionado logo abaixo do cabeçalho sticky.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                const target = game ? gamePanel : document.getElementById("novidades");
+                if (!target) return;
+                const header = document.querySelector("header");
+                const offset = (header?.getBoundingClientRect().height || 0) + 12;
+                const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+            }));
         }
         newsTab?.addEventListener("click", () => setNowMode("news"));
         gameTab?.addEventListener("click", () => setNowMode("game"));
@@ -3288,7 +3309,7 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
           const deck = memoryImages.flatMap((item,index)=>[{...item,pair:index},{...item,pair:index}]).sort(()=>Math.random()-.5);
           deck.forEach((item,index)=>{
             const card=document.createElement("button");card.type="button";card.className="memory-card";card.setAttribute("aria-label","Carta fechada");
-            const mark=document.createElementNS("http://www.w3.org/2000/svg","svg");mark.setAttribute("viewBox","0 0 64 64");mark.setAttribute("aria-hidden","true");mark.classList.add("memory-card-mark");const use=document.createElementNS("http://www.w3.org/2000/svg","use");use.setAttribute("href","#database-emblem");mark.appendChild(use);card.appendChild(mark);
+            
             const img=document.createElement("img");img.src=item.src;img.alt=item.alt;img.loading="lazy";card.appendChild(img);
             card.addEventListener("click",()=>{
               if(memoryLock||card.classList.contains("is-revealed")||card.classList.contains("is-matched"))return;
