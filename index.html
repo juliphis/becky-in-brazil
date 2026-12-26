@@ -2200,6 +2200,18 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 .memory-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .memory-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#d8cce9;font-size:12px}
 @media(max-width:600px){.now-experience-tabs{gap:7px}.now-experience-tab{padding:9px 12px;font-size:9px}.now-memory-panel{padding:14px}.memory-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.memory-heading{align-items:start;flex-direction:column}.memory-stats{width:100%;justify-content:space-between}.memory-footer{align-items:flex-start;flex-direction:column}}
+
+/* Camadas e controles do Becky Now */
+.now-toolbar-expanded{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative;z-index:40;margin:12px 0 8px}
+.now-top-controls{display:flex;gap:8px;align-items:center}
+.now-top-controls .now-control{cursor:pointer;white-space:nowrap}
+.now-stage{position:relative;z-index:1}
+.now-stage[hidden],.now-memory-panel[hidden]{display:none!important}
+.now-experience-tabs{position:relative;z-index:50;display:flex;justify-content:center;gap:10px;margin:18px auto 14px;pointer-events:auto}
+.now-experience-tab{position:relative;z-index:51;pointer-events:auto;touch-action:manipulation}
+.now-memory-panel{position:relative;z-index:2}
+.now-float-card{pointer-events:auto}
+@media(max-width:600px){.now-toolbar-expanded{align-items:flex-start;flex-direction:column}.now-top-controls{width:100%;justify-content:flex-start;flex-wrap:wrap}.now-top-controls .now-control{font-size:9px;padding:9px 10px}.now-experience-tabs{margin-top:14px}}
 </style>
 <style id="site-refinements-2026-12">
 /* Cabeçalho: mais respiro para a navegação e seletor de idioma */
@@ -3085,7 +3097,7 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 <section class="section news" id="novidades">
 <div class="container becky-now-editorial now-classic">
 <div class="now-heading"><div><p class="section-tag">O QUE ESTÁ ACONTECENDO?</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">Um painel de notícias em movimento. Passe o mouse ou toque nos cards para revelar a descrição e acessar a publicação original.</p></div></div>
-<div class="now-toolbar"><span class="now-live-label"><i></i> CURADORIA EDITORIAL · ATUALIZAÇÃO DIÁRIA</span></div>
+<div class="now-toolbar now-toolbar-expanded"><span class="now-live-label"><i></i> CURADORIA EDITORIAL · ATUALIZAÇÃO DIÁRIA</span><div class="now-top-controls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div></div>
 <div class="now-stage classic-stage" id="nowStage" aria-label="Painel Becky Now">
 <div class="now-watermark" aria-hidden="true">NOW</div><div class="now-floor" aria-hidden="true"></div>
 <div class="now-orbit classic-orbit" id="nowOrbit">
@@ -3097,9 +3109,9 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 <a class="now-float-card nf6" href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg" alt="Rebecca Armstrong em imagem de vídeo oficial; card direciona ao perfil da Belly" loading="lazy"><span class="now-float-copy"><b>CONTEÚDO · BELLY</b><strong>BECKY'S LITTLE KITCHEN</strong><small>Conteúdo culinário e novidades relacionadas à marca Belly.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
 <a class="now-float-card nf7" href="https://x.com/CielorStore" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Becky Armstrong em publicação sazonal repostada pela equipe oficial, relacionada à Cielor" loading="lazy"><span class="now-float-copy"><b>PROJETO · PARCERIA</b><strong>CIELOR · DOLLHOUSE</strong><small>Novidades da Cielor repostadas pela Becky Entertainment. Consulte a publicação original.</small><em>ABRIR PERFIL OFICIAL ↗</em></span></a>
 </div></div>
-<div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA ✦</button></div>
+<div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA</button></div>
 <div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BRINCAR</p><h3>BECKY MEMORY<span class="pink">.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div></div>
-<div class="now-controls classic-controls" id="nowNewsControls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div>
+
 <p class="now-editorial-note">As notícias são selecionadas por curadoria editorial e ampliadas ao longo da semana. Só entram pautas com fonte identificada; não usamos perfis genéricos como destino de matérias.</p>
 <div class="now-source-strip"><span>FONTES MONITORADAS</span><a href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer">@beckyentofc</a><a href="https://x.com/AngelssBecky" target="_blank" rel="noopener noreferrer">@AngelssBecky</a><a href="https://x.com/ELLEThailand" target="_blank" rel="noopener noreferrer">ELLE Thailand</a><a href="https://x.com/bazaarthailand" target="_blank" rel="noopener noreferrer">Harper's Bazaar Thailand</a><a href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer">L'Oréal Paris TH</a></div>
 </div></section>
