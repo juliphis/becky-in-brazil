@@ -4534,5 +4534,82 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
  shuffle?.addEventListener('click',()=>{const cards=[...orbit.children];cards.sort(()=>Math.random()-.5).forEach((card,i)=>{card.style.left=(4+(i%3)*33+Math.random()*3)+'%';card.style.top=(4+Math.floor(i/3)*43+Math.random()*3)+'%';card.style.setProperty('--delay',(-Math.random()*8)+'s');});});
  orbit.addEventListener('click',e=>{const card=e.target.closest('.now-float-card');if(!card||!window.matchMedia('(hover: none)').matches)return;if(!card.classList.contains('active')){e.preventDefault();orbit.querySelectorAll('.now-float-card.active').forEach(c=>c.classList.remove('active'));card.classList.add('active');}else{card.classList.remove('active');}});
 })();
-</script></body>
+</script><style id="becky-now-stability">
+/* Becky Now: posições estáveis para os sete cards */
+.classic-orbit{inset:8px 0 35px}
+.classic-orbit .now-float-card{animation:none;transform:none}
+.classic-orbit .nf1{left:4%;top:5%}
+.classic-orbit .nf2{left:28%;top:5%}
+.classic-orbit .nf3{left:52%;top:5%}
+.classic-orbit .nf4{left:76%;top:5%}
+.classic-orbit .nf5{left:16%;top:53%}
+.classic-orbit .nf6{left:40%;top:53%}
+.classic-orbit .nf7{left:64%;top:53%;--glow:#68e9ff}
+.classic-orbit .now-float-card:hover,.classic-orbit .now-float-card:focus-visible,.classic-orbit .now-float-card.active{transform:translateY(-4px);z-index:30!important}
+@media(max-width:700px){
+ .classic-stage{height:700px}
+ .classic-orbit{inset:8px 0 18px}
+ .classic-orbit .nf1{left:3%;top:2%}
+ .classic-orbit .nf2{left:36%;top:2%}
+ .classic-orbit .nf3{left:69%;top:2%}
+ .classic-orbit .nf4{left:3%;top:37%}
+ .classic-orbit .nf5{left:36%;top:37%}
+ .classic-orbit .nf6{left:69%;top:37%}
+ .classic-orbit .nf7{left:36%;top:72%}
+ .classic-orbit .now-float-card:hover,.classic-orbit .now-float-card:focus-visible,.classic-orbit .now-float-card.active{width:138px;height:174px}
+}
+</style>
+<script id="becky-now-interaction-fix">
+(function(){
+ const root=document.querySelector('.now-classic'); if(!root) return;
+ const newsTab=root.querySelector('#nowNewsTab'), gameTab=root.querySelector('#nowGameTab');
+ const stage=root.querySelector('#nowStage'), panel=root.querySelector('#nowGamePanel');
+ const note=root.querySelector('.now-editorial-note'), sources=root.querySelector('.now-source-strip');
+ const pause=root.querySelector('#nowPause'), shuffle=root.querySelector('#nowShuffle');
+ const board=root.querySelector('#memoryBoard');
+ function show(mode){
+  const game=mode==='game';
+  if(stage){stage.hidden=game;stage.style.display=game?'none':'';}
+  if(panel){panel.hidden=!game;panel.style.display=game?'block':'none';}
+  [note,sources].forEach(el=>{if(el){el.hidden=game;el.style.display=game?'none':'';}});
+  if(newsTab){newsTab.classList.toggle('is-active',!game);newsTab.setAttribute('aria-selected',String(!game));}
+  if(gameTab){gameTab.classList.toggle('is-active',game);gameTab.setAttribute('aria-selected',String(game));}
+  if(game && board && !board.dataset.ready) initGame();
+ }
+ const pics=[
+  ['https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg','Becky para ELLE e Ralph Lauren'],
+  ['https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp','Becky em editorial Miu Miu'],
+  ['https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg','Becky em mensagem de Natal'],
+  ['https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg',"Becky para Tod's"],
+  ['https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg',"Becky para L'Oréal Paris"],
+  ['https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg','Becky em vídeo da Belly']
+ ];
+ let moves=0,pairs=0,first=null,locked=false,turn=0;
+ function initGame(){
+  if(!board)return; board.innerHTML='';board.dataset.ready='1';moves=0;pairs=0;first=null;locked=false;turn++;
+  const m=root.querySelector('#memoryMoves'),p=root.querySelector('#memoryPairs'),msg=root.querySelector('#memoryMessage');
+  if(m)m.textContent='0';if(p)p.textContent='0/6';if(msg)msg.textContent='Encontre os seis pares!';
+  const deck=pics.flatMap((pic,i)=>[{pic,i},{pic,i}]).sort(()=>Math.random()-.5);
+  deck.forEach(({pic,i})=>{
+   const b=document.createElement('button');b.type='button';b.className='memory-card';b.setAttribute('aria-label','Carta fechada');
+   const im=document.createElement('img');im.src=pic[0];im.alt=pic[1];im.loading='lazy';b.appendChild(im);
+   b.addEventListener('click',()=>{
+    if(locked||b.classList.contains('is-revealed')||b.classList.contains('is-matched'))return;
+    b.classList.add('is-revealed');b.setAttribute('aria-label',pic[1]);
+    if(!first){first={b,i};return;}
+    moves++;if(m)m.textContent=String(moves);
+    if(first.i===i){first.b.classList.add('is-matched');b.classList.add('is-matched');pairs++;if(p)p.textContent=pairs+'/6';first=null;if(pairs===6&&msg)msg.textContent='Você encontrou todos os pares!';}
+    else{const old=first;first=null;locked=true;const token=turn;setTimeout(()=>{if(token!==turn)return;old.b.classList.remove('is-revealed');b.classList.remove('is-revealed');old.b.setAttribute('aria-label','Carta fechada');b.setAttribute('aria-label','Carta fechada');locked=false;},850);}
+   });board.appendChild(b);
+  });
+ }
+ if(gameTab) gameTab.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show('game');},true);
+ if(newsTab) newsTab.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show('news');},true);
+ const restart=root.querySelector('#memoryRestart');if(restart)restart.addEventListener('click',()=>{board.dataset.ready='';initGame();});
+ if(pause)pause.addEventListener('click',function(){const paused=document.body.classList.toggle('now-motion-paused');this.textContent=paused?'RETOMAR MOVIMENTO':'PAUSAR MOVIMENTO';this.setAttribute('aria-pressed',String(paused));});
+ if(shuffle)shuffle.addEventListener('click',()=>{const cards=[...root.querySelectorAll('.now-float-card')];const spots=[[4,5],[28,5],[52,5],[76,5],[16,53],[40,53],[64,53]];cards.forEach((card,i)=>{card.style.left=spots[i][0]+'%';card.style.top=spots[i][1]+'%';});});
+ show('news');
+})();
+</script>
+</body>
 </html>
