@@ -2145,6 +2145,39 @@
 .now-video-test p{font-size:12px;line-height:1.6;color:var(--texto)}
 .now-video-test .twitter-tweet{margin:16px auto!important}
 
+
+/* Becky Now: retorno ao painel flutuante original */
+.now-classic .now-heading{margin-bottom:10px}
+.classic-stage{height:690px;position:relative;isolation:isolate;overflow:visible}
+.now-watermark{position:absolute;z-index:-2;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(190px,36vw,430px);font-weight:900;letter-spacing:-.09em;line-height:1;color:rgba(153,127,184,.075);pointer-events:none}
+.now-floor{position:absolute;z-index:-1;left:-12%;right:-12%;height:230px;bottom:5px;transform:perspective(370px) rotateX(62deg);transform-origin:bottom;background-image:linear-gradient(rgba(133,102,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(133,102,255,.22) 1px,transparent 1px);background-size:48px 35px;mask-image:linear-gradient(to top,black,transparent 92%)}
+.classic-orbit{position:absolute;inset:8px 0 55px;transform-style:preserve-3d}
+.now-float-card{--glow:#9b72ff;position:absolute;width:112px;height:148px;border:2px solid var(--glow);border-radius:13px;background:rgba(12,5,22,.78);box-shadow:0 0 8px var(--glow),inset 0 0 12px color-mix(in srgb,var(--glow) 22%,transparent);display:block;overflow:hidden;text-decoration:none;color:#f7f0ff;isolation:isolate;animation:nowFloat var(--duration,8s) ease-in-out infinite;animation-delay:var(--delay,0s);transition:width .42s,height .42s,box-shadow .35s,border-radius .35s;backdrop-filter:blur(3px)}
+.now-float-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2;opacity:.94;transition:transform .55s,opacity .3s}
+.now-float-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,3,10,.02) 0%,rgba(5,3,10,.08) 38%,rgba(5,3,10,.96) 100%)}
+.now-float-copy{position:absolute;inset:auto 9px 9px;display:flex;flex-direction:column;gap:5px;opacity:0;transform:translateY(9px);transition:opacity .3s,transform .3s;text-shadow:0 1px 8px #000}
+.now-float-copy b{font-size:8px;letter-spacing:.8px;color:#e9dfff}
+.now-float-copy strong{font:700 12px Georgia,serif;line-height:1.12}
+.now-float-copy small{font-size:9px;line-height:1.35;color:#e2d9eb}
+.now-float-copy em{font-style:normal;font-size:8px;letter-spacing:.5px;color:#ffd7f5}
+.now-float-card:hover,.now-float-card:focus-visible,.now-float-card.active{width:190px;height:235px;z-index:20!important;box-shadow:0 0 14px var(--glow),0 0 36px color-mix(in srgb,var(--glow) 42%,transparent);outline:none}
+.now-float-card:hover>img,.now-float-card:focus-visible>img,.now-float-card.active>img{opacity:1;transform:scale(1.04)}
+.now-float-card:hover .now-float-copy,.now-float-card:focus-visible .now-float-copy,.now-float-card.active .now-float-copy{opacity:1;transform:translateY(0)}
+.now-float-card:focus-visible{outline:2px solid white;outline-offset:4px}
+.nf1{left:8%;top:5%;--glow:#ff5bd8;--duration:8s;--delay:-2s}
+.nf2{left:36%;top:3%;--glow:#68e9ff;--duration:9s;--delay:-4s}
+.nf3{left:68%;top:8%;--glow:#9b72ff;--duration:7.5s;--delay:-1s}
+.nf4{left:20%;top:43%;--glow:#ff5bd8;--duration:8.5s;--delay:-5s}
+.nf5{left:49%;top:42%;--glow:#9b72ff;--duration:9s;--delay:-3s}
+.nf6{left:79%;top:45%;--glow:#68e9ff;--duration:7s;--delay:-2s}
+.loreal-art{position:absolute;inset:0;z-index:-2;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#253b55,#070b18 72%);font:700 22px Georgia,serif;letter-spacing:1px;color:#fff}
+.classic-controls{display:flex;justify-content:center;gap:10px;margin:8px 0 16px}
+.classic-controls .now-control{cursor:pointer}
+@keyframes nowFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+body.now-motion-paused .now-float-card{animation-play-state:paused}
+@media(max-width:700px){.classic-stage{height:650px}.classic-orbit{inset:10px 0 40px}.now-float-card{width:78px;height:112px}.now-float-card:hover,.now-float-card:focus-visible,.now-float-card.active{width:150px;height:185px}.now-float-copy strong{font-size:10px}.now-float-copy small{font-size:8px}.nf1{left:4%;top:5%}.nf2{left:38%;top:2%}.nf3{left:72%;top:8%}.nf4{left:13%;top:45%}.nf5{left:47%;top:43%}.nf6{left:78%;top:47%}.now-watermark{font-size:clamp(170px,48vw,300px)}}
+@media(max-width:390px){.now-float-card{width:68px;height:100px}.now-float-card:hover,.now-float-card:focus-visible,.now-float-card.active{width:132px;height:168px}.nf3{left:69%}.nf6{left:75%}}
+@media(hover:none){.now-float-card{animation-duration:calc(var(--duration,8s)*1.35)}}
 </style>
 <style id="site-refinements-2026-12">
 /* Cabeçalho: mais respiro para a navegação e seletor de idioma */
@@ -2817,12 +2850,11 @@
 <a class="fashion-feature-mini fashion-miu" href="https://harpersbazaar.co.th/fashion/interview/rebecca-patricia-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong na capa digital Harper's Bazaar Thailand com Miu Miu" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>Harper's Bazaar × Miu Miu</strong><em>Entrevista e editorial Miu Miu Holiday 2026 ↗</em><small class="fashion-image-credit">Imagem: Vogue Thailand / Wikimedia Commons · CC BY 4.0</small></span></a>
 <a class="fashion-feature-mini fashion-editorial" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand usando Ralph Lauren" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>ELLE × Ralph Lauren</strong><em>Editorial e publicação original da ELLE Thailand ↗</em></span></a>
 </div></div>
-<div class="fashion-archive-links">
-<a href="https://x.com/search?q=from%3ALOrealParisTH%20Becky%20since%3A2026-12-20&src=typed_query" target="_blank" rel="noopener noreferrer"><div class="fashion-brand-art">L'ORÉAL<br/>PARIS</div><span>BEAUTY AMBASSADOR · HOLIDAY 2026</span><strong>L'Oréal Paris Thailand</strong><small>Campanha de fim de ano com Becky e produtos da marca ↗</small></a>
+<span>BEAUTY AMBASSADOR · HOLIDAY 2026</span><strong>L'Oréal Paris Thailand</strong><small>Campanha de fim de ano com Becky e produtos da marca ↗</small></a>
 <a href="https://x.com/MIUMIUofficial/status/2124791286935007504" target="_blank" rel="noopener noreferrer"><span>ANÚNCIO DA MARCA</span><strong>Miu Miu × Becky</strong><small>Publicação oficial da nomeação como embaixadora ↗</small></a>
 <a href="https://elle.com.sg/fashion/rebecca-becky-armstrong-miu-miu-ambassador-announcement-2026/" target="_blank" rel="noopener noreferrer"><span>PERFIL DA EMBAIXADORA</span><strong>Becky para Miu Miu</strong><small>Leia sobre a nomeação e a parceria ↗</small></a>
 </div>
-<p class="fashion-source-note">WACAY e MAX&Co. permanecem fora desta seleção até haver matéria ou publicação específica verificável sobre Becky. Evitamos páginas genéricas de marcas ou seletores de país.</p>
+<p class="fashion-source-note">Seleção editorial de campanhas e capas. Novas parcerias e eventos de moda poderão ser acrescentados em uma linha do tempo própria, sem repetir marcas ou matérias.</p>
 </div></section>
 <section class="section music" id="canais-oficiais">
 <div class="container">
@@ -3033,19 +3065,21 @@
 <p class="timeline-note">Arquivo em expansão. As capas gráficas identificam projetos quando uma imagem editorial específica não está disponível. / Archive in progress.</p>
 </div></section>
 <section class="section news" id="novidades">
-<div class="container becky-now-editorial">
-<div class="now-heading"><div><p class="section-tag">NOTÍCIAS · CURADORIA SEMANAL</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">As novidades mais recentes de Becky Armstrong, selecionadas em fontes oficiais, revistas, marcas e veículos de entretenimento. Cada matéria abre sua publicação original.</p></div></div>
-<div class="now-toolbar"><span class="now-live-label"><i></i> ATUALIZAÇÃO EDITORIAL DIÁRIA</span><div class="now-controls"><button class="now-control" id="nowGrid" type="button" aria-pressed="true">VER EM GRADE</button><button class="now-control" id="nowTimeline" type="button" aria-pressed="false">VER LINHA DO TEMPO</button></div></div>
-<div class="now-stage now-grid-view" id="nowStage" aria-label="Notícias recentes de Becky Armstrong"><div class="now-orbit" id="nowOrbit">
-<a class="now-card now-card-one" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-card-kicker">21 DEZ · MODA</span><strong>ELLE × RALPH LAUREN</strong><span class="now-card-detail">Capa digital de dezembro com looks Fall/Winter 2026. <b>Veja também o editorial e os bastidores.</b></span><small>ABRIR PUBLICAÇÃO ORIGINAL ↗</small></a>
-<a class="now-card now-card-two" href="https://x.com/search?q=from%3ALOrealParisTH%20Becky%20since%3A2026-12-20&src=typed_query" target="_blank" rel="noopener noreferrer"><div class="now-brand-art loreal-art">L'ORÉAL<br>PARIS</div><span class="now-card-kicker">22 DEZ · BELEZA</span><strong>L'ORÉAL PARIS THAILAND</strong><span class="now-card-detail">Campanha de fim de ano com Becky e seleção de produtos da marca.</span><small>LOCALIZAR PUBLICAÇÃO DA MARCA ↗</small></a>
-<a class="now-card now-card-three" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong na capa digital Harper's Bazaar Thailand com Miu Miu" loading="lazy"><span class="now-card-kicker">10 DEZ · MODA</span><strong>HARPER'S BAZAAR × MIU MIU</strong><span class="now-card-detail">Capa digital de dezembro com looks Miu Miu Holiday 2026.</span><small>LER MATÉRIA ORIGINAL ↗</small></a>
-<a class="now-card now-card-four" href="https://x.com/search?q=from%3Abeckyentofc%20Merry%20Christmas&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Mensagem de Natal da Becky Entertainment" loading="lazy"><span class="now-card-kicker">25 DEZ · EQUIPE OFICIAL</span><strong>NATAL COM BECKY</strong><span class="now-card-detail">Mensagem de boas festas publicada pela Becky Entertainment.</span><small>LOCALIZAR POST ORIGINAL ↗</small></a>
-<a class="now-card now-card-five" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para a Tod's" loading="lazy"><span class="now-card-kicker">2026 · MODA</span><strong>TOD'S</strong><span class="now-card-detail">Rebecca Patricia Armstrong como embaixadora da marca.</span><small>VER ANÚNCIO OFICIAL ↗</small></a>
-<a class="now-card now-card-six" href="https://x.com/search?q=from%3ABellyOfficialTH%20Becky%20since%3A2026-12-18&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HcK1ThhqtI.jpg" alt="Conteúdo Becky’s Little Kitchen ligado à marca Belly" loading="lazy"><span class="now-card-kicker">DEZ · CONTEÚDO</span><strong>BECKY'S LITTLE KITCHEN</strong><span class="now-card-detail">Conteúdo culinário ligado à marca Belly e às novidades da campanha.</span><small>LOCALIZAR PUBLICAÇÃO ↗</small></a>
+<div class="container becky-now-editorial now-classic">
+<div class="now-heading"><div><p class="section-tag">O QUE ESTÁ ACONTECENDO?</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">Um painel de notícias em movimento. Passe o mouse ou toque nos cards para revelar a descrição e acessar a publicação original.</p></div></div>
+<div class="now-toolbar"><span class="now-live-label"><i></i> CURADORIA EDITORIAL · ATUALIZAÇÃO DIÁRIA</span></div>
+<div class="now-stage classic-stage" id="nowStage" aria-label="Painel Becky Now">
+<div class="now-watermark" aria-hidden="true">NOW</div><div class="now-floor" aria-hidden="true"></div>
+<div class="now-orbit classic-orbit" id="nowOrbit">
+<a class="now-float-card nf1" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-float-copy"><b>MODA · ELLE THAILAND</b><strong>ELLE × RALPH LAUREN</strong><small>Capa digital de dezembro com looks Fall/Winter 2026, editorial e bastidores.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
+<a class="now-float-card nf2" href="https://x.com/search?q=from%3ALOrealParisTH%20Becky%20since%3A2026-12-20&src=typed_query" target="_blank" rel="noopener noreferrer"><div class="now-brand-art loreal-art">L'ORÉAL<br>PARIS</div><span class="now-float-copy"><b>BELEZA · CAMPANHA</b><strong>L'ORÉAL PARIS THAILAND</strong><small>Campanha de fim de ano com Becky e produtos da marca.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
+<a class="now-float-card nf3" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong em editorial Miu Miu para Harper's Bazaar Thailand" loading="lazy"><span class="now-float-copy"><b>MODA · EDITORIAL</b><strong>HARPER'S BAZAAR × MIU MIU</strong><small>Capa digital de dezembro com looks Miu Miu Holiday 2026.</small><em>LER MATÉRIA ORIGINAL ↗</em></span></a>
+<a class="now-float-card nf4" href="https://x.com/search?q=from%3Abeckyentofc%20Merry%20Christmas&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Mensagem natalina publicada pela Becky Entertainment" loading="lazy"><span class="now-float-copy"><b>EQUIPE OFICIAL · NATAL</b><strong>NATAL COM BECKY</strong><small>Mensagem de boas festas publicada pela Becky Entertainment.</small><em>LOCALIZAR POST ORIGINAL ↗</em></span></a>
+<a class="now-float-card nf5" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para a Tod's" loading="lazy"><span class="now-float-copy"><b>MODA · EMBAIXADORA</b><strong>TOD'S</strong><small>Rebecca Patricia Armstrong como embaixadora da marca.</small><em>VER ANÚNCIO OFICIAL ↗</em></span></a>
+<a class="now-float-card nf6" href="https://x.com/search?q=from%3ABellyOfficialTH%20Becky%20since%3A2026-12-18&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HcK1ThhqtI.jpg" alt="Conteúdo culinário Becky’s Little Kitchen ligado à Belly" loading="lazy"><span class="now-float-copy"><b>CONTEÚDO · BELLY</b><strong>BECKY'S LITTLE KITCHEN</strong><small>Conteúdo culinário e novidades relacionadas à marca Belly.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
 </div></div>
-<p class="now-editorial-note">A curadoria diária separa notícias novas, atualizações de matérias já publicadas e conteúdos antigos republicados. Os cards só entram na página após seleção editorial. A lista será ampliada conforme novas pautas verificadas forem aprovadas.</p>
-<div class="now-video-test"><h3>VÍDEO EM TESTE · ELLE × RALPH LAUREN</h3><p>Prévia incorporada da publicação da ELLE Thailand. A reprodução depende do carregamento dos widgets do X e das permissões da plataforma.</p><blockquote class="twitter-tweet"><a href="https://x.com/ELLEThailand/status/2134982216811941897"></a></blockquote></div>
+<div class="now-controls classic-controls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div>
+<p class="now-editorial-note">As notícias são selecionadas por curadoria editorial e ampliadas ao longo da semana. Só entram pautas com fonte identificada; não usamos perfis genéricos como destino de matérias.</p>
 <div class="now-source-strip"><span>FONTES MONITORADAS</span><a href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer">@beckyentofc</a><a href="https://x.com/AngelssBecky" target="_blank" rel="noopener noreferrer">@AngelssBecky</a><a href="https://x.com/ELLEThailand" target="_blank" rel="noopener noreferrer">ELLE Thailand</a><a href="https://x.com/bazaarthailand" target="_blank" rel="noopener noreferrer">Harper's Bazaar Thailand</a><a href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer">L'Oréal Paris TH</a></div>
 </div></section>
 <!-- BECKY DATABASE -->
@@ -4402,5 +4436,13 @@
 })();
 </script>
 
-</body>
+<script>
+(function(){
+ const orbit=document.getElementById('nowOrbit'),pause=document.getElementById('nowPause'),shuffle=document.getElementById('nowShuffle');
+ if(!orbit)return;
+ pause?.addEventListener('click',()=>{const paused=document.body.classList.toggle('now-motion-paused');pause.textContent=paused?'RETOMAR MOVIMENTO':'PAUSAR MOVIMENTO';pause.setAttribute('aria-pressed',String(paused));});
+ shuffle?.addEventListener('click',()=>{const cards=[...orbit.children];cards.sort(()=>Math.random()-.5).forEach((card,i)=>{card.style.left=(4+(i%3)*33+Math.random()*3)+'%';card.style.top=(4+Math.floor(i/3)*43+Math.random()*3)+'%';card.style.setProperty('--delay',(-Math.random()*8)+'s');});});
+ orbit.addEventListener('click',e=>{const card=e.target.closest('.now-float-card');if(!card||!window.matchMedia('(hover: none)').matches)return;if(!card.classList.contains('active')){e.preventDefault();orbit.querySelectorAll('.now-float-card.active').forEach(c=>c.classList.remove('active'));card.classList.add('active');}else{card.classList.remove('active');}});
+})();
+</script></body>
 </html>
