@@ -1360,6 +1360,44 @@
             text-align: right;
         }
 
+        .footer-contact {
+            margin-top: 20px;
+            padding: 17px 20px;
+            border: 1px solid rgba(220, 150, 255, .32);
+            border-left: 3px solid var(--rosa);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(118, 55, 145, .13), rgba(20, 12, 27, .2));
+            max-width: 420px;
+        }
+        .footer-contact-label {
+            color: var(--amarelo-claro);
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+        .footer-contact p {
+            color: #bdb1c7;
+            font-size: 12px;
+            line-height: 1.55;
+            margin: 0 0 9px;
+        }
+        .footer-contact a {
+            color: var(--rosa);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        .footer-contact a:hover { text-decoration: underline; }
+        @media (max-width: 700px) {
+            footer { padding: 34px 0; }
+            .footer-content { flex-direction: column; align-items: stretch; gap: 22px; }
+            .footer-contact { max-width: none; padding: 16px; }
+            .footer-disclaimer { text-align: left; max-width: none; line-height: 1.65; }
+        }
+
+
         /* PAINÉIS VISUAIS: UNSPOKEN E CANAIS OFICIAIS */
         .feature-panel, .official-feature {
             display: grid; grid-template-columns: .92fr 1.08fr; gap: 0;
@@ -2048,6 +2086,65 @@
 .wacay-description strong{font:500 1rem Georgia,serif}
 .wacay-description em{font-style:normal;font-size:.58rem;letter-spacing:.09em;color:#f0d5e8;margin-top:3px}
 /* Feed oficial compacto próximo ao início; o conteúdo vem do X, não é texto inventado pelo portal. */.unspoken-tour-block{margin:20px 0 24px;padding-top:16px}.unspoken-video-caption{padding:14px}.fashion-editorial-grid{grid-template-rows:235px 135px 125px}}
+
+/* BECKY NOW · painel editorial integrado */
+.becky-now-editorial{max-width:1180px}
+.now-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:20px}
+.now-heading-mark{font-size:clamp(42px,8vw,86px);font-weight:900;line-height:.78;letter-spacing:-.09em;color:rgba(231,166,216,.13);text-align:right}
+.now-heading-mark span{font-size:.27em;letter-spacing:.28em;color:var(--amarelo);display:inline-block;margin-top:14px}
+.now-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0 8px}
+.now-live-label{font-size:10px;letter-spacing:2px;color:var(--amarelo-claro);display:flex;align-items:center;gap:9px}
+.now-live-label i{width:7px;height:7px;border-radius:50%;background:#b7e7b2;box-shadow:0 0 12px #b7e7b2}
+.now-controls{display:flex;gap:9px;flex-wrap:wrap}
+.now-control{border:1px solid rgba(231,166,216,.38);background:rgba(25,18,36,.82);color:var(--branco);border-radius:999px;padding:9px 14px;font-size:9px;letter-spacing:1px;cursor:pointer;transition:.25s}
+.now-control:hover,.now-control:focus-visible{border-color:var(--rosa);box-shadow:0 0 16px rgba(231,166,216,.2);outline:2px solid transparent}
+.now-stage{position:relative;isolation:isolate;min-height:490px;overflow:hidden;border:1px solid rgba(231,166,216,.12);border-radius:18px;background:radial-gradient(ellipse at 50% 48%,rgba(117,68,154,.22),transparent 55%),linear-gradient(135deg,rgba(25,18,36,.9),rgba(9,6,16,.95))}
+.now-stage:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(168,121,196,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(168,121,196,.09) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent)}
+.now-orbit{position:relative;min-height:490px}
+.now-card{--glow:#a879c4;position:absolute;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;width:clamp(150px,19vw,220px);min-height:190px;padding:18px;border:1px solid var(--glow);border-radius:13px;color:var(--branco);text-decoration:none;background:linear-gradient(145deg,rgba(45,27,60,.96),rgba(13,8,22,.95));box-shadow:0 0 12px color-mix(in srgb,var(--glow) 30%,transparent),inset 0 0 22px rgba(255,255,255,.025);animation:nowFloat var(--duration,8s) ease-in-out infinite;animation-delay:var(--delay,0s);transition:transform .35s,box-shadow .35s,border-radius .35s;transform:rotate(var(--tilt,0deg));}
+.now-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,color-mix(in srgb,var(--glow) 15%,transparent),transparent 65%)}
+.now-card:hover,.now-card:focus-visible{z-index:5;transform:translateY(-8px) scale(1.045) rotate(0);box-shadow:0 0 18px color-mix(in srgb,var(--glow) 45%,transparent),0 18px 45px rgba(0,0,0,.3);outline:2px solid var(--glow);outline-offset:3px;animation-play-state:paused}
+.now-card-kicker{font-size:9px;letter-spacing:1.7px;color:var(--amarelo-claro)}
+.now-card strong{font-family:Georgia,serif;font-size:clamp(23px,3vw,35px);font-weight:500;letter-spacing:.04em;line-height:1}
+.now-card-detail{font-size:11px;line-height:1.45;color:var(--texto)}
+.now-card small{font-size:8px;letter-spacing:1.1px;color:var(--rosa);margin-top:5px}
+.now-card-one{left:5%;top:8%;--glow:#a879c4;--duration:8s;--delay:-2s;--tilt:-4deg}
+.now-card-two{left:38%;top:5%;--glow:#e7a6d8;--duration:9s;--delay:-5s;--tilt:3deg}
+.now-card-three{right:5%;top:12%;--glow:#9a83df;--duration:7.5s;--delay:-3s;--tilt:4deg}
+.now-card-four{left:19%;bottom:7%;--glow:#d8b66a;--duration:8.5s;--delay:-6s;--tilt:3deg}
+.now-card-five{right:18%;bottom:6%;--glow:#78c8cf;--duration:9.5s;--delay:-1s;--tilt:-3deg}
+.now-editorial-note{max-width:820px;color:var(--texto);font-size:11px;line-height:1.7;margin:20px 0 12px}
+.now-stage.is-paused .now-card{animation-play-state:paused}
+@keyframes nowFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media(max-width:760px){.now-heading{align-items:flex-start}.now-heading-mark{font-size:54px}.now-stage,.now-orbit{min-height:650px}.now-card{width:clamp(135px,37vw,180px);min-height:170px;padding:13px}.now-card strong{font-size:25px}.now-card-one{left:3%;top:5%}.now-card-two{left:auto;right:3%;top:18%}.now-card-three{left:3%;right:auto;top:39%}.now-card-four{left:auto;right:3%;top:57%;bottom:auto}.now-card-five{left:18%;right:auto;top:78%;bottom:auto}.now-controls{width:100%}.now-control{flex:1}}
+@media(max-width:390px){.now-stage,.now-orbit{min-height:700px}.now-card{width:43%;min-height:160px;padding:11px}.now-card-one{left:2%;top:4%}.now-card-two{right:2%;top:20%}.now-card-three{left:2%;top:39%}.now-card-four{right:2%;top:58%}.now-card-five{left:27%;top:79%}.now-card-detail{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.now-card{animation:none!important;transition:none!important}}
+
+/* RECONSTRUÇÃO VISUAL · BECKY NOW + FASHION */
+.header-content{gap:12px}.header-content nav{gap:clamp(8px,1.15vw,15px)}.header-content nav a{font-size:clamp(9px,.78vw,11px);white-space:nowrap}.language-switch{margin-left:2px;white-space:nowrap}
+.now-heading{margin-bottom:18px}.now-heading-mark{display:none}.now-stage{min-height:610px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(83,34,132,.28),transparent 50%),#080510;border:1px solid rgba(230,210,255,.15);border-radius:18px;position:relative;isolation:isolate;perspective:1000px}.now-stage:before{background-image:linear-gradient(rgba(133,102,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(133,102,255,.16) 1px,transparent 1px);background-size:48px 35px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent)}.now-watermark{position:absolute;z-index:-2;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(190px,37vw,430px);font-weight:900;letter-spacing:-.09em;line-height:1;color:rgba(153,127,184,.075);pointer-events:none}.now-floor{position:absolute;z-index:-1;left:-15%;right:-15%;height:230px;bottom:0;transform:perspective(370px) rotateX(62deg);transform-origin:bottom;background-image:linear-gradient(rgba(133,102,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(133,102,255,.2) 1px,transparent 1px);background-size:48px 35px;mask-image:linear-gradient(to top,#000,transparent 92%)}.now-orbit{position:absolute;inset:16px 0 25px;transform-style:preserve-3d}.now-card{position:absolute;width:clamp(82px,9vw,112px);height:clamp(112px,13vw,150px);display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:9px;border:2px solid var(--card-glow,#9b72ff);border-radius:12px;background:linear-gradient(145deg,rgba(18,9,33,.9),rgba(12,5,22,.7));box-shadow:0 0 8px var(--card-glow),inset 0 0 14px color-mix(in srgb,var(--card-glow) 22%,transparent);color:var(--branco);text-decoration:none;overflow:hidden;animation:nowFloat var(--duration,8s) ease-in-out infinite;animation-delay:var(--delay,0s);transition:width .4s,height .4s,box-shadow .4s;backdrop-filter:blur(3px)}.now-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 8%,rgba(5,3,10,.84));pointer-events:none}.now-card strong,.now-card span,.now-card small{position:relative;z-index:1}.now-card-kicker{font-size:7px;letter-spacing:1px;color:#e8d7ff}.now-card strong{font:700 12px Georgia,serif;line-height:1.05}.now-card-detail{font-size:8px;line-height:1.25;color:#e4d9ed}.now-card small{font-size:6px;letter-spacing:.7px;color:#f6a4e5}.now-card:hover,.now-card:focus-visible{width:164px;height:194px;z-index:10;animation-play-state:paused;box-shadow:0 0 14px var(--card-glow),0 0 35px color-mix(in srgb,var(--card-glow) 42%,transparent);outline:none}.now-card-one{left:7%;top:5%;--card-glow:#ff5bd8;--delay:-1s}.now-card-two{left:31%;top:2%;--card-glow:#68e9ff;--delay:-3s}.now-card-three{left:61%;top:6%;--card-glow:#9b72ff;--delay:-5s}.now-card-four{left:82%;top:27%;--card-glow:#ff5bd8;--delay:-2s}.now-card-five{left:12%;top:42%;--card-glow:#9b72ff;--delay:-4s}.now-card-six{left:38%;top:39%;--card-glow:#68e9ff;--delay:-6s}.now-card-seven{left:67%;top:55%;--card-glow:#ff5bd8;--delay:-2s}.now-card-eight{left:28%;top:72%;--card-glow:#9b72ff;--delay:-5s}.now-card-nine{left:83%;top:73%;--card-glow:#68e9ff;--delay:-3s}@keyframes nowFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}.now-stage.is-paused .now-card{animation-play-state:paused}.now-editorial-note{margin-top:14px;color:var(--texto);font-size:11px;line-height:1.6}
+.fashion-redesign{max-width:1240px}.fashion-redesign .fashion-heading-row{align-items:end;margin-bottom:28px}.fashion-redesign .fashion-index{font-size:9px;letter-spacing:2px;color:var(--rosa);text-align:right}.fashion-feature-layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.fashion-feature-photo{position:relative;display:block;min-height:540px;border:1px solid rgba(255,98,214,.65);border-radius:18px;overflow:hidden;box-shadow:0 0 22px #b34cff30,0 0 70px #ff62d61a;background:#17101e}.fashion-feature-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .8s}.fashion-feature-photo:hover>img{transform:scale(1.035)}.fashion-feature-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,5,12,.9))}.fashion-feature-copy{position:absolute;z-index:1;left:28px;right:28px;bottom:28px}.fashion-feature-copy small{letter-spacing:3px;color:#ff9be5;font-size:10px}.fashion-feature-copy h3{font-size:clamp(30px,4vw,52px);margin:10px 0 8px;letter-spacing:-1.5px}.fashion-feature-copy p{max-width:520px;color:#e4d9ed;line-height:1.6;font-size:13px}.fashion-feature-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}.fashion-feature-mini{position:relative;min-height:250px;display:flex;align-items:end;overflow:hidden;border-radius:16px;border:1px solid rgba(168,138,255,.65);background:radial-gradient(circle at 50% 38%,#58316d,#1b1027 62%,#0b0810);box-shadow:0 0 20px #a88aff20;text-decoration:none;color:var(--branco)}.fashion-mini-art{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(28px,4vw,54px) Georgia,serif;letter-spacing:3px;color:rgba(230,210,255,.18)}.fashion-mini-copy{position:relative;z-index:1;padding:20px;background:linear-gradient(180deg,transparent,rgba(7,5,12,.92));width:100%}.fashion-mini-copy small,.fashion-mini-copy em{display:block;color:#f6a4e5;font-size:9px;letter-spacing:2px;font-style:normal}.fashion-mini-copy strong{display:block;margin:7px 0;font-size:23px}.fashion-mini-copy em{color:#d8c7e8;font-size:8px}.fashion-archive-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.fashion-archive-links a{padding:18px;border:1px solid rgba(168,138,255,.38);border-radius:12px;background:linear-gradient(135deg,rgba(40,20,59,.7),rgba(16,11,25,.85));display:flex;flex-direction:column;gap:5px}.fashion-archive-links span{font-size:8px;letter-spacing:2px;color:var(--rosa)}.fashion-archive-links strong{font:700 20px Georgia,serif}.fashion-archive-links small{font-size:9px;color:var(--texto)}.fashion-source-note{margin-top:16px;color:var(--texto);font-size:10px}
+@media(max-width:1000px){.header-content{flex-wrap:wrap}.header-content nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;padding:0 0 12px}.fashion-feature-photo{min-height:490px}}
+@media(max-width:760px){.now-stage{min-height:590px}.now-orbit{inset:10px 0 15px}.now-card{width:74px;height:105px;padding:6px}.now-card:hover,.now-card:focus-visible{width:140px;height:170px}.now-card strong{font-size:9px}.now-card-detail{font-size:7px}.now-card-one{left:5%;top:5%}.now-card-two{left:38%;top:2%}.now-card-three{left:73%;top:8%}.now-card-four{left:15%;top:28%}.now-card-five{left:48%;top:26%}.now-card-six{left:77%;top:33%}.now-card-seven{left:3%;top:56%}.now-card-eight{left:34%;top:57%}.now-card-nine{left:65%;top:58%}.now-watermark{font-size:clamp(170px,48vw,300px)}.now-floor{height:180px;background-size:38px 30px}.fashion-feature-layout{grid-template-columns:1fr}.fashion-feature-photo{min-height:570px}.fashion-feature-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.fashion-feature-mini{min-height:220px}.fashion-feature-copy{left:20px;right:20px;bottom:22px}.fashion-feature-copy h3{font-size:34px}.fashion-archive-links{grid-template-columns:1fr 1fr}.header-content nav{gap:10px}}
+@media(max-width:430px){.fashion-feature-photo{min-height:510px}.fashion-feature-side{grid-template-columns:1fr}.fashion-feature-mini{min-height:250px}.fashion-archive-links{grid-template-columns:1fr}.now-card{width:65px;height:94px}.now-card:hover,.now-card:focus-visible{width:126px;height:152px}.now-card-three{left:70%}.now-card-six{left:75%}.now-card-nine{left:63%}.now-watermark{font-size:170px}}
+@media(prefers-reduced-motion:reduce){.now-card{animation:none!important;transition:none!important}}
+
+/* Imagens editoriais verificadas para Becky Now e Fashion */
+.now-card{overflow:hidden;display:flex;flex-direction:column;gap:.45rem;padding:0 0 1rem!important;background:rgba(15,12,24,.96)!important}
+.now-card img{width:100%;height:clamp(105px,13vw,170px);object-fit:cover;display:block;border-radius:inherit;margin-bottom:.25rem}
+.now-card .now-card-kicker,.now-card strong,.now-card .now-card-detail,.now-card small{margin-left:1rem;margin-right:1rem}
+.fashion-archive-links a{overflow:hidden}
+.fashion-archive-links a img{width:100%;height:150px;object-fit:cover;display:block;margin-bottom:1rem;border-radius:10px}
+@media(max-width:700px){.now-card img{height:110px}.fashion-archive-links a img{height:125px}}
+
+.fashion-feature-mini{position:relative;overflow:hidden}.fashion-feature-mini>img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}.fashion-feature-mini .fashion-mini-copy{position:absolute;left:0;right:0;bottom:0;padding:1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff}.fashion-feature-mini .fashion-mini-copy strong,.fashion-feature-mini .fashion-mini-copy em,.fashion-feature-mini .fashion-mini-copy small{color:#fff}
+
+/* Prévia incorporada do X: ELLE x Ralph Lauren */
+.now-video-test{margin:28px auto 12px;max-width:820px;padding:22px;border:1px solid rgba(168,138,255,.38);border-radius:16px;background:linear-gradient(135deg,rgba(40,20,59,.65),rgba(16,11,25,.9));color:var(--branco)}
+.now-video-test h3{font:700 17px Georgia,serif;letter-spacing:1.5px;margin:0 0 8px;color:var(--rosa)}
+.now-video-test p{font-size:12px;line-height:1.6;color:var(--texto)}
+.now-video-test .twitter-tweet{margin:16px auto!important}
+
 </style>
 <style id="site-refinements-2026-12">
 /* Cabeçalho: mais respiro para a navegação e seletor de idioma */
@@ -2222,6 +2319,37 @@
     background: rgba(232,160,213,.08);
   }
 }
+/* Becky Now: grade editorial limpa e linha do tempo acessível */
+.now-stage{min-height:0!important;height:auto!important;overflow:visible!important;perspective:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.now-stage:before,.now-watermark,.now-floor{display:none!important}
+.now-orbit{position:static!important;inset:auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;transform:none!important;perspective:none!important}
+.now-card{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0 0 18px!important;display:flex!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;border:1px solid var(--card-glow,#9b72ff)!important;border-radius:15px!important;overflow:hidden!important;background:#100b1c!important;box-shadow:0 0 12px color-mix(in srgb,var(--card-glow,#9b72ff) 25%,transparent)!important;animation:none!important;transform:none!important;transition:transform .25s,box-shadow .25s!important}
+.now-card img,.now-brand-art{display:block!important;position:relative!important;width:100%!important;height:190px!important;min-height:190px!important;object-fit:cover!important;object-position:center 30%!important;border-radius:0!important;margin:0!important;flex:none!important}
+.now-brand-art{display:grid!important;place-items:center!important;text-align:center!important;background:radial-gradient(circle at 50% 35%,#3d2b5c,#130b20 70%)!important;color:#fff!important;font:700 32px Georgia,serif!important;letter-spacing:2px!important}
+.now-card:before,.now-card:after{display:none!important}
+.now-card .now-card-kicker,.now-card strong,.now-card .now-card-detail,.now-card small{position:relative!important;z-index:1!important;margin-left:17px!important;margin-right:17px!important}
+.now-card .now-card-kicker{font-size:9px!important;letter-spacing:1.3px!important;color:#d7b8f5!important;margin-top:3px!important}
+.now-card strong{font:700 20px Georgia,serif!important;line-height:1.12!important;color:#fff!important}
+.now-card .now-card-detail{font-size:12px!important;line-height:1.5!important;color:#ded5e8!important;max-height:2.9em;overflow:hidden;transition:max-height .35s ease!important}
+.now-card .now-card-detail b{font-weight:700;color:#fff}
+.now-card small{font-size:9px!important;letter-spacing:1px!important;color:#f6a4e5!important;margin-top:auto!important;padding-top:4px!important}
+.now-card:hover,.now-card:focus-visible{width:100%!important;height:auto!important;z-index:2!important;transform:translateY(-4px)!important;outline:2px solid var(--card-glow,#9b72ff)!important;outline-offset:3px!important;box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 20px color-mix(in srgb,var(--card-glow,#9b72ff) 35%,transparent)!important}
+.now-card:hover .now-card-detail,.now-card:focus-visible .now-card-detail{max-height:15em!important}
+.now-stage.now-timeline-view .now-orbit{display:flex!important;flex-direction:column!important;gap:14px!important;max-width:900px!important;margin:0 auto!important}
+.now-stage.now-timeline-view .now-card{display:grid!important;grid-template-columns:170px minmax(0,1fr)!important;grid-template-rows:auto auto auto 1fr!important;column-gap:18px!important;padding:0 16px 14px 0!important;min-height:145px!important}
+.now-stage.now-timeline-view .now-card img,.now-stage.now-timeline-view .now-brand-art{grid-column:1!important;grid-row:1/5!important;width:170px!important;height:100%!important;min-height:145px!important;object-fit:cover!important}
+.now-stage.now-timeline-view .now-card .now-card-kicker{grid-column:2!important;margin-top:14px!important}
+.now-stage.now-timeline-view .now-card strong{grid-column:2!important}
+.now-stage.now-timeline-view .now-card .now-card-detail{grid-column:2!important;max-height:4.5em!important}
+.now-stage.now-timeline-view .now-card small{grid-column:2!important}
+.now-source-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin:24px 0;padding:15px 18px;border-top:1px solid rgba(168,138,255,.25);border-bottom:1px solid rgba(168,138,255,.25)}
+.now-source-strip span{font-size:9px;letter-spacing:1.5px;color:var(--rosa)}.now-source-strip a{font-size:11px;color:var(--texto);text-decoration:none}.now-source-strip a:hover{color:var(--branco)}
+.now-controls{display:flex;gap:8px;flex-wrap:wrap}.now-control[aria-pressed="true"]{border-color:var(--rosa);background:rgba(231,166,216,.13)}
+@media(max-width:850px){.now-orbit{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}.now-card img,.now-brand-art{height:165px!important;min-height:165px!important}}
+@media(max-width:560px){.now-orbit{grid-template-columns:1fr!important;gap:14px!important}.now-card img,.now-brand-art{height:210px!important;min-height:210px!important}.now-stage.now-timeline-view .now-card{grid-template-columns:112px minmax(0,1fr)!important;column-gap:12px!important}.now-stage.now-timeline-view .now-card img,.now-stage.now-timeline-view .now-brand-art{width:112px!important;min-height:150px!important}.now-stage.now-timeline-view .now-card strong{font-size:16px!important}.now-stage.now-timeline-view .now-card .now-card-detail{font-size:10px!important}}
+
+
+.fashion-brand-art{height:150px;display:grid;place-items:center;text-align:center;border-radius:10px;margin-bottom:1rem;background:radial-gradient(circle at 50% 35%,#50315d,#160d22 72%);color:#fff;font:700 30px Georgia,serif;letter-spacing:2px}
 </style>
 
 </head>
@@ -2249,11 +2377,12 @@
 <a href="#characters">PERSONAGENS</a>
 <a href="#projetos">FÃS</a>
 <a href="#musica">UNSPOKEN</a>
+<a href="#fashion">FASHION</a>
 <a href="#canais-oficiais">CANAIS OFICIAIS</a>
 <a href="#calendar">CALENDÁRIO</a>
 <a href="#show">GUIA DO SHOW</a>
 <a href="#timeline">TRAJETÓRIA</a>
-<a href="#novidades">NOVIDADES</a>
+<a href="#novidades">BECKY NOW</a>
 <a href="#sobre">PORTAL</a></nav>
 <div aria-label="Escolher idioma / Choose language" class="language-switch">
 <button aria-label="Português" aria-pressed="true" class="language-option active" data-language="pt" type="button">
@@ -2680,29 +2809,20 @@
 </div>
 </section>
 <!-- CANAIS OFICIAIS -->
-<section class="section fashion-section" id="fashion"><div class="container fashion-editorial">
-<div class="fashion-heading-row"><div><p class="section-tag">MODA · CAMPANHAS · EDITORIAIS</p><h2 class="section-title">Becky na <span class="pink">Moda.</span></h2><p class="section-description">Um arquivo visual de marcas, campanhas e momentos de moda.</p></div><span class="fashion-index">01 — 04<br/>ARQUIVO DE MODA</span></div>
-<div class="fashion-editorial-grid">
-<a aria-label="Miu Miu — anúncio de Becky Armstrong como embaixadora" class="fashion-cover fashion-cover-main" href="https://elle.com.sg/fashion/rebecca-becky-armstrong-miu-miu-ambassador-announcement-2026/" rel="noopener noreferrer" target="_blank">
-<img alt="Becky Armstrong em imagem editorial da Miu Miu, com fundo roxo" loading="lazy" src="data:image/webp;base64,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"/>
-<span class="fashion-cover-shade"></span><span class="fashion-cover-copy"><small>EMBAIXADORA DA MARCA · 2026</small><strong>MIU MIU</strong><em>NOVO CAPÍTULO NA MODA ↗</em></span><span class="fashion-cover-number">01</span>
-</a>
-<a class="fashion-cover fashion-cover-tods" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" rel="noopener noreferrer" target="_blank">
-<img alt="Becky Armstrong em editorial da TOD’S" loading="lazy" src="https://www.lofficielsingapore.com/_next/image?q=75&amp;url=https%3A%2F%2Fwww.datocms-assets.com%2F55010%2F1785817339-tod_s-brand-ambassador-rebecca-patricia-armstrong-1-2.jpg%3Fauto%3Dformat%252Ccompress%26cs%3Dsrgb&amp;w=1200"/><span class="fashion-cover-shade"></span><span class="fashion-cover-copy"><small>EMBAIXADORA DA MARCA · 2026</small><strong>TOD’S</strong><em>CONHEÇA A PARCERIA ↗</em></span><span class="fashion-cover-number">02</span>
-</a>
-<a class="fashion-brand-mini fashion-brand-photo loreal-mini" href="https://www.youtube.com/watch?v=lbdGZdTtlm8" rel="noopener noreferrer" target="_blank"><img alt="Becky Armstrong chegando ao desfile Le Défilé da L’Oréal Paris, em Paris" loading="lazy" src="https://img.youtube.com/vi/lbdGZdTtlm8/hqdefault.jpg"/><span class="mini-brand-shade"></span><span class="mini-brand-mark">L’ORÉAL <i>PARIS</i></span><span class="mini-brand-copy"><small>LE DÉFILÉ · 2026</small><strong>Paris Fashion Week</strong><em>VER VÍDEO OFICIAL ↗</em></span><span class="fashion-cover-number">03</span></a>
-<a class="fashion-brand-mini wacay-mini wacay-editorial-tile" href="https://x.com/beckyentofc/status/2114304407202611630?a=fcGNX0fCKdAj6e8SXtc&amp;s=20" rel="noopener noreferrer" target="_blank"><span class="wacay-wordmark">WACAY</span><span class="wacay-description"><small>DESFILE · 2026</small><strong>WACAY Garden</strong><em>VER PUBLICAÇÃO DA EQUIPE ↗</em></span><span class="fashion-cover-number">04</span></a>
+<section class="section fashion-section" id="fashion"><div class="container fashion-editorial fashion-redesign">
+<div class="fashion-heading-row"><div><p class="section-tag">MODA · CAMPANHAS · EDITORIAIS</p><h2 class="section-title">FASHION<span class="pink">.</span></h2><p class="section-description">Capas, campanhas, nomeações e editoriais de Becky Armstrong publicados por revistas e marcas. Fontes originais e textos em português.</p></div><span class="fashion-index">FASHION<br/>EDITORIAL ARCHIVE</span></div>
+<div class="fashion-feature-layout">
+<a aria-label="Abrir anúncio oficial de Becky como embaixadora da Tod's" class="fashion-feature-photo" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" rel="noopener noreferrer" target="_blank"><img alt="Becky Armstrong em look marrom da campanha Tod's" loading="lazy" src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg"/><div class="fashion-feature-copy"><small>BRAND AMBASSADOR / TOD'S</small><h3>Elegância em movimento</h3><p>Rebecca Patricia Armstrong, embaixadora da Tod's. Foto e link mantidos conforme sua aprovação.</p></div></a>
+<div class="fashion-feature-side">
+<a class="fashion-feature-mini fashion-miu" href="https://harpersbazaar.co.th/fashion/interview/rebecca-patricia-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong na capa digital Harper's Bazaar Thailand com Miu Miu" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>Harper's Bazaar × Miu Miu</strong><em>Entrevista e editorial Miu Miu Holiday 2026 ↗</em><small class="fashion-image-credit">Imagem: Vogue Thailand / Wikimedia Commons · CC BY 4.0</small></span></a>
+<a class="fashion-feature-mini fashion-editorial" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand usando Ralph Lauren" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>ELLE × Ralph Lauren</strong><em>Editorial e publicação original da ELLE Thailand ↗</em></span></a>
+</div></div>
+<div class="fashion-archive-links">
+<a href="https://x.com/search?q=from%3ALOrealParisTH%20Becky%20since%3A2026-12-20&src=typed_query" target="_blank" rel="noopener noreferrer"><div class="fashion-brand-art">L'ORÉAL<br/>PARIS</div><span>BEAUTY AMBASSADOR · HOLIDAY 2026</span><strong>L'Oréal Paris Thailand</strong><small>Campanha de fim de ano com Becky e produtos da marca ↗</small></a>
+<a href="https://x.com/MIUMIUofficial/status/2124791286935007504" target="_blank" rel="noopener noreferrer"><span>ANÚNCIO DA MARCA</span><strong>Miu Miu × Becky</strong><small>Publicação oficial da nomeação como embaixadora ↗</small></a>
+<a href="https://elle.com.sg/fashion/rebecca-becky-armstrong-miu-miu-ambassador-announcement-2026/" target="_blank" rel="noopener noreferrer"><span>PERFIL DA EMBAIXADORA</span><strong>Becky para Miu Miu</strong><small>Leia sobre a nomeação e a parceria ↗</small></a>
 </div>
-<div class="fashion-footer-line"><span>ARQUIVO DE MODA</span><span>EMBAIXADORAS · EVENTOS · PARTICIPAÇÕES</span></div>
-<div class="fashion-moments">
-<div class="fashion-moments-head"><div><h3>Presenças e momentos de moda</h3><p>Participações em eventos e experiências de marca. Esta área não indica, por si só, um vínculo de embaixadora.</p></div><span class="fashion-index">EVENTOS · 2026</span></div>
-<div class="fashion-moments-track">
-<article class="fashion-moment"><small>01 · Ralph Lauren · Austrália</small><strong>Australian Open</strong><p>Becky esteve no torneio como convidada da Ralph Lauren, em Melbourne, em fevereiro de 2026.</p><a href="https://x.com/beckyentofc" rel="noopener noreferrer" target="_blank">ACOMPANHAR PUBLICAÇÕES DA EQUIPE ↗</a></article>
-<article class="fashion-moment"><small>02 · Ralph Lauren · Japão</small><strong>PoloFest, Tóquio</strong><p>Participação como convidada da marca no festival PoloFest, em outubro de 2026.</p><a href="https://www.ralphlauren.com/" rel="noopener noreferrer" target="_blank">SITE OFICIAL RALPH LAUREN ↗</a></article>
-<article class="fashion-moment"><small>03 · MAX&amp;Co. · Ásia</small><strong>Eventos e aparições</strong><p>Momentos associados à marca em eventos e ativações. Novas entradas serão adicionadas quando houver publicação oficial verificável.</p><a href="https://www.maxandco.com/" rel="noopener noreferrer" target="_blank">SITE OFICIAL MAX&amp;CO. ↗</a></article>
-</div>
-<p class="fashion-source-note">A curadoria prioriza comunicados das marcas, da Becky Entertainment e páginas oficiais dos eventos. Links de fandom não são utilizados como fonte primária.</p>
-</div>
+<p class="fashion-source-note">WACAY e MAX&Co. permanecem fora desta seleção até haver matéria ou publicação específica verificável sobre Becky. Evitamos páginas genéricas de marcas ou seletores de país.</p>
 </div></section>
 <section class="section music" id="canais-oficiais">
 <div class="container">
@@ -2913,119 +3033,21 @@
 <p class="timeline-note">Arquivo em expansão. As capas gráficas identificam projetos quando uma imagem editorial específica não está disponível. / Archive in progress.</p>
 </div></section>
 <section class="section news" id="novidades">
-<div class="container">
-<p class="section-tag">NA IMPRENSA</p>
-<h2 class="section-title">
-                    Becky em <span class="pink">destaque.</span>
-</h2>
-<p class="section-description">
-                    Notícias e entrevistas sobre Becky Armstrong em veículos de imprensa.
-                    A busca prioriza publicações que mencionam o nome completo da artista,
-                    filtra títulos que não parecem ser sobre ela e mostra as mais recentes primeiro.
-                </p>
-<!-- |Inclisão manual: independente da busca automática por RSS -->
-<section aria-labelledby="selectedNewsTitle" class="selected-news">
-<div class="selected-news-heading">
-<div>
-<p class="section-tag">ÚLTIMOS EVENTOS</p>
-<h3 id="selectedNewsTitle">Notícias <span class="pink">selecionadas.</span></h3>
-</div>
-<div class="selected-news-carousel-tools">
-<p>Seleção em destaque</p>
-<div class="carousel-controls">
-<button aria-label="Notícias anteriores" class="carousel-button" id="previousNews">←</button>
-<button aria-label="Próximas notícias" class="carousel-button" id="nextNews">→</button>
-</div>
-</div>
-</div>
-<div class="selected-news-track" id="selectedNewsTrack">
-<article class="selected-news-card">
-<span class="selected-news-source">MIU MIU</span>
-<h4>Miu Miu Brand Ambassador</h4>
-<p class="selected-news-date">Publicação no X</p>
-<div class="selected-news-preview">
-<blockquote class="twitter-tweet" data-dnt="true">
-<a href="https://x.com/MIUMIUofficial/status/2124791286935007504?s=46">Ver publicação da Miu Miu no X</a>
-</blockquote>
-</div>
-<a class="selected-news-link" href="https://x.com/MIUMIUofficial/status/2124791286935007504?s=46" rel="noopener noreferrer" target="_blank">
-                                VER PUBLICAÇÃO NO X ↗
-                            </a>
-</article>
-<article class="selected-news-card">
-<span class="selected-news-source">TOD'S</span>
-<h4>Tod's Brand Ambassador</h4>
-<p class="selected-news-date">Publicação no X</p>
-<div class="selected-news-preview">
-<blockquote class="twitter-tweet" data-dnt="true">
-<a href="https://x.com/Tods/status/2127682593508270276?s=46">Ver publicação da Tod's no X</a>
-</blockquote>
-</div>
-<a class="selected-news-link" href="https://x.com/Tods/status/2127682593508270276?s=46" rel="noopener noreferrer" target="_blank">
-                                VER PUBLICAÇÃO NO X ↗
-                            </a>
-</article>
-<article class="selected-news-card">
-<span class="selected-news-source">VARIETY</span>
-<h4>CAA</h4>
-<p class="selected-news-date">Publicação no X</p>
-<div class="selected-news-preview">
-<blockquote class="twitter-tweet" data-dnt="true">
-<a href="https://x.com/Variety/status/2047654301389008960?s=46">Ver publicação da Variety no X</a>
-</blockquote>
-</div>
-<a class="selected-news-link" href="https://x.com/Variety/status/2047654301389008960?s=46" rel="noopener noreferrer" target="_blank">
-                                VER PUBLICAÇÃO NO X ↗
-                            </a>
-</article>
-<article class="selected-news-card">
-<span class="selected-news-source">NEXT APPLE NEWS · TAIWAN</span>
-<h4>Becky Armstrong participa de The Sound of MAX&Co. em Taipei</h4>
-<p class="selected-news-date">11 de dezembro de 2026 · Moda e evento</p>
-<div class="selected-news-preview">
-<p class="selected-news-excerpt">A artista marcou presença na festa musical da MAX&Co. em Taipei, usando peças da coleção Primavera/Verão 2027. A publicação também destaca sua participação como convidada especial no evento.</p>
-</div>
-<a class="selected-news-link" href="https://news.nextapple.com/entertainment/20261211/E419893CE41AE162D8B711BB3220FE16" rel="noopener noreferrer" target="_blank">LER MATÉRIA ORIGINAL ↗</a>
-</article>
-<article class="selected-news-card">
-<span class="selected-news-source">WHAT'S ON MANILA</span>
-<h4>UNSPOKEN: Becky Armstrong abre sua primeira turnê mundial em Manila</h4>
-<p class="selected-news-date">13 de dezembro de 2026 · Música e turnê</p>
-<div class="selected-news-preview">
-<p class="selected-news-excerpt">Manila recebeu a abertura da primeira turnê mundial de Becky Armstrong. O show aconteceu no Samsung Hall, no SM Aura Premier, e celebrou o primeiro EP da artista, UNSPOKEN.</p>
-</div>
-<a class="selected-news-link" href="https://whatsonmnl.com/event/rebecca-armstrong-unspoken-tour-manila-2026" rel="noopener noreferrer" target="_blank">LER MATÉRIA / EVENTO ↗</a>
-</article>
-</div>
-<p class="selected-news-editor-note">Seleção editorial adicionada manualmente. As matérias abrem nas fontes originais.</p>
-</section>
-<div class="news-toolbar">
-<span aria-live="polite" class="news-status" id="newsStatus">
-                        Preparando as notícias…
-                    </span>
-<button class="button button-outline" id="refreshNews" type="button">
-                        ATUALIZAR NOTÍCIAS ↻
-                    </button>
-</div>
-<div aria-live="polite" class="news-grid" id="newsGrid">
-<article class="news-card">
-<span class="news-category">NOTÍCIAS</span>
-<h3>Carregando matérias…</h3>
-<p>As publicações recentes aparecerão aqui quando a busca for concluída.</p>
-</article>
-</div>
-<p class="news-disclaimer">
-                    A busca é atualizada quando a página é aberta ou quando você toca em atualizar;
-                    não é uma transmissão em tempo real. A seleção depende da indexação do Google
-                    Notícias e do serviço RSS externo. Confira sempre a matéria original, a data
-                    e o veículo responsável. Publicações de fãs e posts de redes sociais não são
-                    tratados como matérias jornalísticas.
-                </p>
-<a class="project-link" href="https://news.google.com/search?q=%22Becky%20Armstrong%22%20OR%20%22Rebecca%20Armstrong%22%20%28site%3Abillboardphilippines.com%20OR%20site%3Aabs-cbn.com%20OR%20site%3Astandard.co.th%20OR%20site%3Atatlerasia.com%20OR%20site%3Aharpersbazaar.com.sg%20OR%20site%3Aelle.com.sg%20OR%20site%3Avariety.com%20OR%20site%3Avogue.com.tw%29&amp;hl=en-US&amp;gl=US&amp;ceid=US%3Aen" rel="noopener noreferrer" target="_blank">
-                    VER RESULTADOS NO GOOGLE NOTÍCIAS ↗
-                </a>
-</div>
-</section>
+<div class="container becky-now-editorial">
+<div class="now-heading"><div><p class="section-tag">NOTÍCIAS · CURADORIA SEMANAL</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">As novidades mais recentes de Becky Armstrong, selecionadas em fontes oficiais, revistas, marcas e veículos de entretenimento. Cada matéria abre sua publicação original.</p></div></div>
+<div class="now-toolbar"><span class="now-live-label"><i></i> ATUALIZAÇÃO EDITORIAL DIÁRIA</span><div class="now-controls"><button class="now-control" id="nowGrid" type="button" aria-pressed="true">VER EM GRADE</button><button class="now-control" id="nowTimeline" type="button" aria-pressed="false">VER LINHA DO TEMPO</button></div></div>
+<div class="now-stage now-grid-view" id="nowStage" aria-label="Notícias recentes de Becky Armstrong"><div class="now-orbit" id="nowOrbit">
+<a class="now-card now-card-one" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-card-kicker">21 DEZ · MODA</span><strong>ELLE × RALPH LAUREN</strong><span class="now-card-detail">Capa digital de dezembro com looks Fall/Winter 2026. <b>Veja também o editorial e os bastidores.</b></span><small>ABRIR PUBLICAÇÃO ORIGINAL ↗</small></a>
+<a class="now-card now-card-two" href="https://x.com/search?q=from%3ALOrealParisTH%20Becky%20since%3A2026-12-20&src=typed_query" target="_blank" rel="noopener noreferrer"><div class="now-brand-art loreal-art">L'ORÉAL<br>PARIS</div><span class="now-card-kicker">22 DEZ · BELEZA</span><strong>L'ORÉAL PARIS THAILAND</strong><span class="now-card-detail">Campanha de fim de ano com Becky e seleção de produtos da marca.</span><small>LOCALIZAR PUBLICAÇÃO DA MARCA ↗</small></a>
+<a class="now-card now-card-three" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong na capa digital Harper's Bazaar Thailand com Miu Miu" loading="lazy"><span class="now-card-kicker">10 DEZ · MODA</span><strong>HARPER'S BAZAAR × MIU MIU</strong><span class="now-card-detail">Capa digital de dezembro com looks Miu Miu Holiday 2026.</span><small>LER MATÉRIA ORIGINAL ↗</small></a>
+<a class="now-card now-card-four" href="https://x.com/search?q=from%3Abeckyentofc%20Merry%20Christmas&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Mensagem de Natal da Becky Entertainment" loading="lazy"><span class="now-card-kicker">25 DEZ · EQUIPE OFICIAL</span><strong>NATAL COM BECKY</strong><span class="now-card-detail">Mensagem de boas festas publicada pela Becky Entertainment.</span><small>LOCALIZAR POST ORIGINAL ↗</small></a>
+<a class="now-card now-card-five" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para a Tod's" loading="lazy"><span class="now-card-kicker">2026 · MODA</span><strong>TOD'S</strong><span class="now-card-detail">Rebecca Patricia Armstrong como embaixadora da marca.</span><small>VER ANÚNCIO OFICIAL ↗</small></a>
+<a class="now-card now-card-six" href="https://x.com/search?q=from%3ABellyOfficialTH%20Becky%20since%3A2026-12-18&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HcK1ThhqtI.jpg" alt="Conteúdo Becky’s Little Kitchen ligado à marca Belly" loading="lazy"><span class="now-card-kicker">DEZ · CONTEÚDO</span><strong>BECKY'S LITTLE KITCHEN</strong><span class="now-card-detail">Conteúdo culinário ligado à marca Belly e às novidades da campanha.</span><small>LOCALIZAR PUBLICAÇÃO ↗</small></a>
+</div></div>
+<p class="now-editorial-note">A curadoria diária separa notícias novas, atualizações de matérias já publicadas e conteúdos antigos republicados. Os cards só entram na página após seleção editorial. A lista será ampliada conforme novas pautas verificadas forem aprovadas.</p>
+<div class="now-video-test"><h3>VÍDEO EM TESTE · ELLE × RALPH LAUREN</h3><p>Prévia incorporada da publicação da ELLE Thailand. A reprodução depende do carregamento dos widgets do X e das permissões da plataforma.</p><blockquote class="twitter-tweet"><a href="https://x.com/ELLEThailand/status/2134982216811941897"></a></blockquote></div>
+<div class="now-source-strip"><span>FONTES MONITORADAS</span><a href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer">@beckyentofc</a><a href="https://x.com/AngelssBecky" target="_blank" rel="noopener noreferrer">@AngelssBecky</a><a href="https://x.com/ELLEThailand" target="_blank" rel="noopener noreferrer">ELLE Thailand</a><a href="https://x.com/bazaarthailand" target="_blank" rel="noopener noreferrer">Harper's Bazaar Thailand</a><a href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer">L'Oréal Paris TH</a></div>
+</div></section>
 <!-- BECKY DATABASE -->
 <section class="section about" id="sobre">
 <div class="container about-grid">
@@ -3077,6 +3099,11 @@
 <p class="footer-credit">
                     Desenvolvido por <strong>Juliana Carolina</strong>
 </p>
+<div class="footer-contact">
+    <div class="footer-contact-label">Entre em contato</div>
+    <p>Tem uma informação, sugestão, correção ou proposta de parceria? Escreva para o Becky Database Brasil.</p>
+    <a href="mailto:contato@beckydatabase.com">contato@beckydatabase.com</a>
+</div>
 </div>
 <p class="footer-disclaimer">
                 Projeto independente criado por fãs.
@@ -3125,160 +3152,24 @@
 
 
 
-        // CARROSSEL DE PRESS & NEWS — acompanha o padrão visual de Projetos de Fãs.
-        const selectedNewsTrack = document.getElementById("selectedNewsTrack");
-        const nextNewsButton = document.getElementById("nextNews");
-        const previousNewsButton = document.getElementById("previousNews");
-        if (selectedNewsTrack && nextNewsButton && previousNewsButton) {
-            nextNewsButton.addEventListener("click", function () {
-                selectedNewsTrack.scrollBy({ left: 336, behavior: "smooth" });
+        // BECKY NOW: alternância entre grade editorial e linha do tempo.
+        const nowStage = document.getElementById("nowStage");
+        const nowGrid = document.getElementById("nowGrid");
+        const nowTimeline = document.getElementById("nowTimeline");
+        if (nowStage && nowGrid && nowTimeline) {
+            nowGrid.addEventListener("click", function () {
+                nowStage.classList.remove("now-timeline-view");
+                nowStage.classList.add("now-grid-view");
+                nowGrid.setAttribute("aria-pressed", "true");
+                nowTimeline.setAttribute("aria-pressed", "false");
             });
-            previousNewsButton.addEventListener("click", function () {
-                selectedNewsTrack.scrollBy({ left: -336, behavior: "smooth" });
+            nowTimeline.addEventListener("click", function () {
+                nowStage.classList.remove("now-grid-view");
+                nowStage.classList.add("now-timeline-view");
+                nowGrid.setAttribute("aria-pressed", "false");
+                nowTimeline.setAttribute("aria-pressed", "true");
             });
         }
-
-        // NOTÍCIAS: dois feeds (Brasil + internacional), filtro por nome no título e ordem mais recente primeiro.
-        const newsGrid = document.getElementById("newsGrid");
-        const newsStatus = document.getElementById("newsStatus");
-        const refreshNewsButton = document.getElementById("refreshNews");
-
-        const trustedSources = [
-            "globo.com", "g1.globo.com", "abs-cbn.com", "billboardphilippines.com",
-            "harpersbazaar.com.sg", "tatlerasia.com", "bangkokpost.com",
-            "thestandard.co", "variety.com", "vogue.com.tw", "elle.com.sg"
-        ];
-
-        const newsSearchTerms =
-            '"Becky Armstrong" OR "Rebecca Armstrong" ' +
-            '(site:globo.com OR site:g1.globo.com OR site:abs-cbn.com ' +
-            'OR site:billboardphilippines.com OR site:harpersbazaar.com.sg ' +
-            'OR site:tatlerasia.com OR site:bangkokpost.com OR site:thestandard.co ' +
-            'OR site:variety.com OR site:vogue.com.tw OR site:elle.com.sg)';
-
-        const newsFeeds = [
-            "https://news.google.com/rss/search?q=" + encodeURIComponent(newsSearchTerms) + "&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-            "https://news.google.com/rss/search?q=" + encodeURIComponent(newsSearchTerms) + "&hl=en-US&gl=US&ceid=US:en"
-        ];
-
-        function formatNewsDate(dateString) {
-            const date = new Date(dateString);
-            if (Number.isNaN(date.getTime())) return document.documentElement.lang === "en" ? "Date unavailable" : "Data não informada";
-            return date.toLocaleDateString(
-                document.documentElement.lang === "en" ? "en-US" : "pt-BR",
-                { day: "2-digit", month: "short", year: "numeric" }
-            );
-        }
-
-        function isAboutBecky(item) {
-            const title = (item.title || "").toLowerCase();
-            return title.includes("becky armstrong") || title.includes("rebecca armstrong");
-        }
-
-        function isTrustedResult(item) {
-            const author = (item.author || "").toLowerCase();
-            const title = (item.title || "").toLowerCase();
-            const link = (item.link || "").toLowerCase();
-            return trustedSources.some(function (domain) {
-                return author.includes(domain) || title.includes(domain) || link.includes(domain);
-            }) || link.includes("news.google.com");
-        }
-
-        async function loadNews() {
-            newsStatus.textContent = document.documentElement.lang === "en" ? "Searching for recent news…" : "Buscando notícias recentes…";
-            refreshNewsButton.disabled = true;
-            refreshNewsButton.textContent = document.documentElement.lang === "en" ? "LOADING…" : "CARREGANDO…";
-
-            try {
-                const results = await Promise.allSettled(newsFeeds.map(function (feed) {
-                    const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed);
-                    return fetch(apiUrl).then(function (response) {
-                        if (!response.ok) throw new Error("Falha ao consultar feed");
-                        return response.json();
-                    });
-                }));
-
-                let items = [];
-                results.forEach(function (result) {
-                    if (result.status === "fulfilled" && result.value.status === "ok" && Array.isArray(result.value.items)) {
-                        items = items.concat(result.value.items);
-                    }
-                });
-
-                const seen = new Set();
-                items = items.filter(function (item) {
-                    if (!isAboutBecky(item) || !isTrustedResult(item)) return false;
-                    const key = (item.title || "").toLowerCase().trim();
-                    if (seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
-                });
-
-                items.sort(function (a, b) {
-                    return new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime();
-                });
-                items = items.slice(0, 9);
-
-                if (items.length === 0) throw new Error("Nenhuma matéria qualificada encontrada agora.");
-
-                newsGrid.innerHTML = "";
-                items.forEach(function (item) {
-                    const card = document.createElement("article");
-                    card.className = "news-card";
-
-                    const category = document.createElement("span");
-                    category.className = "news-category";
-                    category.textContent = document.documentElement.lang === "en" ? "LATEST PRESS COVERAGE" : "IMPRENSA · MAIS RECENTE";
-
-                    const title = document.createElement("h3");
-                    title.textContent = item.title || (document.documentElement.lang === "en" ? "Open article" : "Abrir matéria");
-
-                    const source = document.createElement("p");
-                    source.className = "news-source";
-                    source.textContent = item.author || (document.documentElement.lang === "en" ? "News outlet" : "Veículo de comunicação");
-
-                    const date = document.createElement("p");
-                    date.className = "news-date";
-                    date.textContent = formatNewsDate(item.pubDate);
-
-                    const link = document.createElement("a");
-                    link.className = "project-link";
-                    link.href = item.link;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    link.textContent = document.documentElement.lang === "en" ? "READ ARTICLE ↗" : "LER MATÉRIA ↗";
-
-                    card.append(category, title, source, date, link);
-                    newsGrid.appendChild(card);
-                });
-
-                newsStatus.textContent = document.documentElement.lang === "en" ? items.length + " articles matched by title · newest first" : items.length + " matérias verificadas pelo título · mais recentes primeiro";
-            } catch (error) {
-                newsGrid.innerHTML = "";
-                const card = document.createElement("article");
-                card.className = "news-card";
-                const title = document.createElement("h3");
-                title.textContent = document.documentElement.lang === "en" ? "Could not load qualifying articles right now." : "Não foi possível carregar matérias qualificadas agora.";
-                const message = document.createElement("p");
-                message.textContent = document.documentElement.lang === "en" ? "Try refreshing or search directly on news outlets and Google News." : "Tente atualizar novamente ou consulte a busca diretamente nos veículos e no Google Notícias.";
-                const link = document.createElement("a");
-                link.className = "project-link";
-                link.href = "https://news.google.com/search?q=" + encodeURIComponent('"Becky Armstrong" OR "Rebecca Armstrong"') + "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = document.documentElement.lang === "en" ? "SEARCH BECKY ARMSTRONG ↗" : "BUSCAR BECKY ARMSTRONG ↗";
-                card.append(title, message, link);
-                newsGrid.appendChild(card);
-                newsStatus.textContent = document.documentElement.lang === "en" ? "External feed unavailable or no qualifying results." : "Feed externo indisponível ou sem resultados qualificados.";
-            } finally {
-                refreshNewsButton.disabled = false;
-                refreshNewsButton.textContent = document.documentElement.lang === "en" ? "REFRESH NEWS ↻" : "ATUALIZAR NOTÍCIAS ↻";
-            }
-        }
-
-        window.refreshNewsLanguage = loadNews;
-        refreshNewsButton.addEventListener("click", loadNews);
-        loadNews();
 
         // CARROSSEL DOS PROJETOS
 
@@ -3313,6 +3204,29 @@
         const originalLanguage = document.documentElement.lang || "pt-BR";
 
         const translations = {
+"BECKY NOW": "BECKY NOW",
+"FASHION FILES": "FASHION FILES",
+"NA IMPRENSA · ATUALIZAÇÕES": "PRESS · UPDATES",
+"Um painel vivo com notícias, eventos e publicações selecionadas. Cada card abre a fonte original.": "A living news panel with selected stories, events and posts. Each card opens the original source.",
+"CURADORIA EDITORIAL": "EDITORIAL CURATION",
+"PAUSAR MOVIMENTO": "PAUSE MOTION",
+"RETOMAR MOVIMENTO": "RESUME MOTION",
+"REORGANIZAR PAINEL ↗": "REARRANGE PANEL ↗",
+"MODA · 2026": "FASHION · 2026",
+"Becky Armstrong · publicação oficial da marca": "Becky Armstrong · brand's official post",
+"ABRIR PUBLICAÇÃO ↗": "OPEN POST ↗",
+"Rebecca Patricia Armstrong · embaixadora da marca": "Rebecca Patricia Armstrong · brand ambassador",
+"IMPRENSA · 2026": "PRESS · 2026",
+"Publicação da revista sobre Becky Armstrong": "Magazine post about Becky Armstrong",
+"EVENTO · TAIPEI": "EVENT · TAIPEI",
+"The Sound of MAX&Co. · 11 de dezembro de 2026": "The Sound of MAX&Co. · December 11, 2026",
+"LER MATÉRIA ORIGINAL ↗": "READ ORIGINAL ARTICLE ↗",
+"MÚSICA · UNSPOKEN": "MUSIC · UNSPOKEN",
+"Abertura da primeira turnê mundial · 13 de dezembro de 2026": "Opening night of the first world tour · December 13, 2026",
+"LER MATÉRIA / EVENTO ↗": "READ ARTICLE / EVENT ↗",
+"As pautas são selecionadas manualmente. A busca automática do Google Notícias não publica cards no portal: serve apenas como ferramenta de descoberta. Consulte a fonte original para contexto e atualização.": "Stories are selected manually. Google News search does not publish cards on the portal; it is used only for discovery. Check the original source for context and updates.",
+"Moda, campanhas e momentos de moda de Becky Armstrong.": "Fashion, campaigns and fashion moments featuring Becky Armstrong."
+
 "ÚLTIMOS EVENTOS": "LATEST EVENTS",
 "Notícias selecionadas.": "Selected news.",
 "Seleção em destaque": "Featured selection",
@@ -4182,17 +4096,6 @@
                 button.classList.toggle("active", active);
                 button.setAttribute("aria-pressed", active ? "true" : "false");
             });
-
-            const newsStatus = document.getElementById("newsStatus");
-            const refreshNewsButton = document.getElementById("refreshNewsButton");
-            if (newsStatus) {
-                newsStatus.textContent = activeLanguage === "en"
-                    ? "News are checked when the page opens or when you refresh."
-                    : "As notícias são consultadas quando a página abre ou quando você atualiza.";
-            }
-            if (refreshNewsButton) {
-                refreshNewsButton.textContent = activeLanguage === "en" ? "REFRESH NEWS ↻" : "ATUALIZAR NOTÍCIAS ↻";
-            }
 
             const searchInput = document.getElementById("portalSearchInput");
             const searchToggle = document.getElementById("searchToggle");
