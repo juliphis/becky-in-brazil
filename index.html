@@ -2843,18 +2843,14 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 </section>
 <!-- CANAIS OFICIAIS -->
 <section class="section fashion-section" id="fashion"><div class="container fashion-editorial fashion-redesign">
-<div class="fashion-heading-row"><div><p class="section-tag">MODA · CAMPANHAS · EDITORIAIS</p><h2 class="section-title">FASHION<span class="pink">.</span></h2><p class="section-description">Capas, campanhas, nomeações e editoriais de Becky Armstrong publicados por revistas e marcas. Fontes originais e textos em português.</p></div><span class="fashion-index">FASHION<br/>EDITORIAL ARCHIVE</span></div>
+<div class="fashion-heading-row"><div><p class="section-tag">MODA · CAMPANHAS · EDITORIAIS</p><h2 class="section-title">FASHION<span class="pink">.</span></h2><p class="section-description">Capas, campanhas e parcerias de Becky Armstrong em destaque.</p></div><span class="fashion-index">FASHION<br/>EDITORIAL ARCHIVE</span></div>
 <div class="fashion-feature-layout">
 <a aria-label="Abrir anúncio oficial de Becky como embaixadora da Tod's" class="fashion-feature-photo" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" rel="noopener noreferrer" target="_blank"><img alt="Becky Armstrong em look marrom da campanha Tod's" loading="lazy" src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg"/><div class="fashion-feature-copy"><small>BRAND AMBASSADOR / TOD'S</small><h3>Elegância em movimento</h3><p>Rebecca Patricia Armstrong, embaixadora da Tod's. Foto e link mantidos conforme sua aprovação.</p></div></a>
 <div class="fashion-feature-side">
-<a class="fashion-feature-mini fashion-miu" href="https://harpersbazaar.co.th/fashion/interview/rebecca-patricia-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong na capa digital Harper's Bazaar Thailand com Miu Miu" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>Harper's Bazaar × Miu Miu</strong><em>Entrevista e editorial Miu Miu Holiday 2026 ↗</em><small class="fashion-image-credit">Imagem: Vogue Thailand / Wikimedia Commons · CC BY 4.0</small></span></a>
+<a class="fashion-feature-mini fashion-miu" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong em editorial Miu Miu para Harper's Bazaar Thailand" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>Harper's Bazaar × Miu Miu</strong><em>Editorial e entrevista ↗</em><small class="fashion-image-credit">Imagem: Wikimedia Commons · CC BY 4.0</small></span></a>
 <a class="fashion-feature-mini fashion-editorial" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand usando Ralph Lauren" loading="lazy"/><span class="fashion-mini-copy"><small>CAPA DIGITAL · DEZEMBRO 2026</small><strong>ELLE × Ralph Lauren</strong><em>Editorial e publicação original da ELLE Thailand ↗</em></span></a>
 </div></div>
-<span>BEAUTY AMBASSADOR · HOLIDAY 2026</span><strong>L'Oréal Paris Thailand</strong><small>Campanha de fim de ano com Becky e produtos da marca ↗</small></a>
-<a href="https://x.com/MIUMIUofficial/status/2124791286935007504" target="_blank" rel="noopener noreferrer"><span>ANÚNCIO DA MARCA</span><strong>Miu Miu × Becky</strong><small>Publicação oficial da nomeação como embaixadora ↗</small></a>
-<a href="https://elle.com.sg/fashion/rebecca-becky-armstrong-miu-miu-ambassador-announcement-2026/" target="_blank" rel="noopener noreferrer"><span>PERFIL DA EMBAIXADORA</span><strong>Becky para Miu Miu</strong><small>Leia sobre a nomeação e a parceria ↗</small></a>
-</div>
-<p class="fashion-source-note">Seleção editorial de campanhas e capas. Novas parcerias e eventos de moda poderão ser acrescentados em uma linha do tempo própria, sem repetir marcas ou matérias.</p>
+<p class="fashion-source-note">Esta seleção mantém as três imagens principais aprovadas. Os demais destaques serão definidos com você ao longo da curadoria, sem repetir marcas ou preencher espaços com links genéricos.</p>
 </div></section>
 <section class="section music" id="canais-oficiais">
 <div class="container">
@@ -3186,24 +3182,7 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 
 
 
-        // BECKY NOW: alternância entre grade editorial e linha do tempo.
-        const nowStage = document.getElementById("nowStage");
-        const nowGrid = document.getElementById("nowGrid");
-        const nowTimeline = document.getElementById("nowTimeline");
-        if (nowStage && nowGrid && nowTimeline) {
-            nowGrid.addEventListener("click", function () {
-                nowStage.classList.remove("now-timeline-view");
-                nowStage.classList.add("now-grid-view");
-                nowGrid.setAttribute("aria-pressed", "true");
-                nowTimeline.setAttribute("aria-pressed", "false");
-            });
-            nowTimeline.addEventListener("click", function () {
-                nowStage.classList.remove("now-grid-view");
-                nowStage.classList.add("now-timeline-view");
-                nowGrid.setAttribute("aria-pressed", "false");
-                nowTimeline.setAttribute("aria-pressed", "true");
-            });
-        }
+        // Becky Now usa o painel flutuante original; controles próprios são inicializados na seção.
 
         // CARROSSEL DOS PROJETOS
 
