@@ -4577,6 +4577,41 @@ main > section[id] { scroll-margin-top: 104px; }
   const nav = document.getElementById('mainNav');
   if (!nav) return;
   const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+
+  // Navegação com compensação real da altura do cabeçalho fixo.
+  // Evita que o título da seção fique escondido atrás do menu no desktop e no celular.
+  function navigateTo(link) {
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    let id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (_) { id = href.slice(1); }
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const menuButton = document.getElementById('menuButton');
+    if (menuButton && window.matchMedia('(max-width: 1050px)').matches) {
+      nav.classList.remove('active');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }
+
+    requestAnimationFrame(() => {
+      const header = document.querySelector('body > header, header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 18;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      if (history.pushState) history.pushState(null, '', '#' + encodeURIComponent(id));
+    });
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', function (event) {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      event.preventDefault();
+      setActive(link);
+      navigateTo(link);
+    });
+  });
   const targets = links.map(link => ({
     link,
     section: document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)))
