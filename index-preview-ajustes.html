@@ -4625,17 +4625,6 @@ main > section[id] { scroll-margin-top: 104px; }
     });
   }
 
-  links.forEach(link => {
-    link.addEventListener('click', function () {
-      setActive(link);
-      const menuButton = document.getElementById('menuButton');
-      if (menuButton && window.matchMedia('(max-width: 1050px)').matches) {
-        nav.classList.remove('active');
-        menuButton.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-
   if ('IntersectionObserver' in window) {
     const visible = new Map();
     const observer = new IntersectionObserver(entries => {
