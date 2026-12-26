@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b19">
+<title>BECKY NOW | Prévia de layout</title>
+<style>
+:root{color-scheme:dark;--bg:#100b19;--panel:#191222;--panel2:#21172d;--line:rgba(220,190,235,.16);--text:#f7f0fa;--muted:#b8aabd;--pink:#e8a1d2;--gold:#f0d04b;--purple:#9d71c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(119,73,151,.2),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{padding:26px 0 18px;border-bottom:1px solid var(--line)}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:800}.preview{font-size:10px;letter-spacing:1.4px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 11px}
+main{padding:58px 0 70px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800;margin:0 0 12px}.heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.heading h1{font-size:clamp(38px,7vw,70px);line-height:.98;letter-spacing:-3px;margin:0}.heading h1 span{color:var(--pink)}.intro{max-width:420px;color:var(--muted);font-size:14px;margin:0 0 3px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 15px}.live-label{font-size:10px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase}.shuffle{background:transparent;border:1px solid rgba(240,208,75,.5);color:var(--gold);padding:10px 14px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}.shuffle:hover,.shuffle:focus-visible{background:rgba(240,208,75,.1);outline:2px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-auto-rows:minmax(180px,auto);gap:13px}.card{position:relative;overflow:hidden;min-height:190px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,var(--panel2),var(--panel));padding:22px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}.card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 90% 12%,var(--glow,rgba(232,161,210,.18)),transparent 42%)}.card:after{content:attr(data-mark);position:absolute;right:12px;bottom:-40px;font-family:Georgia,serif;font-size:clamp(100px,16vw,190px);font-weight:700;line-height:1;color:rgba(255,255,255,.035);z-index:-1}.card:hover{border-color:rgba(240,208,75,.55);transform:translateY(-3px)}.feature{grid-row:span 2;min-height:395px;padding:27px}.wide{grid-column:span 2}.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;letter-spacing:1.3px;text-transform:uppercase}.tag{color:var(--gold);font-weight:800}.card h2{font-size:clamp(19px,2.5vw,27px);line-height:1.17;letter-spacing:-.5px;margin:13px 0 9px;max-width:540px}.feature h2{font-size:clamp(28px,4vw,43px);max-width:500px}.card p{color:var(--muted);font-size:13px;margin:0;max-width:550px}.source{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;color:#d9c9e2;font-size:10px;letter-spacing:.8px}.source a{text-decoration:none;color:var(--pink);font-weight:800}.source a:hover{text-decoration:underline}.footnote{color:#8f8097;font-size:11px;margin:18px 0 0}.footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#93859a;font-size:11px}
+@media(max-width:760px){.wrap{width:min(100% - 28px,560px)}main{padding:42px 0 55px}.heading{display:block}.intro{margin-top:17px}.grid{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(170px,auto);gap:10px}.feature{grid-column:span 2;grid-row:auto;min-height:300px}.wide{grid-column:span 2}.card{padding:17px;min-height:180px}.feature{padding:22px}.card h2{font-size:19px}.feature h2{font-size:30px}.meta{font-size:9px}.source{font-size:9px}.toolbar{align-items:flex-start}.shuffle{padding:9px 10px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.feature,.wide{grid-column:span 1}.feature{min-height:280px}.card{min-height:165px}.heading h1{letter-spacing:-2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topline"><div class="brand">BECKY DATABASE BRASIL</div><div class="preview">PRÉVIA DE LAYOUT · NÃO PUBLICADA</div></div></header>
+<main class="wrap">
+<p class="eyebrow">NA IMPRENSA · ATUALIZAÇÕES</p>
+<div class="heading"><h1>BECKY <span>NOW.</span></h1><p class="intro">O que está acontecendo? Notícias, entrevistas, campanhas e novidades sobre Becky Armstrong reunidas em um só lugar.</p></div>
+<div class="toolbar"><span class="live-label">EDITORIAL GRID · DEMONSTRAÇÃO</span><button class="shuffle" id="shuffle" type="button">EXPERIMENTAR MOVIMENTO ↗</button></div>
+<section class="grid" id="news-grid" aria-label="Prévia das notícias">
+<article class="card feature" data-mark="B" style="--glow:rgba(157,113,201,.3)"><div class="meta"><span class="tag">DESTAQUE</span><span>01 · IMPRENSA</span></div><div><h2>Uma notícia principal ganha espaço para contar a história.</h2><p>O card maior destaca a pauta mais importante, com contexto, veículo e acesso direto à publicação original.</p><div class="source"><span>VEÍCULO · DATA DA PUBLICAÇÃO</span><a href="#demo">LER MATÉRIA ↗</a></div></div></article>
+<article class="card" data-mark="M" style="--glow:rgba(232,161,210,.22)"><div class="meta"><span class="tag">MODA</span><span>02</span></div><div><h2>Campanhas e colaborações</h2><p>Novidades de marcas e editoriais.</p><div class="source"><span>FONTE · DATA</span><a href="#demo">ABRIR ↗</a></div></div></article>
+<article class="card" data-mark="P" style="--glow:rgba(240,208,75,.16)"><div class="meta"><span class="tag">IMPRENSA</span><span>03</span></div><div><h2>Entrevistas e matérias</h2><p>Publicações de veículos identificados.</p><div class="source"><span>FONTE · DATA</span><a href="#demo">ABRIR ↗</a></div></div></article>
+<article class="card wide" data-mark="E" style="--glow:rgba(157,113,201,.22)"><div class="meta"><span class="tag">EVENTOS</span><span>04</span></div><div><h2>Aparições, apresentações e agenda divulgada</h2><p>Informações verificadas, sempre com link para a fonte responsável.</p><div class="source"><span>FONTE · DATA</span><a href="#demo">ABRIR ↗</a></div></div></article>
+<article class="card" data-mark="N" style="--glow:rgba(232,161,210,.16)"><div class="meta"><span class="tag">PROJETOS</span><span>05</span></div><div><h2>Outras novidades</h2><p>Atualizações relevantes da carreira.</p><div class="source"><span>FONTE · DATA</span><a href="#demo">ABRIR ↗</a></div></div></article>
+<article class="card" data-mark="U" style="--glow:rgba(240,208,75,.14)"><div class="meta"><span class="tag">MÚSICA</span><span>06</span></div><div><h2>UNSPOKEN e novidades musicais</h2><p>Lançamentos, apresentações e cobertura.</p><div class="source"><span>FONTE · DATA</span><a href="#demo">ABRIR ↗</a></div></div></article>
+</section>
+<p class="footnote">Conteúdo ilustrativo para avaliar a organização visual. Os cards não representam notícias reais nem links editoriais ativos. O movimento é demonstrativo.</p>
+</main>
+<footer class="footer"><div class="wrap">BECKY DATABASE BRASIL · PRÉVIA INDEPENDENTE · NÃO ALTERA O SITE PUBLICADO</div></footer>
+<script>
+(function(){const grid=document.getElementById("news-grid");const button=document.getElementById("shuffle");if(!grid||!button)return;button.addEventListener("click",function(){const cards=Array.from(grid.children);for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}cards.forEach(function(card){grid.appendChild(card);});});})();
+</script>
+</body>
+</html>
