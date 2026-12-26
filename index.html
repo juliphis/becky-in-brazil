@@ -1360,6 +1360,44 @@
             text-align: right;
         }
 
+        .footer-contact {
+            margin-top: 20px;
+            padding: 17px 20px;
+            border: 1px solid rgba(220, 150, 255, .32);
+            border-left: 3px solid var(--rosa);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(118, 55, 145, .13), rgba(20, 12, 27, .2));
+            max-width: 420px;
+        }
+        .footer-contact-label {
+            color: var(--amarelo-claro);
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+        .footer-contact p {
+            color: #bdb1c7;
+            font-size: 12px;
+            line-height: 1.55;
+            margin: 0 0 9px;
+        }
+        .footer-contact a {
+            color: var(--rosa);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        .footer-contact a:hover { text-decoration: underline; }
+        @media (max-width: 700px) {
+            footer { padding: 34px 0; }
+            .footer-content { flex-direction: column; align-items: stretch; gap: 22px; }
+            .footer-contact { max-width: none; padding: 16px; }
+            .footer-disclaimer { text-align: left; max-width: none; line-height: 1.65; }
+        }
+
+
         /* PAINÉIS VISUAIS: UNSPOKEN E CANAIS OFICIAIS */
         .feature-panel, .official-feature {
             display: grid; grid-template-columns: .92fr 1.08fr; gap: 0;
@@ -3077,6 +3115,11 @@
 <p class="footer-credit">
                     Desenvolvido por <strong>Juliana Carolina</strong>
 </p>
+<div class="footer-contact">
+    <div class="footer-contact-label">Entre em contato</div>
+    <p>Tem uma informação, sugestão, correção ou proposta de parceria? Escreva para o Becky Database Brasil.</p>
+    <a href="mailto:contato@beckydatabase.com">contato@beckydatabase.com</a>
+</div>
 </div>
 <p class="footer-disclaimer">
                 Projeto independente criado por fãs.
