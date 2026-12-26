@@ -2178,6 +2178,28 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 @media(max-width:700px){.classic-stage{height:650px}.classic-orbit{inset:10px 0 40px}.now-float-card{width:78px;height:112px}.now-float-card:hover,.now-float-card:focus-visible,.now-float-card.active{width:150px;height:185px}.now-float-copy strong{font-size:10px}.now-float-copy small{font-size:8px}.nf1{left:4%;top:5%}.nf2{left:38%;top:2%}.nf3{left:72%;top:8%}.nf4{left:13%;top:45%}.nf5{left:47%;top:43%}.nf6{left:78%;top:47%}.now-watermark{font-size:clamp(170px,48vw,300px)}}
 @media(max-width:390px){.now-float-card{width:68px;height:100px}.now-float-card:hover,.now-float-card:focus-visible,.now-float-card.active{width:132px;height:168px}.nf3{left:69%}.nf6{left:75%}}
 @media(hover:none){.now-float-card{animation-duration:calc(var(--duration,8s)*1.35)}}
+
+/* Becky Now: alternância entre notícias e jogo da memória */
+.now-experience-tabs{display:flex;justify-content:center;gap:10px;margin:18px auto 14px}
+.now-experience-tab{border:1px solid rgba(205,170,255,.55);background:rgba(16,12,34,.72);color:#eee5ff;border-radius:999px;padding:10px 18px;font-size:10px;letter-spacing:1px;font-weight:800;cursor:pointer;transition:.25s}
+.now-experience-tab.is-active,.now-experience-tab:hover{border-color:#ff65d9;box-shadow:0 0 16px rgba(255,91,216,.35);color:#fff}
+.now-memory-panel{max-width:920px;margin:18px auto 26px;padding:22px;border:1px solid rgba(151,113,255,.45);border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(91,70,173,.28),transparent 65%),rgba(8,10,28,.72);box-shadow:0 0 28px rgba(75,104,255,.13)}
+.now-memory-panel[hidden]{display:none!important}
+.memory-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.memory-heading h3{font:700 clamp(24px,4vw,36px) Georgia,serif;margin:4px 0;color:#fff}
+.memory-heading p:not(.section-tag){font-size:13px;color:#cfc5e2;margin:5px 0}
+.memory-stats{display:flex;gap:16px;color:#bdb0d5;font-size:9px;letter-spacing:1px}
+.memory-stats span{display:flex;flex-direction:column;gap:4px}.memory-stats b{font-size:20px;color:#fff}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.memory-card{position:relative;aspect-ratio:3/4;border:1px solid rgba(180,150,255,.65);border-radius:13px;background:linear-gradient(145deg,#171b42,#090d20);padding:0;overflow:hidden;cursor:pointer;box-shadow:0 0 12px rgba(111,89,255,.18);transform-style:preserve-3d;transition:transform .25s,border-color .25s,box-shadow .25s}
+.memory-card:before{content:"B";position:absolute;inset:0;display:grid;place-items:center;font:italic 700 46px Georgia,serif;color:#f7eaff;text-shadow:0 0 16px #a76cff;opacity:1;transition:opacity .2s}
+.memory-card img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .2s}
+.memory-card.is-revealed img,.memory-card.is-matched img{opacity:1}
+.memory-card.is-revealed:before,.memory-card.is-matched:before{opacity:0}
+.memory-card.is-matched{border-color:#6ff1d0;box-shadow:0 0 17px rgba(111,241,208,.3);cursor:default}
+.memory-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.memory-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#d8cce9;font-size:12px}
+@media(max-width:600px){.now-experience-tabs{gap:7px}.now-experience-tab{padding:9px 12px;font-size:9px}.now-memory-panel{padding:14px}.memory-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.memory-heading{align-items:start;flex-direction:column}.memory-stats{width:100%;justify-content:space-between}.memory-footer{align-items:flex-start;flex-direction:column}}
 </style>
 <style id="site-refinements-2026-12">
 /* Cabeçalho: mais respiro para a navegação e seletor de idioma */
@@ -3068,13 +3090,16 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 <div class="now-watermark" aria-hidden="true">NOW</div><div class="now-floor" aria-hidden="true"></div>
 <div class="now-orbit classic-orbit" id="nowOrbit">
 <a class="now-float-card nf1" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-float-copy"><b>MODA · ELLE THAILAND</b><strong>ELLE × RALPH LAUREN</strong><small>Capa digital de dezembro com looks Fall/Winter 2026, editorial e bastidores.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
-<a class="now-float-card nf2" href="https://x.com/search?q=from%3ALOrealParisTH%20Becky%20since%3A2026-12-20&src=typed_query" target="_blank" rel="noopener noreferrer"><div class="now-brand-art loreal-art">L'ORÉAL<br>PARIS</div><span class="now-float-copy"><b>BELEZA · CAMPANHA</b><strong>L'ORÉAL PARIS THAILAND</strong><small>Campanha de fim de ano com Becky e produtos da marca.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
+<a class="now-float-card nf2" href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Becky Armstrong na campanha de fim de ano da L'Oréal Paris" loading="lazy"><span class="now-float-copy"><b>BELEZA · CAMPANHA</b><strong>L'ORÉAL PARIS THAILAND</strong><small>Campanha de fim de ano com Becky e produtos da marca.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
 <a class="now-float-card nf3" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong em editorial Miu Miu para Harper's Bazaar Thailand" loading="lazy"><span class="now-float-copy"><b>MODA · EDITORIAL</b><strong>HARPER'S BAZAAR × MIU MIU</strong><small>Capa digital de dezembro com looks Miu Miu Holiday 2026.</small><em>LER MATÉRIA ORIGINAL ↗</em></span></a>
 <a class="now-float-card nf4" href="https://x.com/search?q=from%3Abeckyentofc%20Merry%20Christmas&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Mensagem natalina publicada pela Becky Entertainment" loading="lazy"><span class="now-float-copy"><b>EQUIPE OFICIAL · NATAL</b><strong>NATAL COM BECKY</strong><small>Mensagem de boas festas publicada pela Becky Entertainment.</small><em>LOCALIZAR POST ORIGINAL ↗</em></span></a>
 <a class="now-float-card nf5" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para a Tod's" loading="lazy"><span class="now-float-copy"><b>MODA · EMBAIXADORA</b><strong>TOD'S</strong><small>Rebecca Patricia Armstrong como embaixadora da marca.</small><em>VER ANÚNCIO OFICIAL ↗</em></span></a>
-<a class="now-float-card nf6" href="https://x.com/search?q=from%3ABellyOfficialTH%20Becky%20since%3A2026-12-18&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HcK1ThhqtI.jpg" alt="Conteúdo culinário Becky’s Little Kitchen ligado à Belly" loading="lazy"><span class="now-float-copy"><b>CONTEÚDO · BELLY</b><strong>BECKY'S LITTLE KITCHEN</strong><small>Conteúdo culinário e novidades relacionadas à marca Belly.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
+<a class="now-float-card nf6" href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg" alt="Rebecca Armstrong em imagem de vídeo oficial; card direciona ao perfil da Belly" loading="lazy"><span class="now-float-copy"><b>CONTEÚDO · BELLY</b><strong>BECKY'S LITTLE KITCHEN</strong><small>Conteúdo culinário e novidades relacionadas à marca Belly.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
+<a class="now-float-card nf7" href="https://x.com/CielorStore" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Becky Armstrong em publicação sazonal repostada pela equipe oficial, relacionada à Cielor" loading="lazy"><span class="now-float-copy"><b>PROJETO · PARCERIA</b><strong>CIELOR · DOLLHOUSE</strong><small>Novidades da Cielor repostadas pela Becky Entertainment. Consulte a publicação original.</small><em>ABRIR PERFIL OFICIAL ↗</em></span></a>
 </div></div>
-<div class="now-controls classic-controls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div>
+<div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA ✦</button></div>
+<div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BRINCAR</p><h3>BECKY MEMORY<span class="pink">.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div></div>
+<div class="now-controls classic-controls" id="nowNewsControls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div>
 <p class="now-editorial-note">As notícias são selecionadas por curadoria editorial e ampliadas ao longo da semana. Só entram pautas com fonte identificada; não usamos perfis genéricos como destino de matérias.</p>
 <div class="now-source-strip"><span>FONTES MONITORADAS</span><a href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer">@beckyentofc</a><a href="https://x.com/AngelssBecky" target="_blank" rel="noopener noreferrer">@AngelssBecky</a><a href="https://x.com/ELLEThailand" target="_blank" rel="noopener noreferrer">ELLE Thailand</a><a href="https://x.com/bazaarthailand" target="_blank" rel="noopener noreferrer">Harper's Bazaar Thailand</a><a href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer">L'Oréal Paris TH</a></div>
 </div></section>
@@ -3182,7 +3207,81 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 
 
 
-        // Becky Now usa o painel flutuante original; controles próprios são inicializados na seção.
+        
+        // Becky Now: alterna notícias e jogo da memória com fotos da Becky.
+        const newsTab = document.getElementById("nowNewsTab");
+        const gameTab = document.getElementById("nowGameTab");
+        const newsPanel = document.getElementById("nowStage");
+        const newsControls = document.getElementById("nowNewsControls");
+        const gamePanel = document.getElementById("nowGamePanel");
+        function setNowMode(mode) {
+            const game = mode === "game";
+            newsPanel.hidden = game;
+            if (newsControls) newsControls.hidden = game;
+            gamePanel.hidden = !game;
+            newsTab.classList.toggle("is-active", !game);
+            gameTab.classList.toggle("is-active", game);
+            newsTab.setAttribute("aria-selected", String(!game));
+            gameTab.setAttribute("aria-selected", String(game));
+            document.querySelector(".now-editorial-note")?.toggleAttribute("hidden", game);
+            document.querySelector(".now-source-strip")?.toggleAttribute("hidden", game);
+        }
+        newsTab?.addEventListener("click", () => setNowMode("news"));
+        gameTab?.addEventListener("click", () => setNowMode("game"));
+
+        const memoryImages = [
+          {src:"https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg",alt:"Becky para ELLE e Ralph Lauren"},
+          {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp",alt:"Becky em editorial Miu Miu"},
+          {src:"https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg",alt:"Becky em mensagem de Natal"},
+          {src:"https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg",alt:"Becky para Tod's"},
+          {src:"https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg",alt:"Becky para L'Oréal Paris"},
+          {src:"https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg",alt:"Becky em imagem de vídeo oficial"}
+        ];
+        const memoryBoard = document.getElementById("memoryBoard");
+        const memoryMoves = document.getElementById("memoryMoves");
+        const memoryPairs = document.getElementById("memoryPairs");
+        const memoryMessage = document.getElementById("memoryMessage");
+        let memoryFirst = null, memoryLock = false, memoryMoveCount = 0, memoryPairCount = 0, memoryTurn = 0;
+        function startMemoryGame() {
+          if (!memoryBoard) return;
+          memoryBoard.innerHTML = "";
+          memoryFirst = null; memoryLock = false; memoryMoveCount = 0; memoryPairCount = 0; memoryTurn++;
+          memoryMoves.textContent = "0"; memoryPairs.textContent = "0/6"; memoryMessage.textContent = "Encontre os seis pares!";
+          const deck = memoryImages.flatMap((item,index)=>[{...item,pair:index},{...item,pair:index}]).sort(()=>Math.random()-.5);
+          deck.forEach((item,index)=>{
+            const card=document.createElement("button");card.type="button";card.className="memory-card";card.setAttribute("aria-label","Carta fechada");
+            const img=document.createElement("img");img.src=item.src;img.alt=item.alt;img.loading="lazy";card.appendChild(img);
+            card.addEventListener("click",()=>{
+              if(memoryLock||card.classList.contains("is-revealed")||card.classList.contains("is-matched"))return;
+              card.classList.add("is-revealed");card.setAttribute("aria-label",item.alt);
+              if(!memoryFirst){memoryFirst={card,item};return;}
+              memoryMoveCount++;memoryMoves.textContent=String(memoryMoveCount);
+              if(memoryFirst.item.pair===item.pair){
+                memoryFirst.card.classList.add("is-matched");card.classList.add("is-matched");memoryPairCount++;memoryPairs.textContent=memoryPairCount+"/6";memoryFirst=null;
+                if(memoryPairCount===6)memoryMessage.textContent="Você encontrou todos os pares! ✨";
+              }else{
+                const first=memoryFirst;memoryFirst=null;memoryLock=true;const thisTurn=memoryTurn;
+                window.setTimeout(()=>{if(thisTurn!==memoryTurn)return;first.card.classList.remove("is-revealed");card.classList.remove("is-revealed");first.card.setAttribute("aria-label","Carta fechada");card.setAttribute("aria-label","Carta fechada");memoryLock=false;},850);
+              }
+            });
+            memoryBoard.appendChild(card);
+          });
+        }
+        document.getElementById("memoryRestart")?.addEventListener("click",startMemoryGame);
+        startMemoryGame();
+
+        // Controles do painel original.
+        document.getElementById("nowPause")?.addEventListener("click",function(){
+          const paused=document.body.classList.toggle("now-motion-paused");
+          this.textContent=paused?"RETOMAR MOVIMENTO":"PAUSAR MOVIMENTO";
+          this.setAttribute("aria-pressed",String(paused));
+        });
+        document.getElementById("nowShuffle")?.addEventListener("click",function(){
+          const orbit=document.getElementById("nowOrbit");if(!orbit)return;
+          const cards=[...orbit.children];
+          cards.forEach(card=>{card.style.left=(5+Math.random()*78)+"%";card.style.top=(3+Math.random()*53)+"%";});
+        });
+
 
         // CARROSSEL DOS PROJETOS
 
