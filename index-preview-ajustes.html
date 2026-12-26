@@ -2438,6 +2438,49 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 
 
 .fashion-brand-art{height:150px;display:grid;place-items:center;text-align:center;border-radius:10px;margin-bottom:1rem;background:radial-gradient(circle at 50% 35%,#50315d,#160d22 72%);color:#fff;font:700 30px Georgia,serif;letter-spacing:2px}
+
+/* Correções solicitadas — navegação, Becky Now e memória */
+html { scroll-padding-top: 0 !important; }
+#mainNav a[href^="#"] { scroll-margin-top: 0; }
+.nf7 { left: 14%; top: 72%; }
+.nf8 { left: 66%; top: 72%; --glow:#e7a6d8; }
+.nf6 > img { object-position: center top; }
+.cielor-gallery { position:absolute; inset:0; z-index:-2; display:grid; grid-template-columns:1fr 1fr; gap:2px; overflow:hidden; }
+.cielor-gallery img { display:block; width:100%; height:100%; min-width:0; object-fit:cover; object-position:center; transform:rotate(180deg); }
+.nf7:hover .cielor-gallery img,.nf7:focus-visible .cielor-gallery img,.nf7.active .cielor-gallery img { transform:rotate(180deg) scale(1.045); }
+.madame-figaro-art { position:absolute; inset:0; z-index:-2; display:grid; place-content:center; text-align:center; background:radial-gradient(ellipse at 50% 35%,#75415f,#1a0d20 72%); color:#f9e9f3; font:700 19px Georgia,serif; letter-spacing:2px; line-height:1.15; }
+.nf8:hover .madame-figaro-art,.nf8:focus-visible .madame-figaro-art,.nf8.active .madame-figaro-art { transform:scale(1.04); }
+.now-memory-panel { max-width:760px; padding:18px; }
+.memory-board { grid-template-columns:repeat(6,minmax(0,1fr)) !important; gap:8px !important; max-width:640px !important; }
+.memory-card { aspect-ratio:4/5 !important; max-height:108px !important; border-radius:10px !important; }
+.memory-card:before { content:none !important; display:none !important; }
+.memory-back-mark { position:absolute; inset:0; width:58%; height:58%; margin:auto; opacity:1; overflow:visible; filter:drop-shadow(0 0 9px rgba(183,122,232,.7)); transition:opacity .2s,transform .2s; pointer-events:none; }
+.memory-back-mark use { fill:none; }
+.memory-card.is-revealed .memory-back-mark,.memory-card.is-matched .memory-back-mark { opacity:0; transform:scale(.84); }
+.memory-card img { object-fit:cover; object-position:center 28%; }
+.memory-win { max-width:640px; min-height:145px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; padding:26px 18px !important; border-color:rgba(255,213,106,.7) !important; box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 28px rgba(255,100,210,.16); background:radial-gradient(ellipse at 50% 0%,rgba(255,213,106,.2),transparent 60%),linear-gradient(120deg,rgba(120,76,190,.3),rgba(255,100,210,.17),rgba(255,208,75,.18)) !important; }
+.memory-win-icon { display:block; color:#ffe29a; font-size:28px; line-height:1; text-shadow:0 0 18px rgba(255,213,106,.8); animation:memoryStarPop .8s cubic-bezier(.2,.8,.2,1) both; }
+.memory-win strong { letter-spacing:.06em; text-shadow:0 0 20px rgba(255,100,210,.25); }
+.memory-win span:not(.memory-win-icon) { max-width:460px; }
+@keyframes memoryStarPop { 0%{opacity:0;transform:scale(.35) rotate(-35deg)} 70%{opacity:1;transform:scale(1.18) rotate(10deg)} 100%{transform:scale(1) rotate(0)} }
+@media(max-width:700px) {
+  .nf7 { left:13%; top:72%; }
+  .nf8 { left:61%; top:72%; }
+}
+@media(max-width:390px) {
+  .nf7 { left:10%; top:72%; }
+  .nf8 { left:59%; top:72%; }
+}
+@media(max-width:600px) {
+  .now-memory-panel { max-width:520px; padding:13px; }
+  .memory-board { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:7px !important; max-width:390px !important; }
+  .memory-card { max-height:86px !important; }
+  .memory-back-mark { width:54%; height:54%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .memory-win-icon { animation:none !important; }
+}
+
 </style>
 
 </head>
@@ -3125,16 +3168,17 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 <a class="now-float-card nf1" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-float-copy"><b>MODA · ELLE THAILAND</b><strong>ELLE × RALPH LAUREN</strong><small>Capa digital de dezembro com looks Fall/Winter 2026, editorial e bastidores.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
 <a class="now-float-card nf2" href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Becky Armstrong na campanha de fim de ano da L'Oréal Paris" loading="lazy"><span class="now-float-copy"><b>BELEZA · CAMPANHA</b><strong>L'ORÉAL PARIS THAILAND</strong><small>Campanha de fim de ano com Becky e produtos da marca.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
 <a class="now-float-card nf3" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong em editorial Miu Miu para Harper's Bazaar Thailand" loading="lazy"><span class="now-float-copy"><b>MODA · EDITORIAL</b><strong>HARPER'S BAZAAR × MIU MIU</strong><small>Capa digital de dezembro com looks Miu Miu Holiday 2026.</small><em>LER MATÉRIA ORIGINAL ↗</em></span></a>
-<a class="now-float-card nf4" href="https://x.com/search?q=from%3Abeckyentofc%20Merry%20Christmas&src=typed_query" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" alt="Mensagem natalina publicada pela Becky Entertainment" loading="lazy"><span class="now-float-copy"><b>EQUIPE OFICIAL · NATAL</b><strong>NATAL COM BECKY</strong><small>Mensagem de boas festas publicada pela Becky Entertainment.</small><em>LOCALIZAR POST ORIGINAL ↗</em></span></a>
+<a class="now-float-card nf4" href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer" aria-label="Mensagem de Natal da Becky Entertainment"><img src="https://t.co/xtJy1Vyqem" alt="Imagem oficial da mensagem de Natal da Becky Entertainment" loading="lazy"><span class="now-float-copy"><b>EQUIPE OFICIAL · NATAL</b><strong>NATAL COM BECKY</strong><small>Mensagem de boas festas publicada pela Becky Entertainment em dezembro de 2026.</small><em>ABRIR PERFIL OFICIAL ↗</em></span></a>
 <a class="now-float-card nf5" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para a Tod's" loading="lazy"><span class="now-float-copy"><b>MODA · EMBAIXADORA</b><strong>TOD'S</strong><small>Rebecca Patricia Armstrong como embaixadora da marca.</small><em>VER ANÚNCIO OFICIAL ↗</em></span></a>
 <a class="now-float-card nf6" href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" alt="Becky na campanha Belly, usando roupa rosa e segurando um doce e um morango" loading="lazy"><span class="now-float-copy"><b>CONTEÚDO · BELLY</b><strong>BECKY'S LITTLE KITCHEN</strong><small>Conteúdo culinário e novidades relacionadas à marca Belly.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
-<a class="now-float-card nf7" href="https://x.com/CielorStore" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" alt="Becky em foto de espelho da publicação indicada da Cielor, com orientação corrigida" loading="lazy"><span class="now-float-copy"><b>PROJETO · PARCERIA</b><strong>CIELOR · DOLLHOUSE</strong><small>Novidades da Cielor repostadas pela Becky Entertainment. Consulte a publicação original.</small><em>ABRIR PERFIL OFICIAL ↗</em></span></a>
+<a class="now-float-card nf7" href="https://x.com/beckyentofc/status/2136345903632150928?5F=pIo75IYAPaS6b2F0nY4&amp;s=19" target="_blank" rel="noopener noreferrer" aria-label="Becky Armstrong para Cielor Dollhouse, publicação da Becky Entertainment"><span class="cielor-gallery" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt=""><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCABaAKADASIAAhEBAxEB/8QAGgAAAwEBAQEAAAAAAAAAAAAAAgMEBQEABv/EADkQAAIBAwIEAwUECQUAAAAAAAECAAMEERIhBTFBURNxsSIjMmFyJDRigRQVJTVCgqHB0VJzkeHw/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABkRAQEBAQEBAAAAAAAAAAAAAAARAUECMf/aAAwDAQACEQMRAD8A6FHad0idxDC5E5OpBUHpPaQOgjCuIOO8Ix+Ij7Wv0TqAgDHnC4ip/SwfwwlHsiVC66tUpBc7jcYEUFYsWLahpIzjGJXp+U4wIU4AG3aCJg7A4z0iKlR1Ytk585StvWrN7umzAHcgcoi5pmnVqUzuUONpvGde8Wpge0w/ObHDglxw108QeOrEgE7kYmMqkgDmTyE0UWpwu8pshV2C5II78xJ6PKm3ta4plqgYnJ06WPaRXNGqg0VyTUYdTnaaK8VuyznKgNyAXZfKQXVV3qGqxy2CcmZabVFB+j09h8I9J0oOwjKYxb0/pHpPFZFAqDsI7QMDYQVEaRsIAaQOggXAAoPt/CfSOETdfd6p/CYE4HaMVZ1RGaNoUnAnCnaHpyeUMIeUDC4gv2z+UQ1X2RC4oMcQ0/hBhhdhCA0TlRfYbyjwsGsvsHyhHbFtFZ6fRxkeYnrvgz1796iVhTSoobdc743i7elUqVAyEAqes3wNVKmSMHb0lsI+fFlUtB7/AMMou61gevYiTOKprs1b4iefebXFbdq1nUVfMfMjeS3NPRRtqBwxRfihU4XaJroSCBzKyorgRTj2/wAoRv0l9zT+kek8y4jKQ9zT+kek4ynMigUbQyOU4NowiAsDAibv7rVP4DKByyZNen7HW+kwOKCOcapzOooPMZhOmEyux5CFT3bslBxRVmrFToCjJz0h2DtVt08bUKoHtgjE54ZVGqMOQ6c4w0gxD0xoYKMGSkY3Fh+1iPwiGBO8QU1eKKcY1osfXoBX1pkYAzmVCgu05UXKmGIenJx3gJoLioNPXp853hF63hXS1HzUWrsGO+D8p1FKuG6dZmXCGndm6pJrycE/6fOF4+kFVa1JdZUHXM+sNdwzA5UbCSWbNXuatTUWQHCHpLSITSWXaTXI0qSO0sKlmCrzMVxG2KIvPp6wN6mPdJ9IiqNzSuDUWkSTSbS2R1hBy6mmoOFAUtnG/wApPRtVtaztSXSGY6hqJ1Hv5xSKdMIDaeG+I0DaAhlOJJfgiyrb/wAMvcYkPETixrfTKKKa5jGGAP8A3SDTOZ64qpRCNUYKu+5k1RikatBxz5zun7OjKcgjElqcSSkhCk4YE5IxDt7lHOggqFXr+X+ZOIkBofrCmajEnA0nHOWXrUjaYB3GJm/ojXNai9InA21DpzltzaFLaqXAOs7HtmURKI1QNYi0GFA542hk4gCBtJLjhgrMSlZkVt2XmDLIY5QE0LdLeitNOQ694ZEM8oswCt11XC74xLeIWqNbHBUHWuP6GQUlZrhcfCM6h37Rl4lcqmQcBlz/AMwjRoUitPSRuNz5wKdMrRqkjI1sf6xtKoKdABj7brtnvB8enUtWVSNTZxjr3ki15NwpHaOXlEoMKnlHLylNDUG0zuJjHD6x/D/eab8pm8VP7OreQ9ZRTT2knFbE3opBapplc74z2lSECdqN8PnIMdOC3KD72WAB6Ht5zQsuGNZsztWNTUMZxLVq+HbucDGDknynFY+Cq59kchLw6yPGa34gqU2YIcEjPfcyu9rsV8MgjfPOY9/ceFfrgEnSvpO1eIVWrufBJXJHOQXIMkT1XYfmJ61bxFVtJXI5Gdrjt3EDmYQO0CEIBHlFmNb4Yo84B2zaa2RKOIXjeAqUyNTkDJEzWvKdrVGTlhzGMxVzfpVqUiOWQdxjr/1AruVuKZoOtBq2NwAciZ7XFdGQ07WqCudhn/E+koVQLblkldj2M9Xan4ClB7W2TiXPh0q0qVWpA1QR2yJbTORJs/D5R1I85AbzL4xtYVcfL1moxmZxn931fy9YDUMKpjSCeQMWvSMG53lA11WpbumdOQPWNZgGZFIJ5ASL4gNW/tdZRQAFepgAbyDJv6Q/WzY/hVf7CNA14Xmebf4h3Y/aNb/bEdQHuh5n1gHQU5zOVQQx+e0fRHODX+IfVAm0GEEPaOxOgbwFMpxFBSTK2G0WAMwI69JchmQHodukzroKLjwwoAwDtNmrzHnMSr+8P5YwfT0AfCVfy5RIZmtaSvs3OPG1XbbeSkkhM7xwPOdWI2k2JOnKOWUPYzN4vvYv5iXzP4t9yb6hA//Z" alt=""></span><span class="now-float-copy"><b>PROJETO · @CIELORSTORE</b><strong>CIELOR · DOLLHOUSE</strong><small>Becky para Cielor. Duas imagens da seleção, com a foto no espelho corrigida para a orientação correta.</small><em>ABRIR REPOST DA BECKY ENTERTAINMENT ↗</em></span></a>
+<a class="now-float-card nf8" href="https://www.instagram.com/share/H0gwmRRcc" target="_blank" rel="noopener noreferrer" aria-label="Publicação da Madame Figaro Hong Kong sobre Becky Armstrong"><span class="madame-figaro-art" aria-hidden="true">MADAME<br>FIGARO</span><span class="now-float-copy"><b>IMPRENSA · MADAME FIGARO HK</b><strong>BECKY × MAX&amp;Co.</strong><small>Editorial da Madame Figaro Hong Kong sobre Becky Armstrong e a coleção Fall/Winter 2026 da MAX&amp;Co.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
 </div></div>
-<div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA</button></div>
+<div class="now-experience-tabs"/> role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA</button></div>
 <div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BECKY</p><h3>BECKY DATABASE MEMORY<span class="pink">.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div></div>
 
 <p class="now-editorial-note">As notícias são selecionadas por curadoria editorial e ampliadas ao longo da semana. Só entram pautas com fonte identificada; não usamos perfis genéricos como destino de matérias.</p>
-<div class="now-source-strip"><span>FONTES MONITORADAS</span><a href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer">@beckyentofc</a><a href="https://x.com/AngelssBecky" target="_blank" rel="noopener noreferrer">@AngelssBecky</a><a href="https://x.com/ELLEThailand" target="_blank" rel="noopener noreferrer">ELLE Thailand</a><a href="https://x.com/bazaarthailand" target="_blank" rel="noopener noreferrer">Harper's Bazaar Thailand</a><a href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer">L'Oréal Paris TH</a></div>
+<div class="now-source-strip"><span>FONTES MONITORADAS</span><a href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer">@beckyentofc</a><a href="https://x.com/AngelssBecky" target="_blank" rel="noopener noreferrer">@AngelssBecky</a><a href="https://x.com/ELLEThailand" target="_blank" rel="noopener noreferrer">ELLE Thailand</a><a href="https://x.com/bazaarthailand" target="_blank" rel="noopener noreferrer">Harper's Bazaar Thailand</a><a href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer">L'Oréal Paris TH</a><a href="https://x.com/CielorStore" target="_blank" rel="noopener noreferrer">@CielorStore</a><a href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer">@BellyOfficialTH</a><a href="https://www.madamefigaro.hk/fashion/keep-cool%EF%BC%9Amaxco-%E7%94%A8%E7%A9%BF%E6%90%AD%E8%A9%AE%E9%87%8B%E7%94%B1%E5%85%A7%E8%80%8C%E5%A4%96%E7%9A%84%E8%87%AA%E4%BF%A1%E9%AD%85%E5%8A%9B-251664/" target="_blank" rel="noopener noreferrer">Madame Figaro HK</a></div>
 </div></section>
 <!-- BECKY DATABASE -->
 <section class="section about" id="sobre">
@@ -3241,23 +3285,24 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
 
 
         
-        // Navegação principal: posiciona cada seção abaixo do cabeçalho fixo.
+        // Navegação principal: alinha o conteúdo real da seção logo abaixo do cabeçalho sticky.
         document.querySelectorAll("#mainNav a[href^='#']").forEach(link => {
             link.addEventListener("click", event => {
                 const target = document.querySelector(link.getAttribute("href"));
                 if (!target) return;
                 event.preventDefault();
+                const anchor = target.querySelector(":scope > .container") || target;
                 const header = document.querySelector("header");
-                const offset = (header?.getBoundingClientRect().height || 0) + 12;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                const offset = (header?.getBoundingClientRect().height || 0) + 8;
+                const top = anchor.getBoundingClientRect().top + window.scrollY - offset;
                 history.replaceState(null, "", link.getAttribute("href"));
                 window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
-                document.getElementById("mainNav")?.classList.remove("active");
-                document.getElementById("menuButton")?.setAttribute("aria-expanded","false");
+                mainNav.classList.remove("active");
+                menuButton.setAttribute("aria-expanded", "false");
             });
         });
 
-        // Becky Now: alterna notícias e jogo da memória com fotos da Becky.
+        // Becky Now: alterna notícias e jogo sem deslocar a posição atual da tela.
         const newsTab = document.getElementById("nowNewsTab");
         const gameTab = document.getElementById("nowGameTab");
         const newsPanel = document.getElementById("nowStage");
@@ -3265,6 +3310,8 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
         const gamePanel = document.getElementById("nowGamePanel");
         function setNowMode(mode) {
             const game = mode === "game";
+            const tabs = document.querySelector(".now-experience-tabs");
+            const tabsTopBefore = tabs ? tabs.getBoundingClientRect().top : null;
             newsPanel.hidden = game;
             if (newsControls) newsControls.hidden = game;
             gamePanel.hidden = !game;
@@ -3275,15 +3322,11 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
             document.querySelector(".now-editorial-note")?.toggleAttribute("hidden", game);
             document.querySelector(".now-source-strip")?.toggleAttribute("hidden", game);
             if (game && memoryBoard && !memoryBoard.children.length) startMemoryGame();
-            // Alinha o conteúdo selecionado logo abaixo do cabeçalho sticky.
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                const target = game ? gamePanel : document.getElementById("novidades");
-                if (!target) return;
-                const header = document.querySelector("header");
-                const offset = (header?.getBoundingClientRect().height || 0) + 12;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
-            }));
+            requestAnimationFrame(() => {
+                if (!tabs || tabsTopBefore === null) return;
+                const delta = tabs.getBoundingClientRect().top - tabsTopBefore;
+                if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: "auto"});
+            });
         }
         newsTab?.addEventListener("click", () => setNowMode("news"));
         gameTab?.addEventListener("click", () => setNowMode("game"));
@@ -3311,6 +3354,14 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
             const card=document.createElement("button");card.type="button";card.className="memory-card";card.setAttribute("aria-label","Carta fechada");
             
             const img=document.createElement("img");img.src=item.src;img.alt=item.alt;img.loading="lazy";card.appendChild(img);
+             const backMark=document.createElementNS("http://www.w3.org/2000/svg","svg");
+             backMark.setAttribute("class","memory-back-mark");
+             backMark.setAttribute("viewBox","0 0 64 64");
+             backMark.setAttribute("aria-hidden","true");
+             const emblemUse=document.createElementNS("http://www.w3.org/2000/svg","use");
+             emblemUse.setAttribute("href","#database-emblem");
+             backMark.appendChild(emblemUse);
+             card.appendChild(backMark);
             card.addEventListener("click",()=>{
               if(memoryLock||card.classList.contains("is-revealed")||card.classList.contains("is-matched"))return;
               card.classList.add("is-revealed");card.setAttribute("aria-label",item.alt);
@@ -3320,7 +3371,7 @@ body.now-motion-paused .now-float-card{animation-play-state:paused}
                 memoryFirst.card.classList.add("is-matched");card.classList.add("is-matched");memoryPairCount++;memoryPairs.textContent=memoryPairCount+"/6";memoryFirst=null;
                 if(memoryPairCount===6){
                   memoryMessage.textContent="Você encontrou todos os pares! ✨";
-                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><strong>BECKY DATABASE — YOU DID IT!</strong><span>Todos os pares encontrados. Uma pequena vitória merece ser celebrada ✨</span>';
+                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><span class="memory-win-icon" aria-hidden="true">✦</span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
                   memoryBoard.insertAdjacentElement("afterend",win);
                 }
               }else{
