@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect recent Becky Armstrong coverage and X posts for human editorial review."""
+"""Collect recent Becky Armstrong coverage for human editorial review."""
 import hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -22,17 +22,6 @@ MEDIA_SOURCES = [
     ("L'Oréal Paris", "lorealparis.com"),
     ("TOD'S", "tods.com"),
     ("Becky Entertainment", "beckyentertainment.co"),
-]
-# Public X timelines via RSSHub are best-effort; X does not provide an unauthenticated
-# public search API. Official accounts only; posts remain leads until human review.
-X_ACCOUNTS = [
-    ("Becky Armstrong · X", "AngelssBecky"),
-    ("Becky Entertainment · X", "beckyentofc"),
-    ("ELLE Thailand · X", "ELLEThailand"),
-    ("Harper's Bazaar Thailand · X", "bazaarthailand"),
-    ("Miu Miu · X", "miumiu"),
-    ("Ralph Lauren · X", "RalphLauren"),
-    ("L'Oréal Paris · X", "LOrealParis"),
 ]
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": UA})
@@ -62,16 +51,8 @@ def recent(value):
     return bool(dt and dt >= datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS))
 
 def google_feed(query):
-    params = urllib.parse.urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    params = urllib.parse.urlencode({"q": query, "hl": "th", "gl": "TH", "ceid": "TH:th"})
     r = SESSION.get("https://news.google.com/rss/search?" + params, timeout=35)
-    r.raise_for_status()
-    root = ET.fromstring(r.content)
-    ch = root.find("channel")
-    return ch.findall("item") if ch is not None else []
-
-def x_feed(handle):
-    # RSSHub public instance; may be rate-limited or unavailable at times.
-    r = SESSION.get("https://rsshub.app/twitter/user/" + urllib.parse.quote(handle), timeout=25)
     r.raise_for_status()
     root = ET.fromstring(r.content)
     ch = root.find("channel")
@@ -169,8 +150,8 @@ def main():
         return
     known = known_urls(data.get("items", [])) | pr_urls
     candidates = []
-    # Recent general coverage, then focused searches for priority publishers and brands.
-    queries = ['"Becky Armstrong" OR "Rebecca Armstrong"', '"Becky Armstrong" (ELLE OR Bazaar OR Ralph Lauren OR Miu Miu OR L\'Oreal OR Tod\'s)']
+    # Recent English and Thai-language coverage, including focused searches for priority publishers and brands.
+    queries = ['"Becky Armstrong" OR "Rebecca Armstrong"', '"Becky Armstrong" (ELLE OR Bazaar OR Ralph Lauren OR Miu Miu OR L\'Oreal OR Tod\'s)', 'เบ็คกี้ อาร์มสตรอง OR รีเบคก้า อาร์มสตรอง', 'เบ็คกี้ แคมเปญ OR เบ็คกี้ ELLE OR เบ็คกี้ Ralph Lauren']
     for query in queries:
         try:
             for entry in google_feed(query)[:40]:
@@ -182,26 +163,11 @@ def main():
                 item = candidate(source, title, desc, link, pub, rss_image(entry))
                 if item and item["url"] not in known: candidates.append(item)
         except Exception as e: print("Google News query unavailable:", e, file=sys.stderr)
-    # Public X timeline feeds: official profiles only, and treated as leads for manual checking.
-    for source, handle in X_ACCOUNTS:
-        print("Checking X:", handle)
-        try:
-            for entry in x_feed(handle)[:30]:
-                title = clean(entry.findtext("title", "")); desc = clean(entry.findtext("description", ""))
-                link = (entry.findtext("link") or "").strip(); pub = entry.findtext("pubDate", "")
-                if not link or not recent(pub): continue
-                text_blob = title + " " + desc
-                if not any(k in text_blob.lower() for k in KEYWORDS): continue
-                item = {"title":(title or text_blob)[:180], "url":link, "imageUrl":rss_image(entry),
-                        "imageAlt":title[:180], "summary":desc[:360], "source":source,
-                        "category":"X / POST OFICIAL", "publishedAt":(parsed_date(pub) or datetime.now(timezone.utc)).date().isoformat()}
-                if item["url"] not in known: candidates.append(item)
-        except Exception as e: print("X feed unavailable for", handle, ":", e, file=sys.stderr)
     # Oldest first; only one open PR at a time so news.json never conflicts.
     unique = {}
     for item in candidates: unique.setdefault(item["url"], item)
     ordered = sorted(unique.values(), key=lambda x:x["publishedAt"])
-    print("Recent candidates:", len(ordered), "| window:", WINDOW_DAYS, "days")
+    print("Recent candidates:", len(ordered), "| window:", WINDOW_DAYS, "days | languages: English + Thai")
     for item in ordered:
         print("Review candidate:", item["title"], "|", item["source"])
         try:
