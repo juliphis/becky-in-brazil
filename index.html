@@ -2641,6 +2641,12 @@ main > section[id] { scroll-margin-top: 104px; }
 @media(max-width:600px){.memory-invite{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px}.memory-invite-art{width:46px;height:46px;font-size:24px}.memory-invite-copy h3{font-size:20px}.memory-invite-copy p:last-child{font-size:12px}.memory-invite-button{grid-column:1/-1;width:100%;padding:14px}}
 </style>
 
+<style id="language-memory-navigation-review">
+.memory-win-photo{display:block;width:58px;height:58px;object-fit:cover;object-position:center 20%;border-radius:50%;border:2px solid rgba(255,213,106,.8);margin:0 auto 12px;box-shadow:0 0 18px rgba(231,166,216,.35)}
+.memory-win{isolation:isolate}
+.memory-win>*:not(.memory-confetti){position:relative;z-index:1}
+@media(max-width:600px){.memory-win{padding:18px 14px}.memory-win-photo{width:50px;height:50px}}
+</style>
 </head>
 <body>
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -3552,7 +3558,7 @@ main > section[id] { scroll-margin-top: 104px; }
                 memoryFirst.card.classList.add("is-matched");card.classList.add("is-matched");memoryPairCount++;memoryPairs.textContent=memoryPairCount+"/6";memoryFirst=null;
                 if(memoryPairCount===6){
                   memoryMessage.textContent="Você encontrou todos os pares! ✨";
-                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><span class="memory-win-icon" aria-hidden="true"><svg viewBox="0 0 100 70" role="img" aria-label="Asa de anjo com penas" xmlns="http://www.w3.org/2000/svg"><path d="M8 61C11 43 20 24 39 12C55 2 76 2 94 8C82 17 74 29 69 42C61 34 53 31 44 35C31 41 21 53 8 61Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 59C31 47 51 28 80 11M23 51C18 43 19 33 25 25M34 43C30 34 34 24 41 18M46 35C45 26 52 17 60 13M58 34C63 25 71 18 80 13M17 56C13 56 8 58 5 63" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
+                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><img class="memory-win-photo" src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong" loading="lazy"><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
                   memoryBoard.insertAdjacentElement("afterend",win);
                 }
               }else{
@@ -4450,6 +4456,10 @@ main > section[id] { scroll-margin-top: 104px; }
                 Object.assign(translations, {"TRAJETÓRIA": "CAREER"});
 
         // Guarda o idioma original de cada nó e reaplica a tradução também em conteúdo dinâmico.
+        // Disponibiliza o catálogo para as traduções adicionais e conteúdo dinâmico.
+        window.__BD_TRANSLATIONS = translations;
+        window.__BD_SET_LANGUAGE = setLanguage;
+
         const originalTextByNode = new WeakMap();
         let activeLanguage = "pt";
         const ignoredTextParents = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE"]);
@@ -4977,7 +4987,7 @@ main > section[id] { scroll-margin-top: 104px; }
       elapsedSeconds=Math.max(1,Math.round((Date.now()-gameStartedAt)/1000));
       if(msg)msg.textContent='Você encontrou todos os pares!';
       const win=document.createElement('div');win.className='memory-win';win.setAttribute('role','status');
-      win.innerHTML='<span class="memory-win-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M39 5C25 8 13 18 9 31c-2 7 2 12 8 10C31 37 38 20 39 5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 42c8-12 16-19 27-27M17 31l-1-9m8 3 1-9m-14 23-6-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Mandou bem!</span><label class="memory-score-label" for="memoryPlayerName">SEU APELIDO (2 A 20 CARACTERES)</label><div class="memory-score-form"><input id="memoryPlayerName" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Seu apelido"><button type="button" id="memoryScoreSubmit">ENVIAR AO RANKING</button></div><span id="memoryScoreStatus" role="status"></span><span class="memory-confetti" aria-hidden="true"></span>';
+      win.innerHTML='<img class="memory-win-photo" src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong" loading="lazy"><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Mandou bem!</span><label class="memory-score-label" for="memoryPlayerName">SEU APELIDO (2 A 20 CARACTERES)</label><div class="memory-score-form"><input id="memoryPlayerName" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Seu apelido"><button type="button" id="memoryScoreSubmit">ENVIAR AO RANKING</button></div><span id="memoryScoreStatus" role="status"></span><span class="memory-confetti" aria-hidden="true"></span>';
       board.insertAdjacentElement('afterend',win);
       const scoreButton=win.querySelector('#memoryScoreSubmit'),scoreInput=win.querySelector('#memoryPlayerName'),scoreStatus=win.querySelector('#memoryScoreStatus');
       scoreButton.addEventListener('click',()=>submitMemoryScore(scoreInput.value,scoreButton,scoreStatus));
@@ -5122,5 +5132,68 @@ main > section[id] { scroll-margin-top: 104px; }
 })();
 </script>
 
+
+<script id="language-and-navigation-final-fix">
+(function(){
+  const extraTranslations = {
+    "NOTÍCIAS":"NEWS","JOGO DA MEMÓRIA":"MEMORY GAME","PAUSA PARA BECKY":"A BREAK WITH BECKY",
+    "Encontre os pares com fotos da Becky.":"Match the pairs featuring Becky.",
+    "Encontre os seis pares!":"Find all six pairs!","Você encontrou todos os pares! ✨":"You found all the pairs! ✨",
+    "Todos os seis pares encontrados. Mandou bem!":"All six pairs found. Well done!",
+    "Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨":"All six pairs found. A little victory deserves a big celebration. ✨",
+    "TENTATIVAS":"MOVES","PARES":"PAIRS","EMBARALHAR CARTAS ↻":"SHUFFLE CARDS ↻",
+    "SEU APELIDO (2 A 20 CARACTERES)":"YOUR NICKNAME (2 TO 20 CHARACTERS)",
+    "Seu apelido":"Your nickname","ENVIAR AO RANKING":"SUBMIT TO LEADERBOARD",
+    "VOCÊ CONSEGUIU!":"YOU DID IT!","BECKY DATABASE · COMUNIDADE":"BECKY DATABASE · COMMUNITY",
+    "RANKING GLOBAL.":"GLOBAL LEADERBOARD.","As melhores partidas da comunidade, em um só lugar.":"The community's best games, all in one place.",
+    "SEU NOME PODE ESTAR AQUI.":"YOUR NAME COULD BE HERE.",
+    "Complete os seis pares e envie seu resultado para entrar no ranking da comunidade.":"Match all six pairs and submit your score to join the community leaderboard.",
+    "JOGADOR":"PLAYER","TEMPO":"TIME","AO VIVO":"LIVE",
+    "Carta fechada":"Face-down card","JOGAR AGORA":"PLAY NOW",
+    "UM DESAFIO PARA OS ANGELS":"A CHALLENGE FOR THE ANGELS",
+    "Encontre os seis pares, complete o desafio e entre no ranking global da comunidade.":"Find all six pairs, complete the challenge and join the community leaderboard.",
+    "Experiências Becky Now":"Becky Now experiences",
+    "Abrir menu":"Open menu","Fechar menu":"Close menu","MENU":"MENU",
+    "INÍCIO":"HOME","PERSONAGENS":"CHARACTERS","FÃS":"FANS","CALENDÁRIO":"CALENDAR",
+    "GUIA DO SHOW":"SHOW GUIDE","TRAJETÓRIA":"CAREER","PORTAL":"ABOUT"
+  };
+  const translations = window.__BD_TRANSLATIONS;
+  if(translations) Object.assign(translations,extraTranslations);
+  const buttons = document.querySelectorAll(".language-option");
+  buttons.forEach(button=>{
+    button.addEventListener("click",function(event){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const language=this.dataset.language==="en"?"en":"pt";
+      if(typeof window.__BD_SET_LANGUAGE==="function") window.__BD_SET_LANGUAGE(language);
+      else {
+        document.documentElement.lang=language==="en"?"en":"pt-BR";
+        buttons.forEach(b=>{const active=b.dataset.language===language;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+      }
+    },true);
+  });
+  // Um único controlador de navegação impede handlers antigos de disputarem o scroll.
+  document.addEventListener("click",function(event){
+    const link=event.target.closest("#mainNav a[href^='#']");
+    if(!link)return;
+    const href=link.getAttribute("href");
+    const target=document.querySelector(href);
+    if(!target)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const nav=document.getElementById("mainNav");
+    const menu=document.getElementById("menuButton");
+    nav.classList.remove("active");
+    if(menu){menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label",document.documentElement.lang==="en"?"Open menu":"Abrir menu");}
+    requestAnimationFrame(()=>{
+      const header=document.querySelector("header");
+      const offset=(header?.getBoundingClientRect().height||0)+12;
+      const top=target.getBoundingClientRect().top+window.scrollY-offset;
+      window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+      history.replaceState(null,"",href);
+    });
+  },true);
+})();
+</script>
 </body>
 </html>
