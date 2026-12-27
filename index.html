@@ -3339,7 +3339,7 @@ main > section[id] { scroll-margin-top: 104px; }
 </section>
 
 <section class="memory-invite" id="memoryInvite" aria-labelledby="memoryInviteTitle">
-  <div class="memory-invite-art" aria-hidden="true">✦</div>
+  <div class="memory-invite-art" aria-hidden="true"><svg class="memory-invite-brand-mark" viewBox="0 0 64 64" focusable="false"><use href="#database-emblem"></use></svg></div>
   <div class="memory-invite-copy"><p class="section-tag">UM DESAFIO PARA OS ANGELS</p><h3 id="memoryInviteTitle">BECKY <span class="pink">MEMORY.</span></h3><p>Encontre os seis pares, complete o desafio e entre no ranking global da comunidade.</p></div>
   <button type="button" class="memory-invite-button" id="openMemoryGame">JOGAR AGORA <span aria-hidden="true">↗</span></button>
 </section>
@@ -5121,6 +5121,23 @@ main > section[id] { scroll-margin-top: 104px; }
  showMode('news',false);
 })();
 </script>
+
+
+<style id="memory-invite-brand-mark-preview">
+/* Convite Becky Memory: usa a marca oficial do Becky Database, sem medalhão/estrela. */
+.memory-invite-art {
+  width:58px !important;height:58px !important;flex:0 0 58px !important;
+  border:0 !important;border-radius:0 !important;background:transparent !important;
+  box-shadow:none !important;padding:0 !important;
+}
+.memory-invite-brand-mark {
+  display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 0 9px rgba(183,122,232,.42));
+}
+@media(max-width:600px) {
+  .memory-invite-art { width:46px !important;height:46px !important;flex-basis:46px !important; }
+}
+</style>
 
 </body>
 </html>
