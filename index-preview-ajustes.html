@@ -4790,5 +4790,68 @@ main > section[id] { scroll-margin-top: 104px; }
  show('news');
 })();
 </script>
+
+<style id="becky-now-mobile-cards-fix">
+/* Becky Now: no mobile, organizar somente os cards de notícias em grade.
+   Desktop permanece com o painel flutuante original. */
+@media (max-width:700px) {
+  .classic-stage {
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+    padding:16px 12px 22px;
+  }
+  .classic-orbit {
+    position:relative !important;
+    inset:auto !important;
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+    justify-items:center;
+    gap:22px 12px;
+    transform:none !important;
+    transform-style:flat !important;
+  }
+  .classic-orbit .now-float-card {
+    position:relative !important;
+    inset:auto !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:auto !important;
+    width:100% !important;
+    max-width:126px;
+    height:auto !important;
+    aspect-ratio:3 / 4;
+    margin:0 auto;
+    animation:none !important;
+    transform:none !important;
+    transition:box-shadow .25s,border-color .25s !important;
+  }
+  .classic-orbit .now-float-card:hover,
+  .classic-orbit .now-float-card:focus-visible,
+  .classic-orbit .now-float-card.active {
+    width:100% !important;
+    height:auto !important;
+    aspect-ratio:3 / 4;
+    transform:translateY(-3px) !important;
+  }
+  .classic-orbit .now-float-card .now-float-copy {
+    inset:auto 7px 7px;
+  }
+  .classic-orbit .now-float-card .now-float-copy strong {
+    font-size:10px;
+  }
+  .classic-orbit .now-float-card .now-float-copy small {
+    font-size:8px;
+  }
+  .now-watermark { pointer-events:none; }
+}
+@media (max-width:360px) {
+  .classic-orbit { gap:16px 8px; }
+  .classic-stage { padding-left:8px; padding-right:8px; }
+}
+</style>
+
 </body>
 </html>
