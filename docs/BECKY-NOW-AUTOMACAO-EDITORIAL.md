@@ -155,3 +155,33 @@ Somente após aprovação da prévia, apontar o Becky Now para o feed de produç
 - Reprodução/armazenamento indiscriminado de imagens de terceiros.
 - Scraping que viole termos de uso ou contorne autenticação.
 - Publicação automática de rumores, conteúdo de fãs ou agenda inferida.
+
+
+## Experiência unificada: bolha de informações + modo editorial na mesma tela
+
+A administração editorial deve acontecer dentro da própria seção Becky Now, sem criar uma página administrativa visualmente desconectada.
+
+### Modo público
+- Uma única composição visual contínua (bolha/mosaico de informações), não uma lista convencional separada abaixo do painel.
+- Novas matérias aprovadas recebem maior destaque e ocupam cards maiores inicialmente.
+- À medida que o acervo cresce, cards anteriores reduzem gradualmente sua escala e reorganizam-se para acomodar mais itens, preservando legibilidade mínima e acesso a cada matéria.
+- A composição deve ter limites de tamanho e regras responsivas para não produzir sobreposição inacessível.
+- Cards podem variar de tamanho conforme recência e destaque editorial, sem esconder notícias antigas.
+- Selecionar um card abre uma visualização ampliada/detalhe da matéria, mantendo o contexto Becky Now.
+- Movimento suave, com opção de pausar; respeitar prefers-reduced-motion e não depender de hover em dispositivos móveis.
+
+### Modo editorial
+- Um controle dentro do cabeçalho/toolbar do Becky Now alterna entre “Público” e “Editorial”.
+- A alternância mantém a pessoa na mesma seção e preserva a identidade visual e o contexto da bolha.
+- O modo editorial mostra, dentro da própria tela, a fila de itens pendentes e seus estados: aguardando revisão, aguardando segunda aprovação, aprovado para publicação, rejeitado ou publicado.
+- Cada item pode ser aberto para revisar imagem, título, resumo, fonte, data e URL original.
+- Aprovar/rejeitar atualiza o estado visível imediatamente após confirmação do servidor.
+- A fila editorial é privada e exige autenticação real; ocultar controles via CSS/JavaScript não é controle de acesso.
+- A aprovação dupla de Jú e Rayane continua obrigatória antes de qualquer publicação.
+
+### Protótipo e validação
+- Criar primeiro uma prévia visual com dados fictícios claramente identificados como demonstração.
+- Permitir testar a alternância de modos, ampliação/redução dos cards, reorganização da bolha e ações simuladas de aprovação/rejeição.
+- Ações simuladas não podem alterar o feed público nem fingir persistência. Indicar claramente que são dados de demonstração.
+- Validar desktop e mobile com teclado, toque, leitores de tela e movimento reduzido.
+- Só depois da aprovação do protótipo implementar autenticação, persistência e integrações reais.
