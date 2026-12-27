@@ -167,7 +167,6 @@ def main():
                 "title": title[:180], "url": url, "imageUrl": details["imageUrl"],
                 "imageAlt": title[:180], "summary": summary[:360], "source": source,
                 "category": category, "publishedAt": pubdate(entry.findtext("pubDate","")),
-                "imageCredit": source
             }
             print("Review candidate:", item["title"])
             try:
