@@ -3177,9 +3177,10 @@ main > section[id] { scroll-margin-top: 104px; }
 <div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA</button></div>
 <div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BECKY</p><h3>BECKY <span class="pink">MEMORY.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div>
 <div class="memory-ranking-preview" aria-labelledby="memoryRankingTitle">
-  <div class="memory-ranking-heading"><div><p class="section-tag">BECKY DATABASE · COMUNIDADE</p><h4 id="memoryRankingTitle">RANKING <span class="pink">GLOBAL.</span></h4><p>As melhores partidas da comunidade, em um só lugar.</p></div><span class="memory-ranking-status">EM PREPARAÇÃO</span></div>
-  <div class="memory-ranking-empty"><span aria-hidden="true">✦</span><strong>SEU NOME PODE ESTAR AQUI.</strong><p>Estamos preparando o ranking compartilhado. Em breve, você poderá jogar com um apelido e comparar suas tentativas e seu tempo com os resultados de outros fãs.</p></div>
+  <div class="memory-ranking-heading"><div><p class="section-tag">BECKY DATABASE · COMUNIDADE</p><h4 id="memoryRankingTitle">RANKING <span class="pink">GLOBAL.</span></h4><p>As melhores partidas da comunidade, em um só lugar.</p></div><span class="memory-ranking-status" id="memoryRankingStatus">AO VIVO</span></div>
+  <div class="memory-ranking-empty" id="memoryRankingEmpty"><span aria-hidden="true">✦</span><strong>SEU NOME PODE ESTAR AQUI.</strong><p>Complete os seis pares e envie seu resultado para entrar no ranking da comunidade.</p></div>
   <div class="memory-ranking-columns"><span>JOGADOR</span><span>TENTATIVAS</span><span>TEMPO</span></div>
+  <ol class="memory-ranking-list" id="memoryRankingList" aria-live="polite"></ol>
 </div></div>
 
 <p class="now-editorial-note">As notícias são selecionadas por curadoria editorial e ampliadas ao longo da semana. Só entram pautas com fonte identificada; não usamos perfis genéricos como destino de matérias.</p>
@@ -4744,13 +4745,42 @@ main > section[id] { scroll-margin-top: 104px; }
   ['https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg','Becky em mensagem de Natal'],
   ['https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg',"Becky para Tod's"],
   ['https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg',"Becky para L'Oréal Paris"],
-  ['https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg','Becky em vídeo da Belly']
+  [root.querySelector('.nf6 img')?.src || 'https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg','Becky na campanha Belly']
  ];
- let moves=0,pairs=0,first=null,locked=false,turn=0;
+ let moves=0,pairs=0,first=null,locked=false,turn=0,gameStartedAt=0,elapsedSeconds=0;
+ const SUPABASE_URL='https://eacjaceegdrjptmpouxp.supabase.co';
+ const SUPABASE_KEY='sb_publishable_WQX1BLBCLM4-wiZHm9fu_A_IuPzgCx5';
+ const rankingList=root.querySelector('#memoryRankingList');
+ const rankingStatus=root.querySelector('#memoryRankingStatus');
+ const rankingEmpty=root.querySelector('#memoryRankingEmpty');
+ const formatTime=n=>{const v=Math.max(0,Number(n)||0);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
+ async function loadMemoryRanking(){
+  if(!rankingList)return;
+  try{
+   const response=await fetch(SUPABASE_URL+'/rest/v1/memory_ranking?select=player_name,moves,elapsed_seconds,created_at&order=moves.asc,elapsed_seconds.asc,created_at.asc&limit=10',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+   if(!response.ok)throw new Error('ranking '+response.status);
+   const rows=await response.json();rankingList.innerHTML='';
+   rows.forEach((row,index)=>{const li=document.createElement('li');li.className='memory-ranking-row';const name=document.createElement('span');name.textContent=(index+1)+'. '+row.player_name;const tries=document.createElement('span');tries.textContent=String(row.moves);const time=document.createElement('span');time.textContent=formatTime(row.elapsed_seconds);li.append(name,tries,time);rankingList.appendChild(li);});
+   if(rankingStatus)rankingStatus.textContent='AO VIVO';
+   if(rankingEmpty)rankingEmpty.hidden=rows.length>0;
+  }catch(error){if(rankingStatus)rankingStatus.textContent='INDISPONÍVEL';}
+ }
+ async function submitMemoryScore(name,button,status){
+  const player=name.trim();
+  if(player.length<2||player.length>20){status.textContent='Use um apelido de 2 a 20 caracteres.';return;}
+  button.disabled=true;status.textContent='Enviando resultado…';
+  try{
+   const response=await fetch(SUPABASE_URL+'/functions/v1/memory-game',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},body:JSON.stringify({player_name:player,moves,elapsed_seconds:Math.max(1,elapsedSeconds)})});
+   const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error||'Não foi possível enviar.');
+   status.textContent='Resultado enviado! Você entrou no ranking.';
+   await loadMemoryRanking();
+  }catch(error){status.textContent='Não foi possível enviar agora. Tente novamente.';button.disabled=false;}
+ }
+ loadMemoryRanking();
  function initGame(){
   if(!board)return; board.innerHTML='';board.parentElement.querySelectorAll('.memory-win').forEach(el=>el.remove());board.dataset.ready='1';moves=0;pairs=0;first=null;locked=false;turn++;
   const m=root.querySelector('#memoryMoves'),p=root.querySelector('#memoryPairs'),msg=root.querySelector('#memoryMessage');
-  if(m)m.textContent='0';if(p)p.textContent='0/6';if(msg)msg.textContent='Encontre os seis pares!';
+  if(m)m.textContent='0';if(p)p.textContent='0/6';if(msg)msg.textContent='Encontre os seis pares!';gameStartedAt=0;elapsedSeconds=0;
   const deck=pics.flatMap((pic,i)=>[{pic,i},{pic,i}]).sort(()=>Math.random()-.5);
   deck.forEach(({pic,i})=>{
    const b=document.createElement('button');b.type='button';b.className='memory-card';b.setAttribute('aria-label','Carta fechada');
@@ -4760,16 +4790,20 @@ main > section[id] { scroll-margin-top: 104px; }
    const im=document.createElement('img');im.src=pic[0];im.alt=pic[1];im.loading='lazy';b.appendChild(im);
    b.addEventListener('click',()=>{
     if(locked||b.classList.contains('is-revealed')||b.classList.contains('is-matched'))return;
+    if(!gameStartedAt)gameStartedAt=Date.now();
     b.classList.add('is-revealed');b.setAttribute('aria-label',pic[1]);
     if(!first){first={b,i};return;}
     moves++;if(m)m.textContent=String(moves);
     if(first.i===i){
      first.b.classList.add('is-matched');b.classList.add('is-matched');pairs++;if(p)p.textContent=pairs+'/6';first=null;
      if(pairs===6){
+      elapsedSeconds=Math.max(1,Math.round((Date.now()-gameStartedAt)/1000));
       if(msg)msg.textContent='Você encontrou todos os pares!';
       const win=document.createElement('div');win.className='memory-win';win.setAttribute('role','status');
-      win.innerHTML='<span class="memory-win-icon" aria-hidden="true">✦</span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Mandou bem!</span><span class="memory-confetti" aria-hidden="true"></span>';
+      win.innerHTML='<span class="memory-win-icon" aria-hidden="true">✦</span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Mandou bem!</span><label class="memory-score-label" for="memoryPlayerName">SEU APELIDO (2 A 20 CARACTERES)</label><div class="memory-score-form"><input id="memoryPlayerName" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Seu apelido"><button type="button" id="memoryScoreSubmit">ENVIAR AO RANKING</button></div><span id="memoryScoreStatus" role="status"></span><span class="memory-confetti" aria-hidden="true"></span>';
       board.insertAdjacentElement('afterend',win);
+      const scoreButton=win.querySelector('#memoryScoreSubmit'),scoreInput=win.querySelector('#memoryPlayerName'),scoreStatus=win.querySelector('#memoryScoreStatus');
+      scoreButton.addEventListener('click',()=>submitMemoryScore(scoreInput.value,scoreButton,scoreStatus));
      }
     }
     else{const old=first;first=null;locked=true;const token=turn;setTimeout(()=>{if(token!==turn)return;old.b.classList.remove('is-revealed');b.classList.remove('is-revealed');old.b.setAttribute('aria-label','Carta fechada');b.setAttribute('aria-label','Carta fechada');locked=false;},850);}
@@ -4800,8 +4834,8 @@ main > section[id] { scroll-margin-top: 104px; }
 /* Mobile: organiza os cards de notícias sem alterar o layout desktop nem o jogo. */
 @media (max-width:700px) {
   .classic-stage { height:auto !important; min-height:0 !important; overflow:visible !important; padding:16px 12px 22px; }
-  .classic-orbit { position:relative !important; inset:auto !important; display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; justify-items:center; gap:22px 12px; transform:none !important; transform-style:flat !important; }
-  .classic-orbit .now-float-card { position:relative !important; inset:auto !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; width:100% !important; max-width:126px; height:auto !important; aspect-ratio:3 / 4; margin:0 auto; animation:none !important; transform:none !important; transition:box-shadow .25s,border-color .25s !important; }
+  .classic-orbit { position:relative !important; inset:auto !important; display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; justify-items:center; gap:22px 12px; transform:none !important; transform-style:flat !important; }
+  .classic-orbit .now-float-card { position:relative !important; inset:auto !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; width:100% !important; max-width:180px; height:auto !important; aspect-ratio:3 / 4; margin:0 auto; animation:none !important; transform:none !important; transition:box-shadow .25s,border-color .25s !important; }
   .classic-orbit .now-float-card:hover,.classic-orbit .now-float-card:focus-visible,.classic-orbit .now-float-card.active { width:100% !important; height:auto !important; aspect-ratio:3 / 4; transform:translateY(-3px) !important; }
   .classic-orbit .now-float-card .now-float-copy { inset:auto 7px 7px; }
   .classic-orbit .now-float-card .now-float-copy strong { font-size:10px; }
@@ -4811,6 +4845,15 @@ main > section[id] { scroll-margin-top: 104px; }
 @media (max-width:360px) { .classic-orbit { gap:16px 8px; } .classic-stage { padding-left:8px; padding-right:8px; } }
 .memory-ranking-preview { margin:24px 0 2px; padding:20px; border:1px solid rgba(151,113,255,.35); border-radius:18px; background:linear-gradient(145deg,rgba(30,22,64,.82),rgba(8,10,28,.9)); color:#f7f0ff; }
 .memory-ranking-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.memory-ranking-list { list-style:none; margin:12px 0 0; padding:0; }
+.memory-ranking-row { display:grid; grid-template-columns:minmax(0,1fr) 70px 60px; gap:8px; padding:11px 0; border-top:1px solid rgba(191,160,255,.16); font-size:13px; }
+.memory-ranking-row span:nth-child(2),.memory-ranking-row span:nth-child(3) { text-align:right; font-variant-numeric:tabular-nums; }
+.memory-score-label { display:block; margin-top:14px; font-size:10px; letter-spacing:.12em; color:#e6b1e0; }
+.memory-score-form { display:flex; gap:8px; width:100%; margin-top:7px; }
+.memory-score-form input { min-width:0; flex:1; border:1px solid rgba(190,150,255,.55); border-radius:9px; background:#100d25; color:#fff; padding:10px; }
+.memory-score-form button { border:1px solid #b66cb9; border-radius:9px; background:#281638; color:#fff; padding:10px 12px; font-size:10px; letter-spacing:.08em; }
+.memory-score-form button:disabled { opacity:.55; }
+#memoryScoreStatus { display:block; margin-top:8px; font-size:12px; }
 .memory-ranking-heading h4 { margin:3px 0 5px; font:700 clamp(22px,4vw,30px) Georgia,serif; }
 .memory-ranking-heading p:not(.section-tag) { margin:0; color:#cfc5e2; font-size:12px; line-height:1.5; }
 .memory-ranking-status { flex:none; padding:7px 9px; border:1px solid rgba(255,101,217,.5); border-radius:999px; color:#ffc5ed; font-size:8px; font-weight:800; letter-spacing:.8px; }
