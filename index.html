@@ -3552,7 +3552,7 @@ main > section[id] { scroll-margin-top: 104px; }
                 memoryFirst.card.classList.add("is-matched");card.classList.add("is-matched");memoryPairCount++;memoryPairs.textContent=memoryPairCount+"/6";memoryFirst=null;
                 if(memoryPairCount===6){
                   memoryMessage.textContent="Você encontrou todos os pares! ✨";
-                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><span class="memory-win-icon" aria-hidden="true"><svg viewBox="0 0 100 70" role="img" aria-label="Asa de anjo com penas" xmlns="http://www.w3.org/2000/svg"><path d="M8 61C11 43 20 24 39 12C55 2 76 2 94 8C82 17 74 29 69 42C61 34 53 31 44 35C31 41 21 53 8 61Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 59C31 47 51 28 80 11M23 51C18 43 19 33 25 25M34 43C30 34 34 24 41 18M46 35C45 26 52 17 60 13M58 34C63 25 71 18 80 13M17 56C13 56 8 58 5 63" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
+                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
                   memoryBoard.insertAdjacentElement("afterend",win);
                 }
               }else{
