@@ -2504,6 +2504,59 @@ main > section[id] { scroll-margin-top: 104px; }
 
 </style>
 
+
+<style id="mobile-menu-reliability-fix">
+/* Menu mobile: painel legível, acima do conteúdo e independente do fluxo do cabeçalho. */
+@media (max-width: 1050px) {
+  header { position: sticky; top: 0; z-index: 3000; }
+  header .header-content { position: relative; }
+  #menuButton { position: relative; z-index: 3002; cursor: pointer; touch-action: manipulation; }
+  header #mainNav {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(72vh, 560px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 10px 18px 14px !important;
+    background: rgba(16, 11, 25, .99) !important;
+    border: 1px solid rgba(230, 205, 228, .2) !important;
+    border-top: 0 !important;
+    box-shadow: 0 16px 30px rgba(0,0,0,.45) !important;
+    z-index: 3001 !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  header #mainNav.active {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  header #mainNav a {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 4px !important;
+    white-space: normal !important;
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
+  }
+  header #mainNav a:last-child { border-bottom: 0 !important; }
+}
+@media (min-width: 1051px) {
+  header #mainNav { display: flex !important; }
+}
+</style>
+
 </head>
 <body>
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -3278,36 +3331,42 @@ main > section[id] { scroll-margin-top: 104px; }
 <!-- FUNCIONALIDADES -->
 <script>
 
-        // MENU PARA CELULARES
+        // MENU RESPONSIVO — inicialização protegida e fechamento acessível
+        (() => {
+            const menuButton = document.getElementById("menuButton");
+            const mainNav = document.getElementById("mainNav");
+            if (!menuButton || !mainNav || menuButton.dataset.menuReady === "true") return;
+            menuButton.dataset.menuReady = "true";
 
-        const menuButton = document.getElementById("menuButton");
-        const mainNav = document.getElementById("mainNav");
+            const setMenuOpen = (open) => {
+                mainNav.classList.toggle("active", open);
+                menuButton.setAttribute("aria-expanded", String(open));
+                menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+            };
 
-        menuButton.addEventListener("click", function () {
-
-            const menuAberto = mainNav.classList.toggle("active");
-
-            menuButton.setAttribute(
-                "aria-expanded",
-                menuAberto
-            );
-
-        });
-
-
-
-        const linksMenu = mainNav.querySelectorAll("a");
-
-        linksMenu.forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                mainNav.classList.remove("active");
-                menuButton.setAttribute("aria-expanded", "false");
-
+            menuButton.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                setMenuOpen(!mainNav.classList.contains("active"));
             });
 
-        });
+            mainNav.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => setMenuOpen(false));
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && mainNav.classList.contains("active")) {
+                    setMenuOpen(false);
+                    menuButton.focus();
+                }
+            });
+
+            document.addEventListener("click", (event) => {
+                if (mainNav.classList.contains("active") &&
+                    !mainNav.contains(event.target) &&
+                    !menuButton.contains(event.target)) setMenuOpen(false);
+            });
+        })();
 
 
 
