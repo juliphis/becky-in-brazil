@@ -3321,6 +3321,34 @@ main > section[id] { scroll-margin-top: 104px; }
 </div></section>
 <section class="section news" id="novidades">
 <div class="container becky-now-editorial now-classic">
+
+<div class="becky-mode-switch" role="tablist" aria-label="Modo do Becky Now">
+ <button type="button" class="becky-mode-button is-active" id="beckyPublicMode" role="tab" aria-selected="true">BECKY NOW <span>● MODO PÚBLICO</span></button>
+ <button type="button" class="becky-mode-button" id="beckyEditorialMode" role="tab" aria-selected="false">BECKY NOW · EDITORIAL <span>✦ MODO PRIVADO</span></button>
+</div>
+<section class="becky-editorial-preview" id="beckyEditorialPreview" hidden aria-label="Prévia do modo editorial">
+ <div class="editorial-preview-head"><div><p class="section-tag">CENTRAL DE CURADORIA</p><h3>BECKY NOW <span class="pink">· EDITORIAL</span></h3><p>Revise as descobertas e prepare as próximas publicações.</p></div><span class="editorial-demo-label">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span></div>
+ <div class="editorial-summary">
+  <div><b id="editorialPendingCount">03</b><span>AGUARDANDO REVISÃO</span></div><div><b>02</b><span>AGUARDANDO 2ª APROVAÇÃO</span></div><div><b>12</b><span>PUBLICADAS</span></div>
+ </div>
+ <div class="editorial-toolbar"><div class="editorial-filters"><button type="button" class="editorial-filter is-active" data-filter="all">TODAS <span>3</span></button><button type="button" class="editorial-filter" data-filter="pending">PENDENTES</button><button type="button" class="editorial-filter" data-filter="approved">APROVADAS</button></div><span>ÚLTIMA COLETA · DEMONSTRAÇÃO</span></div>
+ <div class="editorial-demo-grid" id="editorialDemoGrid">
+  <article class="editorial-demo-card" data-status="pending">
+   <img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Imagem demonstrativa de Becky na ELLE" loading="lazy">
+   <div class="editorial-demo-content"><span class="editorial-category">MODA · EDITORIAL</span><h4>ELLE Thailand × Ralph Lauren</h4><p>Capa digital e editorial de dezembro. Verificar a publicação original e confirmar a data antes de aprovar.</p><div class="editorial-source">FONTE: ELLE THAILAND · 27 DE DEZEMBRO (DEMO)</div><div class="editorial-status">● AGUARDANDO REVISÃO</div><div class="editorial-actions"><button type="button" class="editorial-approve">APROVAR (SIMULAÇÃO)</button><button type="button" class="editorial-reject">REJEITAR</button></div></div>
+  </article>
+  <article class="editorial-demo-card" data-status="pending">
+   <img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Imagem demonstrativa de campanha L'Oréal" loading="lazy">
+   <div class="editorial-demo-content"><span class="editorial-category">BELEZA · CAMPANHA</span><h4>L'Oréal Paris Thailand</h4><p>Campanha de fim de ano com Becky. Conferir créditos, link canônico e direitos de uso da imagem.</p><div class="editorial-source">FONTE: L'ORÉAL PARIS TH · 26 DE DEZEMBRO (DEMO)</div><div class="editorial-status">● AGUARDANDO REVISÃO</div><div class="editorial-actions"><button type="button" class="editorial-approve">APROVAR (SIMULAÇÃO)</button><button type="button" class="editorial-reject">REJEITAR</button></div></div>
+  </article>
+  <article class="editorial-demo-card" data-status="pending">
+   <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Imagem demonstrativa de Becky em editorial Miu Miu" loading="lazy">
+   <div class="editorial-demo-content"><span class="editorial-category">MODA · CAPA</span><h4>Harper's Bazaar Thailand × Miu Miu</h4><p>Editorial e capa digital. Revisar se há atualização ou republicação de matéria anterior.</p><div class="editorial-source">FONTE: HARPER'S BAZAAR THAILAND · 25 DE DEZEMBRO (DEMO)</div><div class="editorial-status">● AGUARDANDO REVISÃO</div><div class="editorial-actions"><button type="button" class="editorial-approve">APROVAR (SIMULAÇÃO)</button><button type="button" class="editorial-reject">REJEITAR</button></div></div>
+  </article>
+ </div>
+ <p class="editorial-demo-footnote">Esta é uma demonstração visual. As ações não salvam decisões, não representam aprovações reais e não publicam notícias. A versão de produção exigirá login e aprovação de Jú e Rayane.</p>
+</section>
+
 <div class="now-heading"><div><p class="section-tag">O QUE ESTÁ ACONTECENDO?</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">Um painel de notícias em movimento. Passe o mouse ou toque nos cards para revelar a descrição e acessar a publicação original.</p></div></div>
 <div class="now-toolbar now-toolbar-expanded"><span class="now-live-label"><i></i> CURADORIA EDITORIAL · ATUALIZAÇÃO DIÁRIA</span><div class="now-top-controls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div></div>
 <div class="now-stage classic-stage" id="nowStage" aria-label="Painel Becky Now">
@@ -5192,6 +5220,107 @@ main > section[id] { scroll-margin-top: 104px; }
 @media(prefers-reduced-motion:reduce){
  #nowStage .classic-orbit .now-float-card{animation:none!important;transition:none!important;transform:none!important}
 }
+
+/* Prévia visual do modo editorial dentro do Becky Now */
+.becky-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 26px;padding:7px;border:1px solid rgba(192,151,255,.28);border-radius:18px;background:rgba(12,8,25,.8)}
+.becky-mode-button{min-height:58px;padding:12px 16px;border:1px solid transparent;border-radius:13px;background:transparent;color:#d8cde9;font-weight:800;letter-spacing:.7px;cursor:pointer;text-align:left}
+.becky-mode-button span{display:block;margin-top:5px;font-size:9px;letter-spacing:1px;color:#a99abf}
+.becky-mode-button.is-active{background:linear-gradient(135deg,rgba(111,70,157,.42),rgba(35,23,55,.85));border-color:rgba(255,103,218,.65);color:#fff;box-shadow:0 0 18px rgba(255,91,216,.12)}
+.becky-mode-button:last-child.is-active{border-color:rgba(104,233,255,.65);box-shadow:0 0 18px rgba(104,233,255,.12)}
+.becky-editorial-preview{margin:0 0 26px;padding:clamp(16px,3vw,28px);border:1px solid rgba(151,113,255,.4);border-radius:22px;background:radial-gradient(ellipse at 12% 0%,rgba(98,65,150,.25),transparent 48%),linear-gradient(145deg,rgba(16,12,30,.98),rgba(8,8,20,.98));box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.becky-editorial-preview[hidden]{display:none!important}
+.editorial-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.editorial-preview-head h3{font:700 clamp(23px,4vw,34px) Georgia,serif;margin:4px 0 7px;color:#fff}
+.editorial-preview-head p:not(.section-tag){color:#bcb0cf;font-size:13px;margin:0}
+.editorial-demo-label{padding:8px 11px;border:1px solid rgba(255,175,94,.4);border-radius:999px;color:#ffc184;background:rgba(130,74,25,.15);font-size:9px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.editorial-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.editorial-summary>div{padding:15px;border:1px solid rgba(173,143,220,.2);border-radius:14px;background:rgba(255,255,255,.035)}
+.editorial-summary b{display:block;color:#fff;font:700 27px Georgia,serif;margin-bottom:5px}
+.editorial-summary span{font-size:9px;letter-spacing:.7px;color:#bcaed0}
+.editorial-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(200,180,230,.15)}
+.editorial-toolbar>span{font-size:9px;color:#9486a8;letter-spacing:.8px}
+.editorial-filters{display:flex;gap:7px;flex-wrap:wrap}
+.editorial-filter{padding:8px 11px;border:1px solid rgba(176,145,219,.25);border-radius:999px;background:transparent;color:#cfc2e0;font-size:9px;font-weight:800;cursor:pointer}
+.editorial-filter.is-active{background:rgba(151,113,255,.2);border-color:#a98aff;color:#fff}
+.editorial-demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.editorial-demo-card{overflow:hidden;border:1px solid rgba(163,135,204,.25);border-radius:16px;background:rgba(255,255,255,.035);min-width:0}
+.editorial-demo-card[hidden]{display:none!important}
+.editorial-demo-card>img{display:block;width:100%;height:190px;object-fit:cover;object-position:center top;background:#191326}
+.editorial-demo-content{padding:14px}
+.editorial-category{font-size:9px;letter-spacing:1px;color:#d6a9ff;font-weight:800}
+.editorial-demo-content h4{font:700 17px Georgia,serif;color:#fff;margin:9px 0}
+.editorial-demo-content p{font-size:12px;line-height:1.55;color:#bdb1cd;min-height:58px;margin:0 0 12px}
+.editorial-source{font-size:9px;line-height:1.5;letter-spacing:.5px;color:#9f91b2}
+.editorial-status{margin:12px 0;font-size:9px;font-weight:800;letter-spacing:.7px;color:#ffc17d}
+.editorial-demo-card[data-status="approved"] .editorial-status{color:#8ce6bb}
+.editorial-demo-card[data-status="rejected"] .editorial-status{color:#ff9aab}
+.editorial-actions{display:flex;gap:7px;flex-wrap:wrap}
+.editorial-actions button{flex:1;min-width:100px;padding:9px 8px;border-radius:9px;font-size:9px;font-weight:800;cursor:pointer}
+.editorial-approve{border:1px solid rgba(91,213,157,.55);background:rgba(35,143,92,.16);color:#a5f1c9}
+.editorial-reject{border:1px solid rgba(255,120,145,.35);background:rgba(145,48,70,.12);color:#ffb3c0}
+.editorial-demo-card[data-status="approved"] .editorial-approve,.editorial-demo-card[data-status="rejected"] .editorial-reject{opacity:.55}
+.editorial-demo-footnote{margin:18px 0 0;padding:12px 14px;border-left:2px solid #a98aff;background:rgba(151,113,255,.07);color:#bcb0cf;font-size:11px;line-height:1.5}
+@media(max-width:760px){
+ .becky-mode-switch{grid-template-columns:1fr;gap:5px}
+ .becky-mode-button{min-height:52px}
+ .editorial-preview-head{display:block}
+ .editorial-demo-label{display:inline-block;margin-top:12px}
+ .editorial-summary{gap:6px}
+ .editorial-summary>div{padding:11px 8px}
+ .editorial-summary b{font-size:23px}
+ .editorial-summary span{font-size:8px;line-height:1.35;display:block}
+ .editorial-toolbar{align-items:flex-start;flex-direction:column}
+ .editorial-demo-grid{grid-template-columns:1fr}
+ .editorial-demo-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
+ .editorial-demo-card>img{height:100%;min-height:230px}
+ .editorial-demo-content{padding:12px}
+ .editorial-demo-content p{min-height:0}
+}
 </style>
+
+<script id="becky-editorial-preview-interactions">
+(function(){
+ const root=document.querySelector('.now-classic');
+ if(!root||root.dataset.editorialPreviewReady)return;
+ root.dataset.editorialPreviewReady='true';
+ const pub=document.getElementById('beckyPublicMode');
+ const edit=document.getElementById('beckyEditorialMode');
+ const panel=document.getElementById('beckyEditorialPreview');
+ const publicSelectors=['.now-toolbar','#nowStage','#beckyNewsFeed','#memoryInvite','.now-experience-tabs','#nowGamePanel','.now-editorial-note','.now-source-strip'];
+ function setMode(mode){
+  const editorial=mode==='editorial';
+  pub.classList.toggle('is-active',!editorial);edit.classList.toggle('is-active',editorial);
+  pub.setAttribute('aria-selected',String(!editorial));edit.setAttribute('aria-selected',String(editorial));
+  panel.hidden=!editorial;
+  publicSelectors.forEach(sel=>root.querySelectorAll(sel).forEach(el=>{el.hidden=editorial;}));
+ }
+ pub.addEventListener('click',()=>setMode('public'));
+ edit.addEventListener('click',()=>setMode('editorial'));
+ const cards=[...root.querySelectorAll('.editorial-demo-card')];
+ root.querySelectorAll('.editorial-filter').forEach(btn=>btn.addEventListener('click',()=>{
+  root.querySelectorAll('.editorial-filter').forEach(x=>x.classList.toggle('is-active',x===btn));
+  const filter=btn.dataset.filter;
+  cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.status!==filter);
+ }));
+ function updateCount(){const n=cards.filter(c=>c.dataset.status==='pending').length;const el=document.getElementById('editorialPendingCount');if(el)el.textContent=String(n).padStart(2,'0');}
+ cards.forEach(card=>{
+  const status=card.querySelector('.editorial-status');
+  card.querySelector('.editorial-approve').addEventListener('click',()=>{
+   if(card.dataset.status!=='pending')return;
+   card.dataset.status='approved';status.textContent='● APROVADA NA DEMONSTRAÇÃO';
+   card.querySelector('.editorial-approve').textContent='APROVADA';
+   card.querySelector('.editorial-approve').disabled=true;updateCount();
+  });
+  card.querySelector('.editorial-reject').addEventListener('click',()=>{
+   if(card.dataset.status!=='pending')return;
+   card.dataset.status='rejected';status.textContent='● REJEITADA NA DEMONSTRAÇÃO';
+   card.querySelector('.editorial-reject').textContent='REJEITADA';
+   card.querySelector('.editorial-reject').disabled=true;updateCount();
+  });
+ });
+ setMode('public');
+})();
+</script>
+
 </body>
 </html>
