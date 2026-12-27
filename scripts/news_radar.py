@@ -138,7 +138,11 @@ def open_review(item):
 def main():
     if not (os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")): raise SystemExit("Missing GitHub Actions token.")
     data = json.loads(NEWS.read_text(encoding="utf-8"))
-    known = known_urls(data.get("items", [])) | open_pr_urls()
+    pr_urls, has_open_editorial = open_pr_urls()
+    if has_open_editorial:
+        print("An editorial review is still open. Waiting for approval or rejection before creating another PR.")
+        return
+    known = known_urls(data.get("items", [])) | pr_urls
     count = 0
     for source, domain in SOURCES:
         print("Checking", source, domain)
@@ -173,7 +177,11 @@ def main():
             }
             print("Review candidate:", item["title"])
             try:
-                if open_review(item): known.add(url); count += 1
+                if open_review(item):
+                    known.add(url); count += 1
+                    print("One review request created; stopping to keep news.json changes conflict-free.")
+                    print("New editorial review requests:", count)
+                    return
             except Exception as e: print("Could not create review PR:", e, file=sys.stderr)
             time.sleep(2)
     print("New editorial review requests:", count)
