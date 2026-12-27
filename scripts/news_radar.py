@@ -93,7 +93,7 @@ def open_pr_urls():
         for p in json.loads(raw):
             if (p.get("title") or "").startswith("[EDITORIAL] ") and p.get("state") == "OPEN":
                 has_open_editorial = True
-            m = re.search(r"Original article URL:\\s*(https?://\\S+)", p.get("body") or "")
+            m = re.search(r"Original article URL:\s*(https?://\S+)", p.get("body") or "")
             if m: out.add(m.group(1).rstrip(").,"))
         return out, has_open_editorial
     except Exception as e:
