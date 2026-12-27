@@ -185,3 +185,32 @@ A administração editorial deve acontecer dentro da própria seção Becky Now,
 - Ações simuladas não podem alterar o feed público nem fingir persistência. Indicar claramente que são dados de demonstração.
 - Validar desktop e mobile com teclado, toque, leitores de tela e movimento reduzido.
 - Só depois da aprovação do protótipo implementar autenticação, persistência e integrações reais.
+
+
+## Direção visual confirmada pela responsável editorial
+
+A referência de mosaico/bolha apresentada em 27/12/2026 representa a intenção visual aprovada para orientar o protótipo. Ela **não substitui nem descarta** a identidade e a estrutura atual do Becky Now.
+
+### Preservar
+- O título, identidade visual, paleta, cards, imagens, textos e experiência editorial que já existem no Becky Now.
+- A organização de notícias em cards e a possibilidade de destacar/abrir uma matéria.
+- A composição original do portal; não transformar a página numa dashboard genérica ou num feed tradicional de três colunas.
+
+### Corrigir a sensação de estagnação
+A bolha/mosaico deve parecer viva e em constante reorganização, inclusive no celular. A implementação mobile atual contém regras que definem `animation:none` e `transform:none` para os cards, tornando a composição deliberadamente estática. O protótipo deve substituir esse comportamento, não apenas aumentar a velocidade das animações.
+
+### Comportamento de movimento desejado
+- Cards flutuam com deslocamentos pequenos, contínuos e independentes, com ritmos e durações variados.
+- O conjunto também pode reorganizar suavemente posições e tamanhos ao entrar notícia nova ou ao mudar o destaque editorial.
+- Em telas pequenas, manter movimento perceptível e composição orgânica, sem congelar a animação nem reduzir tudo a uma grade rígida.
+- O toque seleciona/expande um card sem impedir que o usuário continue explorando os demais; um segundo toque pode abrir a matéria original.
+- Evitar colisões visuais excessivas, tremores, movimentos bruscos, sobreposição que impeça leitura ou cards que saiam da área visível.
+- Usar transições com transform/opacity e animação eficiente; não animar propriedades de layout pesadas continuamente.
+- Oferecer pausa/reprodução e respeitar `prefers-reduced-motion`; nesses casos, manter uma composição estável e acessível.
+- Garantir controles e leitura equivalentes por toque, teclado e ponteiro.
+
+### Integração com o acervo
+O mosaico não deve ser composto apenas pelos oito cards atuais. Ele deve crescer conforme o acervo aprovado aumenta: novos itens entram em destaque e os antigos se acomodam em tamanhos menores, mantendo acesso a todos por expansão, busca/filtro ou navegação do acervo. A regra de escala deve preservar limites mínimos de leitura e não descartar matérias antigas.
+
+### Validação obrigatória
+Produzir uma prévia desktop e mobile com quantidade variada de notícias (poucas, médias e muitas). A responsável editorial deve conseguir perceber o movimento no celular sem precisar tocar na tela. Não substituir a experiência atual nem publicar a mudança antes da avaliação.
