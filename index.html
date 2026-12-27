@@ -2557,6 +2557,66 @@ main > section[id] { scroll-margin-top: 104px; }
 }
 </style>
 
+<style id="becky-database-fixes-2026-12-27">
+/* CORREÇÕES RESPONSIVAS E FLUXO EDITORIAL — prévia */
+@media (max-width: 760px) {
+  header { position: sticky !important; top: 0; z-index: 1000 !important; }
+  header .header-content { position: relative !important; }
+  header #mainNav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important; right: 0 !important; width: 100% !important;
+    max-height: min(72vh, 560px) !important; overflow-y: auto !important;
+    padding: 18px !important; margin: 0 !important;
+    flex-direction: column !important; align-items: stretch !important;
+    gap: 0 !important; background: #160f22 !important;
+    border: 1px solid rgba(231,166,216,.55) !important;
+    border-radius: 14px !important; box-shadow: 0 18px 44px rgba(0,0,0,.62) !important;
+    z-index: 1200 !important;
+  }
+  header #mainNav.active { display: flex !important; }
+  header #mainNav a { display:block !important; width:100% !important; padding:13px 8px !important; font-size:14px !important; border-bottom:1px solid rgba(255,255,255,.09) !important; }
+  header #mainNav a:last-child { border-bottom:0 !important; }
+  .menu-button { position:relative !important; z-index:1201 !important; }
+  .classic-stage { height:auto !important; min-height:0 !important; overflow:visible !important; padding:12px !important; }
+  .classic-stage .now-floor, .classic-stage .now-watermark { display:none !important; }
+  .classic-stage .classic-orbit {
+    position:relative !important; inset:auto !important; display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important;
+    transform:none !important; transform-style:flat !important;
+  }
+  .classic-stage .now-float-card {
+    position:relative !important; inset:auto !important; left:auto !important; top:auto !important;
+    width:100% !important; height:210px !important; min-width:0 !important;
+    animation:none !important; transform:none !important; border-radius:13px !important;
+  }
+  .classic-stage .now-float-card:hover,
+  .classic-stage .now-float-card:focus-visible,
+  .classic-stage .now-float-card.active { width:100% !important; height:210px !important; transform:none !important; }
+  .classic-stage .now-float-copy { opacity:1 !important; transform:none !important; inset:auto 8px 8px !important; }
+  .classic-stage .now-float-copy small { font-size:10px !important; }
+}
+@media (max-width:380px) {
+  .classic-stage .now-float-card, .classic-stage .now-float-card:hover { height:190px !important; }
+}
+.news-feed-section { margin:24px 0 18px; }
+.news-feed-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.news-feed-heading h3 { margin:0; font:700 clamp(22px,4vw,30px) Georgia,serif; color:#fff; }
+.news-feed-heading p { margin:6px 0 0; color:var(--texto); font-size:12px; }
+.news-feed-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.news-feed-card { min-width:0; overflow:hidden; border:1px solid rgba(183,122,232,.35); border-radius:14px; background:rgba(24,16,37,.92); }
+.news-feed-card a { display:flex; flex-direction:column; height:100%; color:inherit; text-decoration:none; }
+.news-feed-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:linear-gradient(135deg,#241833,#51345a); }
+.news-feed-card-body { display:flex; flex:1; flex-direction:column; gap:8px; padding:13px; }
+.news-feed-meta { color:#e7a6d8; font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+.news-feed-card h4 { margin:0; color:#fff; font:700 17px/1.2 Georgia,serif; }
+.news-feed-card p { margin:0; color:#ddd2e8; font-size:12px; line-height:1.5; }
+.news-feed-source { margin-top:auto; padding-top:8px; color:#f0c8e8; font-size:10px; }
+.news-feed-empty { grid-column:1/-1; padding:18px; border:1px dashed rgba(231,166,216,.35); border-radius:12px; color:var(--texto); font-size:13px; }
+@media(max-width:760px) { .news-feed-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .news-feed-card h4 { font-size:15px; } .news-feed-card-body { padding:10px; } }
+@media(max-width:380px) { .news-feed-grid { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -3248,6 +3308,12 @@ main > section[id] { scroll-margin-top: 104px; }
 <a class="now-float-card nf7" href="https://x.com/beckyentofc/status/2136345903632150928?5F=pIo75IYAPaS6b2F0nY4&amp;s=19" target="_blank" rel="noopener noreferrer" aria-label="Becky Armstrong para Cielor Dollhouse, publicação da Becky Entertainment"><img src="assets/becky-cielor-glasses.jpg" alt="Becky Armstrong para Cielor, usando óculos" loading="lazy"><span class="now-float-copy"><b>PROJETO · @CIELORSTORE</b><strong>CIELOR · DOLLHOUSE</strong><small>Becky para Cielor. Duas imagens da seleção, com a foto no espelho corrigida para a orientação correta.</small><em>ABRIR REPOST DA BECKY ENTERTAINMENT ↗</em></span></a>
 <a class="now-float-card nf8" href="https://www.instagram.com/share/H0gwmRRcc" target="_blank" rel="noopener noreferrer" aria-label="Publicação da Madame Figaro Hong Kong sobre Becky Armstrong"><img src="assets/becky-madame-figaro-bw.jpg" alt="Becky Armstrong em retrato preto e branco para Madame Figaro" loading="lazy"><span class="now-float-copy"><b>IMPRENSA · MADAME FIGARO HK</b><strong>BECKY × MAX&amp;Co.</strong><small>Editorial da Madame Figaro Hong Kong sobre Becky Armstrong e a coleção Fall/Winter 2026 da MAX&amp;Co.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
 </div></div>
+
+<section class="news-feed-section" id="beckyNewsFeed" aria-labelledby="beckyNewsFeedTitle">
+  <div class="news-feed-heading"><div><p class="section-tag">ATUALIZAÇÕES APROVADAS</p><h3 id="beckyNewsFeedTitle">ÚLTIMAS <span class="pink">NOTÍCIAS.</span></h3><p>Novas publicações selecionadas e aprovadas para o Becky Database.</p></div></div>
+  <div class="news-feed-grid" id="beckyNewsFeedGrid" aria-live="polite"><div class="news-feed-empty">As próximas notícias aprovadas aparecerão aqui com imagem, fonte e link original.</div></div>
+</section>
+
 <div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel">JOGO DA MEMÓRIA</button></div>
 <div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BECKY</p><h3>BECKY <span class="pink">MEMORY.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div>
 <div class="memory-ranking-preview" aria-labelledby="memoryRankingTitle">
@@ -3456,7 +3522,7 @@ main > section[id] { scroll-margin-top: 104px; }
                 memoryFirst.card.classList.add("is-matched");card.classList.add("is-matched");memoryPairCount++;memoryPairs.textContent=memoryPairCount+"/6";memoryFirst=null;
                 if(memoryPairCount===6){
                   memoryMessage.textContent="Você encontrou todos os pares! ✨";
-                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><span class="memory-win-icon" aria-hidden="true">✦</span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
+                  const win=document.createElement("div");win.className="memory-win";win.innerHTML='<div class="memory-confetti" aria-hidden="true"></div><span class="memory-win-icon" aria-hidden="true"><svg viewBox="0 0 64 48" role="img" aria-label="Asa de anjo" xmlns="http://www.w3.org/2000/svg"><path d="M5 39C9 13 27 3 57 4C48 11 45 20 42 28C34 21 25 21 17 27C14 31 10 35 5 39Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 36C22 31 31 25 42 12M20 31L19 20M28 26L29 15M36 21L39 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><strong>VOCÊ CONSEGUIU!</strong><span>Todos os seis pares encontrados. Uma pequena vitória merece uma grande comemoração. ✨</span>';
                   memoryBoard.insertAdjacentElement("afterend",win);
                 }
               }else{
@@ -4945,6 +5011,28 @@ main > section[id] { scroll-margin-top: 104px; }
 .memory-ranking-columns { display:grid; grid-template-columns:1fr auto auto; gap:12px; padding:10px 5px 0; border-top:1px solid rgba(205,170,255,.18); color:#a99bbf; font-size:8px; font-weight:800; letter-spacing:1px; }
 @media (max-width:420px) { .memory-ranking-preview { padding:15px 12px; } .memory-ranking-status { font-size:7px; padding:6px 7px; } .memory-ranking-columns { gap:7px; font-size:7px; } }
 </style>
+
+
+<script id="becky-approved-news-loader">
+(async function(){
+ const grid=document.getElementById("beckyNewsFeedGrid"); if(!grid)return;
+ const safe=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ try{
+  const response=await fetch("news.json?"+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("feed unavailable");
+  const feed=await response.json();
+  const items=Array.isArray(feed.items)?feed.items:[];
+  if(!items.length)return;
+  grid.innerHTML="";
+  items.filter(x=>x&&x.status==="published"&&x.title&&x.url&&x.imageUrl).sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).forEach(item=>{
+   const article=document.createElement("article");article.className="news-feed-card";
+   article.innerHTML='<a href="'+safe(item.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+safe(item.imageUrl)+'" alt="'+safe(item.imageAlt||item.title)+'"><div class="news-feed-card-body"><span class="news-feed-meta">'+safe(item.category||"NOTÍCIA")+' · '+safe(item.publishedAt||"")+'</span><h4>'+safe(item.title)+'</h4><p>'+safe(item.summary||"Leia a publicação original.")+'</p><span class="news-feed-source">'+safe(item.source||"Fonte original")+(item.imageCredit?" · Foto: "+safe(item.imageCredit):"")+' ↗</span></div></a>';
+   const image=article.querySelector("img");image.addEventListener("error",()=>{image.removeAttribute("src");image.alt="Imagem indisponível na fonte original";image.style.display="none";},{once:true});
+   grid.appendChild(article);
+  });
+ }catch(error){grid.innerHTML='<div class="news-feed-empty">Não foi possível carregar as notícias aprovadas agora. As matérias já publicadas no painel continuam disponíveis acima.</div>';}
+})();
+</script>
 
 </body>
 </html>
