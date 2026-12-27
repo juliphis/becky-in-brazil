@@ -2647,6 +2647,10 @@ main > section[id] { scroll-margin-top: 104px; }
 .memory-win>*:not(.memory-confetti){position:relative;z-index:1}
 @media(max-width:600px){.memory-win{padding:18px 14px}.memory-win-photo{width:50px;height:50px}}
 </style>
+<style id="memory-invite-database-mark-fix">
+.memory-invite-art{display:grid!important;place-items:center}
+.memory-invite-art svg{display:block;width:58px;height:58px;overflow:visible}
+</style>
 </head>
 <body>
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -3345,7 +3349,7 @@ main > section[id] { scroll-margin-top: 104px; }
 </section>
 
 <section class="memory-invite" id="memoryInvite" aria-labelledby="memoryInviteTitle">
-  <div class="memory-invite-art" aria-hidden="true">✦</div>
+  <div class="memory-invite-art" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Becky Database"><use href="#database-emblem"></use></svg></div>
   <div class="memory-invite-copy"><p class="section-tag">UM DESAFIO PARA OS ANGELS</p><h3 id="memoryInviteTitle">BECKY <span class="pink">MEMORY.</span></h3><p>Encontre os seis pares, complete o desafio e entre no ranking global da comunidade.</p></div>
   <button type="button" class="memory-invite-button" id="openMemoryGame">JOGAR AGORA <span aria-hidden="true">↗</span></button>
 </section>
@@ -3639,7 +3643,7 @@ main > section[id] { scroll-margin-top: 104px; }
 "Abertura da primeira turnê mundial · 13 de dezembro de 2026": "Opening night of the first world tour · December 13, 2026",
 "LER MATÉRIA / EVENTO ↗": "READ ARTICLE / EVENT ↗",
 "As pautas são selecionadas manualmente. A busca automática do Google Notícias não publica cards no portal: serve apenas como ferramenta de descoberta. Consulte a fonte original para contexto e atualização.": "Stories are selected manually. Google News search does not publish cards on the portal; it is used only for discovery. Check the original source for context and updates.",
-"Moda, campanhas e momentos de moda de Becky Armstrong.": "Fashion, campaigns and fashion moments featuring Becky Armstrong."
+"Moda, campanhas e momentos de moda de Becky Armstrong.": "Fashion, campaigns and fashion moments featuring Becky Armstrong.",
 
 "ÚLTIMOS EVENTOS": "LATEST EVENTS",
 "Notícias selecionadas.": "Selected news.",
