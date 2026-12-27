@@ -87,14 +87,17 @@ def known_urls(items):
 
 def open_pr_urls():
     try:
-        raw = subprocess.check_output(["gh","pr","list","--repo",REPO,"--state","all","--limit","200","--json","title,body"], text=True)
+        raw = subprocess.check_output(["gh","pr","list","--repo",REPO,"--state","all","--limit","200","--json","title,body,state"], text=True)
         out = set()
+        has_open_editorial = False
         for p in json.loads(raw):
-            m = re.search(r"Original article URL:\s*(https?://\S+)", p.get("body") or "")
+            if (p.get("title") or "").startswith("[EDITORIAL] ") and p.get("state") == "OPEN":
+                has_open_editorial = True
+            m = re.search(r"Original article URL:\\s*(https?://\\S+)", p.get("body") or "")
             if m: out.add(m.group(1).rstrip(").,"))
-        return out
+        return out, has_open_editorial
     except Exception as e:
-        print("Could not inspect existing review PRs:", e, file=sys.stderr); return set()
+        print("Could not inspect existing review PRs:", e, file=sys.stderr); return set(), False
 
 def open_review(item):
     h = hashlib.sha256(item["url"].encode()).hexdigest()[:12]
