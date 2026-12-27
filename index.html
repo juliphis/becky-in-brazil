@@ -5126,43 +5126,71 @@ main > section[id] { scroll-margin-top: 104px; }
 </script>
 
 <style id="becky-now-bubble-preview-2026">
-/* PRÉVIA ISOLADA — bolha dinâmica Becky Now */
-#nowStage.classic-stage{height:650px!important;min-height:650px!important;overflow:hidden!important;border-radius:22px!important}
-#nowStage .classic-orbit{position:absolute!important;inset:8px 0 22px!important;display:block!important;transform:none!important;padding:0!important}
-#nowStage .classic-orbit .now-float-card{position:absolute!important;display:block!important;width:clamp(118px,15vw,174px)!important;height:clamp(154px,19vw,210px)!important;min-height:0!important;aspect-ratio:auto!important;animation:bubbleDrift var(--bubble-duration,8s) ease-in-out infinite!important;animation-delay:var(--bubble-delay,0s)!important;transform:none!important;translate:0 0;will-change:translate;transition:width .55s,height .55s,box-shadow .4s,border-radius .4s!important}
-#nowStage .classic-orbit .now-float-card:nth-child(1){left:5%!important;top:5%!important;width:clamp(150px,19vw,218px)!important;height:clamp(185px,23vw,250px)!important;--bubble-duration:9s;--bubble-delay:-2s}
-#nowStage .classic-orbit .now-float-card:nth-child(2){left:31%!important;top:3%!important;--bubble-duration:7.5s;--bubble-delay:-4s}
-#nowStage .classic-orbit .now-float-card:nth-child(3){left:55%!important;top:8%!important;width:clamp(140px,17vw,194px)!important;height:clamp(175px,21vw,230px)!important;--bubble-duration:10s;--bubble-delay:-1s}
-#nowStage .classic-orbit .now-float-card:nth-child(4){left:80%!important;top:5%!important;--bubble-duration:8.5s;--bubble-delay:-5s}
-#nowStage .classic-orbit .now-float-card:nth-child(5){left:12%!important;top:58%!important;--bubble-duration:8s;--bubble-delay:-3s}
-#nowStage .classic-orbit .now-float-card:nth-child(6){left:36%!important;top:55%!important;width:clamp(145px,18vw,204px)!important;height:clamp(178px,22vw,238px)!important;--bubble-duration:9.5s;--bubble-delay:-6s}
-#nowStage .classic-orbit .now-float-card:nth-child(7){left:62%!important;top:57%!important;--bubble-duration:7.8s;--bubble-delay:-2.5s}
-#nowStage .classic-orbit .now-float-card:nth-child(8){left:82%!important;top:57%!important;width:clamp(130px,16vw,182px)!important;height:clamp(166px,20vw,218px)!important;--bubble-duration:10.5s;--bubble-delay:-4.5s}
-#nowStage .classic-orbit .now-float-card:hover,#nowStage .classic-orbit .now-float-card:focus-visible,#nowStage .classic-orbit .now-float-card.active{z-index:80!important;translate:0 -5px!important;box-shadow:0 0 18px var(--glow),0 0 44px color-mix(in srgb,var(--glow) 45%,transparent)!important}
-@keyframes bubbleDrift{0%,100%{translate:0 0}25%{translate:5px -7px}50%{translate:-2px -13px}75%{translate:-5px -4px}}
+/* Becky Now — prévia de bolha editorial orgânica */
+#nowStage.classic-stage{height:850px!important;min-height:850px!important;overflow:hidden!important;position:relative!important;border-radius:26px!important}
+#nowStage .classic-orbit{position:absolute!important;inset:0!important;display:block!important;transform:none!important}
+#nowStage .classic-orbit .now-float-card{
+ position:absolute!important;display:block!important;min-height:0!important;aspect-ratio:auto!important;
+ border-radius:18px!important;overflow:hidden!important;
+ animation:bubbleDriftPreview var(--bubble-duration,10s) ease-in-out infinite!important;
+ animation-delay:var(--bubble-delay,0s)!important;transform-origin:center!important;
+ transition:left 1.2s cubic-bezier(.2,.8,.2,1),top 1.2s cubic-bezier(.2,.8,.2,1),width .8s,height .8s,box-shadow .4s,border-radius .4s!important;
+ will-change:transform;
+}
+#nowStage .classic-orbit .now-float-card:nth-child(1){left:3%!important;top:5%!important;width:25%!important;height:315px!important;--bubble-duration:11s;--bubble-delay:-2s;--bubble-tilt:-2deg}
+#nowStage .classic-orbit .now-float-card:nth-child(2){left:31%!important;top:1%!important;width:18%!important;height:235px!important;--bubble-duration:8.5s;--bubble-delay:-5s;--bubble-tilt:1.5deg}
+#nowStage .classic-orbit .now-float-card:nth-child(3){left:51%!important;top:10%!important;width:25%!important;height:300px!important;--bubble-duration:10s;--bubble-delay:-1s;--bubble-tilt:2deg}
+#nowStage .classic-orbit .now-float-card:nth-child(4){left:78%!important;top:4%!important;width:19%!important;height:260px!important;--bubble-duration:9s;--bubble-delay:-6s;--bubble-tilt:-1.5deg}
+#nowStage .classic-orbit .now-float-card:nth-child(5){left:8%!important;top:52%!important;width:19%!important;height:245px!important;--bubble-duration:9.5s;--bubble-delay:-3s;--bubble-tilt:1deg}
+#nowStage .classic-orbit .now-float-card:nth-child(6){left:30%!important;top:43%!important;width:27%!important;height:340px!important;--bubble-duration:12s;--bubble-delay:-7s;--bubble-tilt:-1deg}
+#nowStage .classic-orbit .now-float-card:nth-child(7){left:60%!important;top:53%!important;width:19%!important;height:245px!important;--bubble-duration:8s;--bubble-delay:-4s;--bubble-tilt:2deg}
+#nowStage .classic-orbit .now-float-card:nth-child(8){left:80%!important;top:47%!important;width:17%!important;height:275px!important;--bubble-duration:10.5s;--bubble-delay:-2.5s;--bubble-tilt:-2deg}
+#nowStage .classic-orbit .now-float-card>img{object-fit:cover!important;object-position:center!important}
+#nowStage .classic-orbit .now-float-card:hover,#nowStage .classic-orbit .now-float-card:focus-visible,#nowStage .classic-orbit .now-float-card.active{z-index:90!important;transform:scale(1.07)!important;box-shadow:0 0 20px var(--glow),0 0 60px color-mix(in srgb,var(--glow) 55%,transparent)!important}
+@keyframes bubbleDriftPreview{
+ 0%,100%{transform:translate3d(0,0,0) rotate(var(--bubble-tilt,0deg))}
+ 25%{transform:translate3d(10px,-16px,0) rotate(calc(var(--bubble-tilt,0deg) + 1.2deg))}
+ 50%{transform:translate3d(-7px,-25px,0) rotate(calc(var(--bubble-tilt,0deg) - .8deg))}
+ 75%{transform:translate3d(-13px,-8px,0) rotate(calc(var(--bubble-tilt,0deg) + .5deg))}
+}
 @media(max-width:700px){
- #nowStage.classic-stage{height:990px!important;min-height:990px!important;overflow:hidden!important}
- #nowStage .classic-orbit{inset:8px 0 12px!important;display:block!important}
+ #nowStage.classic-stage{height:1120px!important;min-height:1120px!important;overflow:hidden!important}
+ #nowStage .classic-orbit{inset:0!important}
  #nowStage .classic-orbit .now-float-card,
  #nowStage .classic-orbit .now-float-card:hover,
  #nowStage .classic-orbit .now-float-card:focus-visible,
- #nowStage .classic-orbit .now-float-card.active{position:absolute!important;width:43%!important;height:190px!important;min-height:0!important;aspect-ratio:auto!important;animation:bubbleDrift var(--bubble-duration,8s) ease-in-out infinite!important;transform:none!important;translate:0 0!important}
- #nowStage .classic-orbit .now-float-card:nth-child(1){left:4%!important;top:2%!important;width:49%!important;height:210px!important}
- #nowStage .classic-orbit .now-float-card:nth-child(2){left:54%!important;top:7%!important}
- #nowStage .classic-orbit .now-float-card:nth-child(3){left:10%!important;top:26%!important}
- #nowStage .classic-orbit .now-float-card:nth-child(4){left:57%!important;top:30%!important;width:39%!important;height:175px!important}
- #nowStage .classic-orbit .now-float-card:nth-child(5){left:4%!important;top:51%!important;width:40%!important;height:178px!important}
- #nowStage .classic-orbit .now-float-card:nth-child(6){left:49%!important;top:53%!important;width:47%!important;height:205px!important}
- #nowStage .classic-orbit .now-float-card:nth-child(7){left:10%!important;top:75%!important;width:43%!important;height:180px!important}
- #nowStage .classic-orbit .now-float-card:nth-child(8){left:57%!important;top:78%!important;width:39%!important;height:170px!important}
- #nowStage .classic-orbit .now-float-copy{opacity:1!important;transform:none!important;inset:auto 8px 8px!important}
- #nowStage .classic-orbit .now-float-copy b{font-size:7px!important}
- #nowStage .classic-orbit .now-float-copy strong{font-size:10px!important}
- #nowStage .classic-orbit .now-float-copy small{font-size:8px!important}
- #nowStage .classic-orbit .now-float-copy em{font-size:7px!important}
+ #nowStage .classic-orbit .now-float-card.active{
+  position:absolute!important;min-height:0!important;aspect-ratio:auto!important;
+  animation:bubbleDriftPreview var(--bubble-duration,10s) ease-in-out infinite!important;
+  transform-origin:center!important;border-radius:16px!important
+ }
+ #nowStage .classic-orbit .now-float-card:nth-child(1){left:3%!important;top:2%!important;width:57%!important;height:245px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(2){left:59%!important;top:7%!important;width:37%!important;height:205px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(3){left:13%!important;top:23%!important;width:42%!important;height:230px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(4){left:57%!important;top:28%!important;width:40%!important;height:245px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(5){left:2%!important;top:47%!important;width:42%!important;height:220px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(6){left:45%!important;top:51%!important;width:53%!important;height:265px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(7){left:8%!important;top:73%!important;width:43%!important;height:225px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(8){left:56%!important;top:77%!important;width:41%!important;height:205px!important}
+ #nowStage .classic-orbit .now-float-copy{opacity:1!important;transform:none!important;inset:auto 9px 9px!important}
+ #nowStage .classic-orbit .now-float-copy b{font-size:8px!important}
+ #nowStage .classic-orbit .now-float-copy strong{font-size:11px!important}
+ #nowStage .classic-orbit .now-float-copy small{font-size:9px!important}
+ #nowStage .classic-orbit .now-float-copy em{font-size:8px!important}
+}
+@media(max-width:390px){
+ #nowStage.classic-stage{height:1060px!important;min-height:1060px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(1){height:220px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(2){height:185px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(3){top:22%!important;height:210px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(4){top:28%!important;height:220px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(5){top:46%!important;height:200px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(6){top:50%!important;height:235px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(7){top:72%!important;height:205px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(8){top:77%!important;height:190px!important}
 }
 @media(prefers-reduced-motion:reduce){
- #nowStage .classic-orbit .now-float-card{animation:none!important;translate:0 0!important;transition:none!important}
+ #nowStage .classic-orbit .now-float-card{animation:none!important;transition:none!important;transform:none!important}
 }
 </style>
 </body>
