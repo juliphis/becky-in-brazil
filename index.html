@@ -2641,6 +2641,74 @@ main > section[id] { scroll-margin-top: 104px; }
 @media(max-width:600px){.memory-invite{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px}.memory-invite-art{width:46px;height:46px;font-size:24px}.memory-invite-copy h3{font-size:20px}.memory-invite-copy p:last-child{font-size:12px}.memory-invite-button{grid-column:1/-1;width:100%;padding:14px}}
 </style>
 
+
+
+
+
+<style id="becky-3d-universe-prototype">
+.becky-style-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 14px;padding:12px 14px;border:1px solid rgba(170,137,220,.25);border-radius:14px;background:rgba(15,10,26,.72)}
+.becky-style-switch>span{font-size:9px;letter-spacing:1.2px;color:#bba9d0;font-weight:800}
+.becky-style-switch>div{display:flex;gap:6px}
+.becky-style-choice{border:1px solid rgba(180,150,220,.25);border-radius:999px;background:transparent;color:#d8cce8;padding:9px 13px;font-size:9px;font-weight:800;letter-spacing:.7px;cursor:pointer}
+.becky-style-choice.is-active{background:rgba(151,113,255,.2);border-color:#c69aff;color:#fff;box-shadow:0 0 15px rgba(177,130,255,.2)}
+.becky-3d-preview{position:relative;overflow:hidden;margin:0 0 28px;padding:clamp(16px,3vw,28px);border:1px solid rgba(175,142,224,.3);border-radius:24px;background:radial-gradient(ellipse at 50% 45%,rgba(54,43,91,.44),transparent 58%),radial-gradient(ellipse at 10% 90%,rgba(87,37,96,.24),transparent 48%),#080711;box-shadow:inset 0 0 70px rgba(82,57,128,.16),0 22px 60px rgba(0,0,0,.3)}
+.becky-3d-preview[hidden]{display:none!important}
+.becky-3d-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;position:relative;z-index:3}
+.becky-3d-kicker{font-size:9px;letter-spacing:2px;color:#c8a8ee;font-weight:800}
+.becky-3d-topline h3{margin:5px 0 3px;color:#fff;font:800 clamp(28px,5vw,46px) Georgia,serif;letter-spacing:1px}
+.becky-3d-topline h3 i{font-style:normal;color:#f18bdc}
+.becky-3d-topline p{margin:0;color:#b9adc9;font-size:12px}
+.becky-3d-controls{display:flex;gap:7px;flex-wrap:wrap}
+.becky-3d-controls button{border:1px solid rgba(185,154,228,.36);border-radius:999px;background:rgba(255,255,255,.05);color:#e9def8;padding:9px 12px;font-size:9px;font-weight:800;letter-spacing:.6px;cursor:pointer}
+.becky-3d-controls button:hover{border-color:#ef8ddd;background:rgba(220,110,210,.12)}
+.becky-3d-space{position:relative;height:590px;margin:8px -5px 0;perspective:1250px;perspective-origin:50% 45%;transform-style:preserve-3d;overflow:hidden;isolation:isolate}
+.becky-3d-space:before{content:"";position:absolute;inset:8% 8%;border:1px solid rgba(184,144,255,.08);border-radius:50%;transform:rotateX(67deg) scale(1.2);box-shadow:0 0 60px rgba(150,104,255,.08);pointer-events:none}
+.becky-3d-space:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 42%,rgba(8,7,17,.68) 100%);pointer-events:none;z-index:2}
+.becky-3d-card{--depth:0px;--tilt:0deg;position:absolute;display:block;overflow:hidden;border:1px solid var(--glow,#a987ff);border-radius:17px;background:#171326;box-shadow:0 0 13px color-mix(in srgb,var(--glow,#a987ff) 55%,transparent),0 18px 45px rgba(0,0,0,.5);text-decoration:none;color:#fff;transform-style:preserve-3d;animation:beckyOrbit 10s ease-in-out infinite;animation-delay:var(--delay,0s);transition:left .9s ease,top .9s ease,width .7s,height .7s,filter .5s;will-change:transform;backface-visibility:hidden}
+.becky-3d-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.96;transition:transform .7s,opacity .5s}
+.becky-3d-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,4,12,.92))}
+.becky-3d-card>span{position:absolute;z-index:1;left:12px;right:10px;bottom:12px;display:flex;flex-direction:column;gap:4px;text-shadow:0 2px 8px #000}
+.becky-3d-card b{font-size:10px;letter-spacing:.8px}
+.becky-3d-card small{font-size:9px;color:#e1d3ef}
+.becky-3d-card:hover,.becky-3d-card:focus-visible{z-index:20!important;filter:brightness(1.15);box-shadow:0 0 24px var(--glow,#a987ff),0 25px 55px rgba(0,0,0,.6);outline:2px solid #fff;outline-offset:3px}
+.becky-3d-card:hover img{transform:scale(1.07)}
+.bubble-a{left:4%;top:8%;width:23%;height:275px;--glow:#f05acb;--depth:75px;--delay:-2s;--tilt:-4deg}
+.bubble-b{left:31%;top:3%;width:17%;height:220px;--glow:#5ee8ff;--depth:125px;--delay:-5s;--tilt:3deg}
+.bubble-c{left:52%;top:12%;width:23%;height:260px;--glow:#a68aff;--depth:35px;--delay:-1s;--tilt:4deg}
+.bubble-d{left:79%;top:6%;width:17%;height:230px;--glow:#f05acb;--depth:110px;--delay:-6s;--tilt:-3deg}
+.bubble-e{left:10%;top:57%;width:17%;height:215px;--glow:#9e80ff;--depth:140px;--delay:-3s;--tilt:2deg}
+.bubble-f{left:32%;top:49%;width:25%;height:300px;--glow:#5ee8ff;--depth:65px;--delay:-7s;--tilt:-2deg}
+.bubble-g{left:62%;top:57%;width:17%;height:215px;--glow:#a68aff;--depth:120px;--delay:-4s;--tilt:3deg}
+.bubble-h{left:81%;top:52%;width:16%;height:240px;--glow:#f05acb;--depth:45px;--delay:-2.5s;--tilt:-4deg}
+@keyframes beckyOrbit{0%,100%{transform:translate3d(0,0,var(--depth)) rotateY(var(--tilt)) rotateX(1deg)}25%{transform:translate3d(9px,-13px,calc(var(--depth) + 15px)) rotateY(calc(var(--tilt) + 2deg)) rotateX(-1deg)}50%{transform:translate3d(-5px,-23px,calc(var(--depth) - 8px)) rotateY(calc(var(--tilt) - 1.5deg)) rotateX(2deg)}75%{transform:translate3d(-11px,-7px,calc(var(--depth) + 8px)) rotateY(calc(var(--tilt) + 1deg)) rotateX(0deg)}}
+.becky-3d-space.is-paused .becky-3d-card{animation-play-state:paused}
+.becky-3d-caption{position:relative;z-index:3;display:flex;align-items:center;gap:9px;color:#bcaecc;font-size:11px;line-height:1.5}
+.becky-3d-caption span{color:#f18bdc;font-size:17px}
+@media(max-width:700px){
+ .becky-style-switch{align-items:flex-start;flex-direction:column}
+ .becky-style-switch>div{width:100%}
+ .becky-style-choice{flex:1}
+ .becky-3d-topline{align-items:flex-start;flex-direction:column}
+ .becky-3d-controls{width:100%}
+ .becky-3d-controls button{flex:1}
+ .becky-3d-space{height:880px;margin:10px -8px 0;perspective:850px}
+ .becky-3d-card{border-radius:14px;animation-duration:11s!important}
+ .bubble-a{left:2%;top:3%;width:56%;height:205px}
+ .bubble-b{left:60%;top:8%;width:37%;height:175px}
+ .bubble-c{left:12%;top:23%;width:43%;height:205px}
+ .bubble-d{left:58%;top:28%;width:39%;height:220px}
+ .bubble-e{left:2%;top:49%;width:42%;height:190px}
+ .bubble-f{left:46%;top:52%;width:52%;height:225px}
+ .bubble-g{left:8%;top:74%;width:42%;height:180px}
+ .bubble-h{left:56%;top:77%;width:41%;height:175px}
+ .becky-3d-card>span{left:8px;right:7px;bottom:8px}
+ .becky-3d-card b{font-size:8px}
+ .becky-3d-card small{font-size:8px}
+}
+@media(max-width:390px){.becky-3d-space{height:820px}.bubble-a{height:190px}.bubble-b{height:160px}.bubble-c{height:185px}.bubble-d{height:200px}.bubble-e{height:175px}.bubble-f{height:210px}.bubble-g{height:165px}.bubble-h{height:160px}}
+@media(prefers-reduced-motion:reduce){.becky-3d-card{animation:none!important;transform:none!important}}
+</style>
+
 </head>
 <body>
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -3318,7 +3386,55 @@ main > section[id] { scroll-margin-top: 104px; }
 </div></section>
 <section class="section news" id="novidades">
 <div class="container becky-now-editorial now-classic">
+
+<div class="becky-mode-switch" role="tablist" aria-label="Modo do Becky Now">
+ <button type="button" class="becky-mode-button is-active" id="beckyPublicMode" role="tab" aria-selected="true">BECKY NOW <span>● MODO PÚBLICO</span></button>
+ <button type="button" class="becky-mode-button" id="beckyEditorialMode" role="tab" aria-selected="false">BECKY NOW · EDITORIAL <span>✦ MODO PRIVADO</span></button>
+</div>
+<section class="becky-editorial-preview" id="beckyEditorialPreview" hidden aria-label="Prévia do modo editorial">
+ <div class="editorial-preview-head"><div><p class="section-tag">CENTRAL DE CURADORIA</p><h3>BECKY NOW <span class="pink">· EDITORIAL</span></h3><p>Revise as descobertas e prepare as próximas publicações.</p></div><span class="editorial-demo-label">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span></div>
+ <div class="editorial-summary">
+  <div><b id="editorialPendingCount">03</b><span>AGUARDANDO REVISÃO</span></div><div><b>02</b><span>AGUARDANDO 2ª APROVAÇÃO</span></div><div><b>12</b><span>PUBLICADAS</span></div>
+ </div>
+ <div class="editorial-toolbar"><div class="editorial-filters"><button type="button" class="editorial-filter is-active" data-filter="all">TODAS <span>3</span></button><button type="button" class="editorial-filter" data-filter="pending">PENDENTES</button><button type="button" class="editorial-filter" data-filter="approved">APROVADAS</button></div><span>ÚLTIMA COLETA · DEMONSTRAÇÃO</span></div>
+ <div class="editorial-demo-grid" id="editorialDemoGrid">
+  <article class="editorial-demo-card" data-status="pending">
+   <img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Imagem demonstrativa de Becky na ELLE" loading="lazy">
+   <div class="editorial-demo-content"><span class="editorial-category">MODA · EDITORIAL</span><h4>ELLE Thailand × Ralph Lauren</h4><p>Capa digital e editorial de dezembro. Verificar a publicação original e confirmar a data antes de aprovar.</p><div class="editorial-source">FONTE: ELLE THAILAND · 27 DE DEZEMBRO (DEMO)</div><div class="editorial-status">● AGUARDANDO REVISÃO</div><div class="editorial-actions"><button type="button" class="editorial-approve">APROVAR (SIMULAÇÃO)</button><button type="button" class="editorial-reject">REJEITAR</button></div></div>
+  </article>
+  <article class="editorial-demo-card" data-status="pending">
+   <img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Imagem demonstrativa de campanha L'Oréal" loading="lazy">
+   <div class="editorial-demo-content"><span class="editorial-category">BELEZA · CAMPANHA</span><h4>L'Oréal Paris Thailand</h4><p>Campanha de fim de ano com Becky. Conferir créditos, link canônico e direitos de uso da imagem.</p><div class="editorial-source">FONTE: L'ORÉAL PARIS TH · 26 DE DEZEMBRO (DEMO)</div><div class="editorial-status">● AGUARDANDO REVISÃO</div><div class="editorial-actions"><button type="button" class="editorial-approve">APROVAR (SIMULAÇÃO)</button><button type="button" class="editorial-reject">REJEITAR</button></div></div>
+  </article>
+  <article class="editorial-demo-card" data-status="pending">
+   <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Imagem demonstrativa de Becky em editorial Miu Miu" loading="lazy">
+   <div class="editorial-demo-content"><span class="editorial-category">MODA · CAPA</span><h4>Harper's Bazaar Thailand × Miu Miu</h4><p>Editorial e capa digital. Revisar se há atualização ou republicação de matéria anterior.</p><div class="editorial-source">FONTE: HARPER'S BAZAAR THAILAND · 25 DE DEZEMBRO (DEMO)</div><div class="editorial-status">● AGUARDANDO REVISÃO</div><div class="editorial-actions"><button type="button" class="editorial-approve">APROVAR (SIMULAÇÃO)</button><button type="button" class="editorial-reject">REJEITAR</button></div></div>
+  </article>
+ </div>
+ <p class="editorial-demo-footnote">Esta é uma demonstração visual. As ações não salvam decisões, não representam aprovações reais e não publicam notícias. A versão de produção exigirá login e aprovação de Jú e Rayane.</p>
+</section>
+
 <div class="now-heading"><div><p class="section-tag">O QUE ESTÁ ACONTECENDO?</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">Um painel de notícias em movimento. Passe o mouse ou toque nos cards para revelar a descrição e acessar a publicação original.</p></div></div>
+
+<div class="becky-style-switch" id="beckyStyleSwitch" aria-label="Comparar estilos do Becky Now">
+ <span>EXPERIMENTE A NOVA PROPOSTA</span>
+ <div><button type="button" class="becky-style-choice is-active" id="show3DBubble">BOLHA 3D</button><button type="button" class="becky-style-choice" id="showClassicBubble">VISUAL ATUAL</button></div>
+</div>
+<div class="becky-3d-preview" id="becky3dBubblePreview">
+ <div class="becky-3d-topline"><div><span class="becky-3d-kicker">BECKY DATABASE · NEWS UNIVERSE</span><h3>BECKY <i>NOW.</i></h3><p>Um universo de notícias em movimento.</p></div><div class="becky-3d-controls"><button type="button" id="becky3dPause">PAUSAR ◼</button><button type="button" id="becky3dShuffle">REORGANIZAR ↗</button></div></div>
+ <div class="becky-3d-space" id="becky3dSpace" aria-label="Bolha tridimensional de notícias sobre Becky Armstrong">
+  <a class="becky-3d-card bubble-a" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong no editorial ELLE e Ralph Lauren"><span><b>ELLE × RALPH LAUREN</b><small>Moda · Editorial</small></span></a>
+  <a class="becky-3d-card bubble-b" href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Becky Armstrong na campanha L'Oréal Paris"><span><b>L'ORÉAL PARIS</b><small>Beleza · Campanha</small></span></a>
+  <a class="becky-3d-card bubble-c" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong para Miu Miu"><span><b>BAZAAR × MIU MIU</b><small>Moda · Capa digital</small></span></a>
+  <a class="becky-3d-card bubble-d" href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Mensagem oficial de Becky Entertainment"><span><b>BECKY ENTERTAINMENT</b><small>Oficial · Atualização</small></span></a>
+  <a class="becky-3d-card bubble-e" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para Tod's"><span><b>TOD'S</b><small>Moda · Embaixadora</small></span></a>
+  <a class="becky-3d-card bubble-f" href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer"><img src="assets/becky-belly-blue.jpg" alt="Becky na campanha Belly"><span><b>BELLY</b><small>Conteúdo · Projeto</small></span></a>
+  <a class="becky-3d-card bubble-g" href="https://x.com/beckyentofc/status/2136345903632150928" target="_blank" rel="noopener noreferrer"><img src="assets/becky-cielor-glasses.jpg" alt="Becky para Cielor"><span><b>CIELOR · DOLLHOUSE</b><small>Projeto · Moda</small></span></a>
+  <a class="becky-3d-card bubble-h" href="https://www.instagram.com/share/H0gwmRRcc" target="_blank" rel="noopener noreferrer"><img src="assets/becky-madame-figaro-bw.jpg" alt="Becky em editorial Madame Figaro"><span><b>MADAME FIGARO</b><small>Imprensa · Editorial</small></span></a>
+ </div>
+ <div class="becky-3d-caption"><span>✦</span> Novas notícias entram no universo; as anteriores continuam acessíveis em órbitas menores.</div>
+</div>
+
 <div class="now-toolbar now-toolbar-expanded"><span class="now-live-label"><i></i> CURADORIA EDITORIAL · ATUALIZAÇÃO DIÁRIA</span><div class="now-top-controls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div></div>
 <div class="now-stage classic-stage" id="nowStage" aria-label="Painel Becky Now">
 <div class="now-watermark" aria-hidden="true">NOW</div><div class="now-floor" aria-hidden="true"></div>
@@ -5119,6 +5235,212 @@ main > section[id] { scroll-margin-top: 104px; }
   if(open||g||n){e.preventDefault();e.stopImmediatePropagation();showMode(open||g?'game':'news',true);}
  },true);
  showMode('news',false);
+})();
+</script>
+
+<style id="becky-now-bubble-preview-2026">
+/* Becky Now — prévia de bolha editorial orgânica */
+#nowStage.classic-stage{height:850px!important;min-height:850px!important;overflow:hidden!important;position:relative!important;border-radius:26px!important}
+#nowStage .classic-orbit{position:absolute!important;inset:0!important;display:block!important;transform:none!important}
+#nowStage .classic-orbit .now-float-card{
+ position:absolute!important;display:block!important;min-height:0!important;aspect-ratio:auto!important;
+ border-radius:18px!important;overflow:hidden!important;
+ animation:bubbleDriftPreview var(--bubble-duration,10s) ease-in-out infinite!important;
+ animation-delay:var(--bubble-delay,0s)!important;transform-origin:center!important;
+ transition:left 1.2s cubic-bezier(.2,.8,.2,1),top 1.2s cubic-bezier(.2,.8,.2,1),width .8s,height .8s,box-shadow .4s,border-radius .4s!important;
+ will-change:transform;
+}
+#nowStage .classic-orbit .now-float-card:nth-child(1){left:3%!important;top:5%!important;width:25%!important;height:315px!important;--bubble-duration:11s;--bubble-delay:-2s;--bubble-tilt:-2deg}
+#nowStage .classic-orbit .now-float-card:nth-child(2){left:31%!important;top:1%!important;width:18%!important;height:235px!important;--bubble-duration:8.5s;--bubble-delay:-5s;--bubble-tilt:1.5deg}
+#nowStage .classic-orbit .now-float-card:nth-child(3){left:51%!important;top:10%!important;width:25%!important;height:300px!important;--bubble-duration:10s;--bubble-delay:-1s;--bubble-tilt:2deg}
+#nowStage .classic-orbit .now-float-card:nth-child(4){left:78%!important;top:4%!important;width:19%!important;height:260px!important;--bubble-duration:9s;--bubble-delay:-6s;--bubble-tilt:-1.5deg}
+#nowStage .classic-orbit .now-float-card:nth-child(5){left:8%!important;top:52%!important;width:19%!important;height:245px!important;--bubble-duration:9.5s;--bubble-delay:-3s;--bubble-tilt:1deg}
+#nowStage .classic-orbit .now-float-card:nth-child(6){left:30%!important;top:43%!important;width:27%!important;height:340px!important;--bubble-duration:12s;--bubble-delay:-7s;--bubble-tilt:-1deg}
+#nowStage .classic-orbit .now-float-card:nth-child(7){left:60%!important;top:53%!important;width:19%!important;height:245px!important;--bubble-duration:8s;--bubble-delay:-4s;--bubble-tilt:2deg}
+#nowStage .classic-orbit .now-float-card:nth-child(8){left:80%!important;top:47%!important;width:17%!important;height:275px!important;--bubble-duration:10.5s;--bubble-delay:-2.5s;--bubble-tilt:-2deg}
+#nowStage .classic-orbit .now-float-card>img{object-fit:cover!important;object-position:center!important}
+#nowStage .classic-orbit .now-float-card:hover,#nowStage .classic-orbit .now-float-card:focus-visible,#nowStage .classic-orbit .now-float-card.active{z-index:90!important;transform:scale(1.07)!important;box-shadow:0 0 20px var(--glow),0 0 60px color-mix(in srgb,var(--glow) 55%,transparent)!important}
+@keyframes bubbleDriftPreview{
+ 0%,100%{transform:translate3d(0,0,0) rotate(var(--bubble-tilt,0deg))}
+ 25%{transform:translate3d(10px,-16px,0) rotate(calc(var(--bubble-tilt,0deg) + 1.2deg))}
+ 50%{transform:translate3d(-7px,-25px,0) rotate(calc(var(--bubble-tilt,0deg) - .8deg))}
+ 75%{transform:translate3d(-13px,-8px,0) rotate(calc(var(--bubble-tilt,0deg) + .5deg))}
+}
+@media(max-width:700px){
+ #nowStage.classic-stage{height:1120px!important;min-height:1120px!important;overflow:hidden!important}
+ #nowStage .classic-orbit{inset:0!important}
+ #nowStage .classic-orbit .now-float-card,
+ #nowStage .classic-orbit .now-float-card:hover,
+ #nowStage .classic-orbit .now-float-card:focus-visible,
+ #nowStage .classic-orbit .now-float-card.active{
+  position:absolute!important;min-height:0!important;aspect-ratio:auto!important;
+  animation:bubbleDriftPreview var(--bubble-duration,10s) ease-in-out infinite!important;
+  transform-origin:center!important;border-radius:16px!important
+ }
+ #nowStage .classic-orbit .now-float-card:nth-child(1){left:3%!important;top:2%!important;width:57%!important;height:245px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(2){left:59%!important;top:7%!important;width:37%!important;height:205px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(3){left:13%!important;top:23%!important;width:42%!important;height:230px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(4){left:57%!important;top:28%!important;width:40%!important;height:245px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(5){left:2%!important;top:47%!important;width:42%!important;height:220px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(6){left:45%!important;top:51%!important;width:53%!important;height:265px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(7){left:8%!important;top:73%!important;width:43%!important;height:225px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(8){left:56%!important;top:77%!important;width:41%!important;height:205px!important}
+ #nowStage .classic-orbit .now-float-copy{opacity:1!important;transform:none!important;inset:auto 9px 9px!important}
+ #nowStage .classic-orbit .now-float-copy b{font-size:8px!important}
+ #nowStage .classic-orbit .now-float-copy strong{font-size:11px!important}
+ #nowStage .classic-orbit .now-float-copy small{font-size:9px!important}
+ #nowStage .classic-orbit .now-float-copy em{font-size:8px!important}
+}
+@media(max-width:390px){
+ #nowStage.classic-stage{height:1060px!important;min-height:1060px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(1){height:220px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(2){height:185px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(3){top:22%!important;height:210px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(4){top:28%!important;height:220px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(5){top:46%!important;height:200px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(6){top:50%!important;height:235px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(7){top:72%!important;height:205px!important}
+ #nowStage .classic-orbit .now-float-card:nth-child(8){top:77%!important;height:190px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #nowStage .classic-orbit .now-float-card{animation:none!important;transition:none!important;transform:none!important}
+}
+
+/* Prévia visual do modo editorial dentro do Becky Now */
+.becky-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 26px;padding:7px;border:1px solid rgba(192,151,255,.28);border-radius:18px;background:rgba(12,8,25,.8)}
+.becky-mode-button{min-height:58px;padding:12px 16px;border:1px solid transparent;border-radius:13px;background:transparent;color:#d8cde9;font-weight:800;letter-spacing:.7px;cursor:pointer;text-align:left}
+.becky-mode-button span{display:block;margin-top:5px;font-size:9px;letter-spacing:1px;color:#a99abf}
+.becky-mode-button.is-active{background:linear-gradient(135deg,rgba(111,70,157,.42),rgba(35,23,55,.85));border-color:rgba(255,103,218,.65);color:#fff;box-shadow:0 0 18px rgba(255,91,216,.12)}
+.becky-mode-button:last-child.is-active{border-color:rgba(104,233,255,.65);box-shadow:0 0 18px rgba(104,233,255,.12)}
+.becky-editorial-preview{margin:0 0 26px;padding:clamp(16px,3vw,28px);border:1px solid rgba(151,113,255,.4);border-radius:22px;background:radial-gradient(ellipse at 12% 0%,rgba(98,65,150,.25),transparent 48%),linear-gradient(145deg,rgba(16,12,30,.98),rgba(8,8,20,.98));box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.becky-editorial-preview[hidden]{display:none!important}
+.editorial-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.editorial-preview-head h3{font:700 clamp(23px,4vw,34px) Georgia,serif;margin:4px 0 7px;color:#fff}
+.editorial-preview-head p:not(.section-tag){color:#bcb0cf;font-size:13px;margin:0}
+.editorial-demo-label{padding:8px 11px;border:1px solid rgba(255,175,94,.4);border-radius:999px;color:#ffc184;background:rgba(130,74,25,.15);font-size:9px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.editorial-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.editorial-summary>div{padding:15px;border:1px solid rgba(173,143,220,.2);border-radius:14px;background:rgba(255,255,255,.035)}
+.editorial-summary b{display:block;color:#fff;font:700 27px Georgia,serif;margin-bottom:5px}
+.editorial-summary span{font-size:9px;letter-spacing:.7px;color:#bcaed0}
+.editorial-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(200,180,230,.15)}
+.editorial-toolbar>span{font-size:9px;color:#9486a8;letter-spacing:.8px}
+.editorial-filters{display:flex;gap:7px;flex-wrap:wrap}
+.editorial-filter{padding:8px 11px;border:1px solid rgba(176,145,219,.25);border-radius:999px;background:transparent;color:#cfc2e0;font-size:9px;font-weight:800;cursor:pointer}
+.editorial-filter.is-active{background:rgba(151,113,255,.2);border-color:#a98aff;color:#fff}
+.editorial-demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.editorial-demo-card{overflow:hidden;border:1px solid rgba(163,135,204,.25);border-radius:16px;background:rgba(255,255,255,.035);min-width:0}
+.editorial-demo-card[hidden]{display:none!important}
+.editorial-demo-card>img{display:block;width:100%;height:190px;object-fit:cover;object-position:center top;background:#191326}
+.editorial-demo-content{padding:14px}
+.editorial-category{font-size:9px;letter-spacing:1px;color:#d6a9ff;font-weight:800}
+.editorial-demo-content h4{font:700 17px Georgia,serif;color:#fff;margin:9px 0}
+.editorial-demo-content p{font-size:12px;line-height:1.55;color:#bdb1cd;min-height:58px;margin:0 0 12px}
+.editorial-source{font-size:9px;line-height:1.5;letter-spacing:.5px;color:#9f91b2}
+.editorial-status{margin:12px 0;font-size:9px;font-weight:800;letter-spacing:.7px;color:#ffc17d}
+.editorial-demo-card[data-status="approved"] .editorial-status{color:#8ce6bb}
+.editorial-demo-card[data-status="rejected"] .editorial-status{color:#ff9aab}
+.editorial-actions{display:flex;gap:7px;flex-wrap:wrap}
+.editorial-actions button{flex:1;min-width:100px;padding:9px 8px;border-radius:9px;font-size:9px;font-weight:800;cursor:pointer}
+.editorial-approve{border:1px solid rgba(91,213,157,.55);background:rgba(35,143,92,.16);color:#a5f1c9}
+.editorial-reject{border:1px solid rgba(255,120,145,.35);background:rgba(145,48,70,.12);color:#ffb3c0}
+.editorial-demo-card[data-status="approved"] .editorial-approve,.editorial-demo-card[data-status="rejected"] .editorial-reject{opacity:.55}
+.editorial-demo-footnote{margin:18px 0 0;padding:12px 14px;border-left:2px solid #a98aff;background:rgba(151,113,255,.07);color:#bcb0cf;font-size:11px;line-height:1.5}
+@media(max-width:760px){
+ .becky-mode-switch{grid-template-columns:1fr;gap:5px}
+ .becky-mode-button{min-height:52px}
+ .editorial-preview-head{display:block}
+ .editorial-demo-label{display:inline-block;margin-top:12px}
+ .editorial-summary{gap:6px}
+ .editorial-summary>div{padding:11px 8px}
+ .editorial-summary b{font-size:23px}
+ .editorial-summary span{font-size:8px;line-height:1.35;display:block}
+ .editorial-toolbar{align-items:flex-start;flex-direction:column}
+ .editorial-demo-grid{grid-template-columns:1fr}
+ .editorial-demo-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
+ .editorial-demo-card>img{height:100%;min-height:230px}
+ .editorial-demo-content{padding:12px}
+ .editorial-demo-content p{min-height:0}
+}
+</style>
+
+<script id="becky-editorial-preview-interactions">
+(function(){
+ const root=document.querySelector('.now-classic');
+ if(!root||root.dataset.editorialPreviewReady)return;
+ root.dataset.editorialPreviewReady='true';
+ const pub=document.getElementById('beckyPublicMode');
+ const edit=document.getElementById('beckyEditorialMode');
+ const panel=document.getElementById('beckyEditorialPreview');
+ const publicSelectors=['.now-toolbar','#nowStage','#becky3dBubblePreview','#beckyStyleSwitch','#beckyNewsFeed','#memoryInvite','.now-experience-tabs','#nowGamePanel','.now-editorial-note','.now-source-strip'];
+ function setMode(mode){
+  const editorial=mode==='editorial';
+  pub.classList.toggle('is-active',!editorial);edit.classList.toggle('is-active',editorial);
+  pub.setAttribute('aria-selected',String(!editorial));edit.setAttribute('aria-selected',String(editorial));
+  panel.hidden=!editorial;
+  publicSelectors.forEach(sel=>root.querySelectorAll(sel).forEach(el=>{el.hidden=editorial;}));
+ }
+ pub.addEventListener('click',()=>setMode('public'));
+ edit.addEventListener('click',()=>setMode('editorial'));
+ const cards=[...root.querySelectorAll('.editorial-demo-card')];
+ root.querySelectorAll('.editorial-filter').forEach(btn=>btn.addEventListener('click',()=>{
+  root.querySelectorAll('.editorial-filter').forEach(x=>x.classList.toggle('is-active',x===btn));
+  const filter=btn.dataset.filter;
+  cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.status!==filter);
+ }));
+ function updateCount(){const n=cards.filter(c=>c.dataset.status==='pending').length;const el=document.getElementById('editorialPendingCount');if(el)el.textContent=String(n).padStart(2,'0');}
+ cards.forEach(card=>{
+  const status=card.querySelector('.editorial-status');
+  card.querySelector('.editorial-approve').addEventListener('click',()=>{
+   if(card.dataset.status!=='pending')return;
+   card.dataset.status='approved';status.textContent='● APROVADA NA DEMONSTRAÇÃO';
+   card.querySelector('.editorial-approve').textContent='APROVADA';
+   card.querySelector('.editorial-approve').disabled=true;updateCount();
+  });
+  card.querySelector('.editorial-reject').addEventListener('click',()=>{
+   if(card.dataset.status!=='pending')return;
+   card.dataset.status='rejected';status.textContent='● REJEITADA NA DEMONSTRAÇÃO';
+   card.querySelector('.editorial-reject').textContent='REJEITADA';
+   card.querySelector('.editorial-reject').disabled=true;updateCount();
+  });
+ });
+ setMode('public');
+})();
+</script>
+
+
+<script id="becky-3d-preview-controls">
+(function(){
+ const root=document.querySelector('.now-classic');
+ const stage=document.getElementById('becky3dSpace');
+ if(!root||!stage||stage.dataset.ready)return;
+ stage.dataset.ready='1';
+ const preview=document.getElementById('becky3dBubblePreview');
+ const classic=document.getElementById('nowStage');
+ const toolbar=root.querySelector('.now-toolbar');
+ const show3d=document.getElementById('show3DBubble');
+ const showClassic=document.getElementById('showClassicBubble');
+ function style(mode){
+  const is3d=mode==='3d';
+  preview.hidden=!is3d;
+  if(classic)classic.hidden=is3d;
+  if(toolbar)toolbar.hidden=is3d;
+  show3d.classList.toggle('is-active',is3d);
+  showClassic.classList.toggle('is-active',!is3d);
+ }
+ show3d.addEventListener('click',()=>style('3d'));
+ showClassic.addEventListener('click',()=>style('classic'));
+ const pause=document.getElementById('becky3dPause');
+ pause.addEventListener('click',()=>{
+  const paused=stage.classList.toggle('is-paused');
+  pause.textContent=paused?'RETOMAR ▶':'PAUSAR ◼';
+ });
+ document.getElementById('becky3dShuffle').addEventListener('click',()=>{
+  const cards=[...stage.querySelectorAll('.becky-3d-card')];
+  const classes=['bubble-a','bubble-b','bubble-c','bubble-d','bubble-e','bubble-f','bubble-g','bubble-h'];
+  for(let i=classes.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[classes[i],classes[j]]=[classes[j],classes[i]];}
+  cards.forEach((card,i)=>{card.className='becky-3d-card '+classes[i];card.style.animationDelay=(-Math.random()*8).toFixed(2)+'s';});
+ });
+ style('3d');
 })();
 </script>
 
