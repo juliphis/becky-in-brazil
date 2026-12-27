@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Collect public Becky Armstrong coverage and open human-review pull requests."""
+"""Collect recent Becky Armstrong coverage for human editorial review."""
 import hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -11,17 +11,20 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / "news.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "juliphis/becky-in-brazil")
-UA = "BeckyDatabaseEditorialRadar/1.0"
+UA = "BeckyDatabaseEditorialRadar/2.0"
 KEYWORDS = ("becky", "rebecca armstrong", "เบ็คกี้", "รีเบคก้า")
-SOURCES = [
-    ("Becky Entertainment", "beckyentertainment.co"),
+WINDOW_DAYS = 7
+MEDIA_SOURCES = [
     ("ELLE Thailand", "ellethailand.com"),
     ("Harper's Bazaar Thailand", "bazaarthailand.com"),
     ("Ralph Lauren", "ralphlauren.com"),
     ("Miu Miu", "miumiu.com"),
     ("L'Oréal Paris", "lorealparis.com"),
     ("TOD'S", "tods.com"),
+    ("Becky Entertainment", "beckyentertainment.co"),
 ]
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": UA})
 
 class Meta(HTMLParser):
     def __init__(self):
@@ -33,30 +36,29 @@ class Meta(HTMLParser):
             if k and a.get("content"): self.values.setdefault(k, a["content"].strip())
         if tag == "link" and "canonical" in (a.get("rel") or "").lower(): self.canonical = a.get("href", "")
 
-def host_ok(host, domain):
-    host = (host or "").lower().split(":")[0]
-    return host == domain or host.endswith("." + domain)
-
 def clean(value):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value or ""))).strip()
 
-def pubdate(value):
+def parsed_date(value):
     try:
         dt = parsedate_to_datetime(value)
         if dt.tzinfo is None: dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc).date().isoformat()
-    except Exception: return datetime.now(timezone.utc).date().isoformat()
+        return dt.astimezone(timezone.utc)
+    except Exception: return None
 
-def feed(domain):
-    q = f'("Becky Armstrong" OR "Rebecca Armstrong" OR "เบ็คกี้") site:{domain}'
-    params = urllib.parse.urlencode({"q": q, "hl": "th", "gl": "TH", "ceid": "TH:th"})
-    r = requests.get("https://news.google.com/rss/search?" + params, headers={"User-Agent": UA}, timeout=35)
+def recent(value):
+    dt = parsed_date(value)
+    return bool(dt and dt >= datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS))
+
+def google_feed(query):
+    params = urllib.parse.urlencode({"q": query, "hl": "th", "gl": "TH", "ceid": "TH:th"})
+    r = SESSION.get("https://news.google.com/rss/search?" + params, timeout=35)
     r.raise_for_status()
     root = ET.fromstring(r.content)
     ch = root.find("channel")
     return ch.findall("item") if ch is not None else []
 
-def image_from_rss(item):
+def rss_image(item):
     for node in item.iter():
         tag = node.tag.lower()
         u = node.attrib.get("url", "")
@@ -64,21 +66,20 @@ def image_from_rss(item):
         if u.startswith("http") and tag.endswith("enclosure") and "image" in node.attrib.get("type", ""): return u
     return ""
 
-def article_details(link, domain, fallback_image):
+def article_details(link, allowed_domain=None, fallback_image=""):
     try:
-        r = requests.get(link, headers={"User-Agent": UA}, timeout=25, allow_redirects=True)
+        r = SESSION.get(link, timeout=25, allow_redirects=True)
         final = r.url
-        if not host_ok(urlparse(final).hostname, domain): return None
+        host = (urlparse(final).hostname or "").lower()
+        if allowed_domain and not (host == allowed_domain or host.endswith("." + allowed_domain)): return None
         p = Meta(); p.feed(r.text[:1500000])
         canonical = urljoin(final, p.canonical) if p.canonical else final
-        if not host_ok(urlparse(canonical).hostname, domain): canonical = final
+        c_host = (urlparse(canonical).hostname or "").lower()
+        if allowed_domain and not (c_host == allowed_domain or c_host.endswith("." + allowed_domain)): canonical = final
         image = p.values.get("og:image") or p.values.get("twitter:image") or fallback_image
-        return {
-            "url": canonical,
-            "imageUrl": urljoin(final, image) if image else "",
-            "title": clean(p.values.get("og:title") or p.values.get("twitter:title") or ""),
-            "summary": clean(p.values.get("og:description") or p.values.get("description") or ""),
-        }
+        return {"url": canonical, "imageUrl": urljoin(final, image) if image else "",
+                "title": clean(p.values.get("og:title") or p.values.get("twitter:title") or ""),
+                "summary": clean(p.values.get("og:description") or p.values.get("description") or "")}
     except Exception as e:
         print("Article inspection failed:", e, file=sys.stderr); return None
 
@@ -88,14 +89,12 @@ def known_urls(items):
 def open_pr_urls():
     try:
         raw = subprocess.check_output(["gh","pr","list","--repo",REPO,"--state","all","--limit","200","--json","title,body,state"], text=True)
-        out = set()
-        has_open_editorial = False
+        out = set(); has_open = False
         for p in json.loads(raw):
-            if (p.get("title") or "").startswith("[EDITORIAL] ") and p.get("state") == "OPEN":
-                has_open_editorial = True
+            if (p.get("title") or "").startswith("[EDITORIAL] ") and p.get("state") == "OPEN": has_open = True
             m = re.search(r"Original article URL:\s*(https?://\S+)", p.get("body") or "")
             if m: out.add(m.group(1).rstrip(").,"))
-        return out, has_open_editorial
+        return out, has_open
     except Exception as e:
         print("Could not inspect existing review PRs:", e, file=sys.stderr); return set(), False
 
@@ -108,82 +107,74 @@ def open_review(item):
     if item["url"] in known_urls(data.get("items", [])): return False
     data.setdefault("items", []).append({**item, "status":"published"})
     data["updatedAt"] = datetime.now(timezone.utc).isoformat()
-    NEWS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for args in (["git","config","user.name","becky-database-news-bot"],["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],["git","add","news.json"],["git","commit","-m","Editorial review: "+item["title"][:65]],["git","push","--force","origin",branch]):
         subprocess.run(args, cwd=ROOT, check=True)
     body = "\n".join([
-        "## Revisão editorial — Becky Database",
-        "",
-        "**Esta matéria NÃO será publicada até que esta solicitação seja aprovada e mesclada.**",
-        "",
-        "- Fonte: " + item["source"],
-        "- Data: " + item["publishedAt"],
-        "- Categoria sugerida: " + item["category"],
-        "- Original article URL: " + item["url"],
-        "- Imagem: " + item["imageUrl"],
-        "",
-        "### Resumo detectado",
-        item.get("summary") or "A página original não forneceu descrição.",
-        "",
+        "## Revisão editorial — Becky Database", "",
+        "**Esta matéria NÃO será publicada até que esta solicitação seja aprovada e mesclada.**", "",
+        "- Fonte: " + item["source"], "- Data: " + item["publishedAt"],
+        "- Categoria sugerida: " + item["category"], "- Original article URL: " + item["url"],
+        "- Imagem: " + (item["imageUrl"] or "Não localizada automaticamente; conferir na fonte original."), "",
+        "### Resumo detectado", item.get("summary") or "A publicação original não forneceu descrição.", "",
         "### Checklist antes de aprovar",
-        "- [ ] Confirmar que a matéria realmente se refere à Becky Armstrong.",
+        "- [ ] Confirmar que se refere à Becky Armstrong.",
         "- [ ] Conferir fonte, data, imagem, crédito e contexto.",
         "- [ ] Verificar se não é republicação/duplicata.",
-        "",
-        "Ao mesclar, a notícia será incluída em news.json e ficará visível no Becky Now. Fechar sem mesclar equivale a rejeitar."
+        "", "Ao mesclar, a notícia será incluída em news.json e ficará visível no Becky Now. Fechar sem mesclar equivale a rejeitar."
     ])
     subprocess.run(["gh","pr","create","--repo",REPO,"--base","main","--head",branch,"--title","[EDITORIAL] "+item["title"][:170],"--body",body], cwd=ROOT, check=True)
     return True
 
+def candidate(source, title, summary, link, published, fallback_image="", allowed_domain=None):
+    if not recent(published): return None
+    if not any(k in (title + " " + summary).lower() for k in KEYWORDS): return None
+    details = article_details(link, allowed_domain, fallback_image)
+    if not details: return None
+    title = details["title"] or title
+    summary = details["summary"] or summary
+    if not any(k in (title + " " + summary).lower() for k in KEYWORDS): return None
+    if not details["url"]: return None
+    lower = (title + " " + summary).lower()
+    category = "CAMPANHA" if any(x in lower for x in ("campaign","beauty","makeup","skincare")) else "EDITORIAL"
+    dt = parsed_date(published)
+    return {"title":title[:180], "url":details["url"], "imageUrl":details["imageUrl"],
+            "imageAlt":title[:180], "summary":summary[:360], "source":source,
+            "category":category, "publishedAt":(dt or datetime.now(timezone.utc)).date().isoformat()}
+
 def main():
     if not (os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")): raise SystemExit("Missing GitHub Actions token.")
     data = json.loads(NEWS.read_text(encoding="utf-8"))
-    pr_urls, has_open_editorial = open_pr_urls()
-    if has_open_editorial:
+    pr_urls, has_open = open_pr_urls()
+    if has_open:
         print("An editorial review is still open. Waiting for approval or rejection before creating another PR.")
         return
     known = known_urls(data.get("items", [])) | pr_urls
-    count = 0
-    for source, domain in SOURCES:
-        print("Checking", source, domain)
-        try: entries = feed(domain)
-        except Exception as e:
-            print("Feed unavailable:", e, file=sys.stderr); continue
-        for entry in entries[:20]:
-            title = clean(entry.findtext("title", ""))
-            desc = clean(entry.findtext("description", ""))
-            if not any(k in (title + " " + desc).lower() for k in KEYWORDS): continue
-            src = entry.find("source")
-            src_url = src.attrib.get("url", "") if src is not None else ""
-            src_host = urlparse(src_url if "://" in src_url else "https://" + src_url).hostname
-            if not host_ok(src_host, domain): continue
-            link = (entry.findtext("link") or "").strip()
-            if not link: continue
-            details = article_details(link, domain, image_from_rss(entry))
-            if not details: continue
-            url = details["url"]
-            if url in known: continue
-            title = details["title"] or title
-            summary = details["summary"] or desc
-            if not any(k in (title + " " + summary).lower() for k in KEYWORDS): continue
-            if not details["imageUrl"]:
-                print("Skipped, no article image:", title); continue
-            lower = (title + " " + summary).lower()
-            category = "CAMPANHA" if any(x in lower for x in ("campaign","beauty","makeup","skincare")) else "EDITORIAL"
-            item = {
-                "title": title[:180], "url": url, "imageUrl": details["imageUrl"],
-                "imageAlt": title[:180], "summary": summary[:360], "source": source,
-                "category": category, "publishedAt": pubdate(entry.findtext("pubDate","")),
-            }
-            print("Review candidate:", item["title"])
-            try:
-                if open_review(item):
-                    known.add(url); count += 1
-                    print("One review request created; stopping to keep news.json changes conflict-free.")
-                    print("New editorial review requests:", count)
-                    return
-            except Exception as e: print("Could not create review PR:", e, file=sys.stderr)
-            time.sleep(2)
-    print("New editorial review requests:", count)
-
+    candidates = []
+    # Recent English and Thai-language coverage, including focused searches for priority publishers and brands.
+    queries = ['"Becky Armstrong" OR "Rebecca Armstrong"', '"Becky Armstrong" (ELLE OR Bazaar OR Ralph Lauren OR Miu Miu OR L\'Oreal OR Tod\'s)', 'เบ็คกี้ อาร์มสตรอง OR รีเบคก้า อาร์มสตรอง', 'เบ็คกี้ แคมเปญ OR เบ็คกี้ ELLE OR เบ็คกี้ Ralph Lauren']
+    for query in queries:
+        try:
+            for entry in google_feed(query)[:40]:
+                title = clean(entry.findtext("title", "")); desc = clean(entry.findtext("description", ""))
+                link = (entry.findtext("link") or "").strip(); pub = entry.findtext("pubDate", "")
+                if not link or not recent(pub): continue
+                src = entry.find("source")
+                source = clean(src.text if src is not None else "Google News · conferir veículo original")
+                item = candidate(source, title, desc, link, pub, rss_image(entry))
+                if item and item["url"] not in known: candidates.append(item)
+        except Exception as e: print("Google News query unavailable:", e, file=sys.stderr)
+    # Oldest first; only one open PR at a time so news.json never conflicts.
+    unique = {}
+    for item in candidates: unique.setdefault(item["url"], item)
+    ordered = sorted(unique.values(), key=lambda x:x["publishedAt"])
+    print("Recent candidates:", len(ordered), "| window:", WINDOW_DAYS, "days | languages: English + Thai")
+    for item in ordered:
+        print("Review candidate:", item["title"], "|", item["source"])
+        try:
+            if open_review(item):
+                print("New editorial review requests: 1")
+                return
+        except Exception as e: print("Could not create review PR:", e, file=sys.stderr)
+        time.sleep(2)
+    print("New editorial review requests: 0")
 if __name__ == "__main__": main()
