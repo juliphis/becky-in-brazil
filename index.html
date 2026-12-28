@@ -2763,6 +2763,77 @@ main > section[id] { scroll-margin-top: 104px; }
 #musica .uw-refs{display:flex;flex-wrap:wrap;gap:12px 18px;margin:20px 0 35px;font-size:.85rem;color:#d2c3d7}
 @media(max-width:700px){#musica .uw-hero{grid-template-columns:1fr 38%}#musica .uw-hero-copy{padding:17px 14px}#musica .uw-hero h3{font-size:clamp(1.55rem,6vw,2.4rem)}#musica .uw-hero p{font-size:.86rem}#musica .uw-hero .button{font-size:.72rem;padding:9px}#musica .uw-stats{gap:10px;margin:16px 0}#musica .uw-stats strong{font-size:1.3rem}#musica .uw-stats span{font-size:.65rem}#musica .uw-tour-hero-img{object-fit:contain;background:#30213c}#musica .uw-cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#musica .uw-city-body{padding:12px}#musica .uw-city h4{font-size:1rem}#musica .uw-ep{grid-template-columns:1fr;padding:14px;gap:18px}#musica .uw-ep-visual{min-height:260px}}
 </style>
+<style id="portal-header">
+:root { --portal-header-height: 76px; }
+html { scroll-padding-top: var(--portal-header-height) !important; }
+main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !important; }
+#sobre { min-height: calc(100svh - var(--portal-header-height)); }
+.portal-game-link { display: none; }
+@media (min-width: 1051px) {
+  header .header-content {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    width: min(94%, 1440px);
+    max-width: 1440px;
+    min-height: 0;
+    gap: 0 18px !important;
+    padding: 9px 0 3px !important;
+  }
+  header .logo { grid-column: 1; justify-self: start; font-size: clamp(17px,1.4vw,23px); white-space: nowrap; }
+  header .search-toggle { grid-column: 2; grid-row: 1; }
+  header .portal-game-link { display: inline-flex; grid-column: 3; grid-row: 1; }
+  header .language-switch { grid-column: 4; grid-row: 1; }
+  header #menuButton { display: none !important; }
+  header #mainNav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    gap: 0 clamp(9px,1vw,18px) !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 4px 0 0 !important;
+    margin: 5px 0 0 !important;
+    border-top: 1px solid rgba(231,166,216,.16);
+    align-items: center !important;
+  }
+  header #mainNav a {
+    font-size: clamp(10px,.87vw,13px) !important;
+    padding: 9px 0 11px !important;
+    white-space: nowrap !important;
+    line-height: 1.25 !important;
+  }
+  header #mainNav a[aria-current="location"]::after { bottom: 2px; }
+  header #mainNav #angelNav { display: none !important; }
+}
+.portal-game-link {
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid #e8a0d5;
+  border-radius: 7px;
+  background: linear-gradient(110deg,#422951,#291936);
+  color: #f8d5ee;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: .035em;
+  font-weight: 700;
+  text-decoration: none;
+}
+.portal-game-link:hover, .portal-game-link:focus-visible { background: #593666; color: #fff; }
+.portal-game-link svg { width: 23px; height: 23px; flex: 0 0 auto; }
+@media (max-width: 1050px) {
+  header #mainNav #angelNav { color: #f6c7eb; font-weight: 700; }
+}
+</style>
 </head>
 <body class="bd-unified">
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
@@ -2786,7 +2857,7 @@ main > section[id] { scroll-margin-top: 104px; }
                 ☰ MENU
             </button>
 <nav aria-label="Navegação principal" id="mainNav"><a href="#inicio">INÍCIO</a>
-<a href="#angelclub-top" id="angelNav" data-angel-text="nav">JOGOS</a>
+<a href="/jogos.html" id="angelNav" data-angel-text="nav">JOGOS</a>
 <a href="#novidades">BECKY NOW</a>
 <a href="#calendar">CALENDÁRIO</a>
 <a href="#show">GUIA DO SHOW</a>
@@ -2797,6 +2868,7 @@ main > section[id] { scroll-margin-top: 104px; }
 <a href="#fashion">FASHION</a>
 <a href="#canais-oficiais">CANAIS OFICIAIS</a>
 <a href="#sobre">PORTAL</a></nav>
+<a class="portal-game-link" href="/jogos.html"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#database-emblem"></use></svg><span data-angel-text="desktopNav">ANGEL CLUB · JOGOS</span></a>
 <div aria-label="Escolher idioma / Choose language" class="language-switch">
 <button aria-label="Português" aria-pressed="true" class="language-option active" data-language="pt" type="button">
 
@@ -3509,62 +3581,6 @@ main > section[id] { scroll-margin-top: 104px; }
 </footer>
 <!-- FUNCIONALIDADES -->
 <script>
-
-        // MENU RESPONSIVO — inicialização protegida e fechamento acessível
-        (() => {
-            const menuButton = document.getElementById("menuButton");
-            const mainNav = document.getElementById("mainNav");
-            if (!menuButton || !mainNav || menuButton.dataset.menuReady === "true") return;
-            menuButton.dataset.menuReady = "true";
-
-            const setMenuOpen = (open) => {
-                mainNav.classList.toggle("active", open);
-                menuButton.setAttribute("aria-expanded", String(open));
-                menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-            };
-
-            menuButton.addEventListener("click", (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setMenuOpen(!mainNav.classList.contains("active"));
-            });
-
-            mainNav.querySelectorAll("a").forEach((link) => {
-                link.addEventListener("click", () => setMenuOpen(false));
-            });
-
-            document.addEventListener("keydown", (event) => {
-                if (event.key === "Escape" && mainNav.classList.contains("active")) {
-                    setMenuOpen(false);
-                    menuButton.focus();
-                }
-            });
-
-            document.addEventListener("click", (event) => {
-                if (mainNav.classList.contains("active") &&
-                    !mainNav.contains(event.target) &&
-                    !menuButton.contains(event.target)) setMenuOpen(false);
-            });
-        })();
-
-
-
-        
-        // Navegação principal: alinha o conteúdo real da seção logo abaixo do cabeçalho sticky.
-        document.querySelectorAll("#mainNav a[href^='#']").forEach(link => {
-            link.addEventListener("click", event => {
-                const target = document.querySelector(link.getAttribute("href"));
-                if (!target) return;
-                event.preventDefault();
-                const header = document.querySelector("header");
-                const offset = (header?.getBoundingClientRect().height || 0) + 12;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                history.replaceState(null, "", link.getAttribute("href"));
-                window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
-                mainNav.classList.remove("active");
-                menuButton.setAttribute("aria-expanded", "false");
-            });
-        });
 
         // Becky Now: alterna notícias e jogo sem deslocar a posição atual da tela.
         const newsTab = document.getElementById("nowNewsTab");
@@ -4842,85 +4858,7 @@ main > section[id] { scroll-margin-top: 104px; }
 })();
 </script>
 
-<script id="active-navigation-tracking">
-(function () {
-  const nav = document.getElementById('mainNav');
-  if (!nav) return;
-  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
 
-  // Navegação com compensação real da altura do cabeçalho fixo.
-  // Evita que o título da seção fique escondido atrás do menu no desktop e no celular.
-  function navigateTo(link) {
-    const href = link.getAttribute('href');
-    if (!href || href === '#') return;
-    let id;
-    try { id = decodeURIComponent(href.slice(1)); } catch (_) { id = href.slice(1); }
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    const menuButton = document.getElementById('menuButton');
-    if (menuButton && window.matchMedia('(max-width: 1050px)').matches) {
-      nav.classList.remove('active');
-      menuButton.setAttribute('aria-expanded', 'false');
-    }
-
-    requestAnimationFrame(() => {
-      const header = document.querySelector('body > header, header');
-      const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 18;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      if (history.pushState) history.pushState(null, '', '#' + encodeURIComponent(id));
-    });
-  }
-
-  links.forEach(link => {
-    link.addEventListener('click', function (event) {
-      const href = link.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
-      event.preventDefault();
-      setActive(link);
-      navigateTo(link);
-    });
-  });
-  const targets = links.map(link => ({
-    link,
-    section: document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)))
-  })).filter(item => item.section);
-
-  function setActive(link) {
-    links.forEach(item => {
-      const active = item === link;
-      if (active) item.setAttribute('aria-current', 'location');
-      else item.removeAttribute('aria-current');
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    const visible = new Map();
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) visible.set(entry.target, entry.boundingClientRect.top);
-        else visible.delete(entry.target);
-      });
-      const candidates = targets
-        .filter(item => visible.has(item.section))
-        .sort((a, b) => Math.abs(visible.get(a.section) - 115) - Math.abs(visible.get(b.section) - 115));
-      if (candidates.length) setActive(candidates[0].link);
-    }, {
-      root: null,
-      rootMargin: '-105px 0px -62% 0px',
-      threshold: 0
-    });
-    targets.forEach(item => observer.observe(item.section));
-  }
-
-  // Estado inicial: marca a seção atual se a página abrir com uma âncora.
-  const currentHash = decodeURIComponent(location.hash || '');
-  const initial = targets.find(item => '#' + item.section.id === currentHash);
-  if (initial) setActive(initial.link);
-  else if (targets.length) setActive(targets[0].link);
-})();
-</script>
 
 <script>
 (function(){
@@ -5133,24 +5071,6 @@ main > section[id] { scroll-margin-top: 104px; }
 
 <script id="becky-now-navigation-v2-script">
 (function(){
- const menu=document.getElementById('mainNav'),menuButton=document.getElementById('menuButton');
- function setMenu(open){
-  if(!menu||!menuButton)return;
-  menu.classList.toggle('bd-menu-open',open);
-  menu.setAttribute('aria-hidden',String(!open));
-  menuButton.setAttribute('aria-expanded',String(open));
-  menuButton.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
- }
- document.addEventListener('click',function(e){
-  const trigger=e.target.closest('#menuButton');
-  if(trigger){e.preventDefault();e.stopImmediatePropagation();setMenu(!menu.classList.contains('bd-menu-open'));return;}
-  const link=e.target.closest('#mainNav a');
-  if(link){setMenu(false);return;}
-  if(menu&&menu.classList.contains('bd-menu-open')&&!menu.contains(e.target))setMenu(false);
- },true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.classList.contains('bd-menu-open')){setMenu(false);menuButton?.focus();}});
- setMenu(false);
-
  const root=document.querySelector('.now-classic');
  if(!root)return;
  const newsTab=document.getElementById('nowNewsTab'),gameTab=document.getElementById('nowGameTab');
@@ -5228,27 +5148,7 @@ main > section[id] { scroll-margin-top: 104px; }
       }
     },true);
   });
-  // Um único controlador de navegação impede handlers antigos de disputarem o scroll.
-  document.addEventListener("click",function(event){
-    const link=event.target.closest("#mainNav a[href^='#']");
-    if(!link)return;
-    const href=link.getAttribute("href");
-    const target=document.querySelector(href);
-    if(!target)return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const nav=document.getElementById("mainNav");
-    const menu=document.getElementById("menuButton");
-    nav.classList.remove("active");
-    if(menu){menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label",document.documentElement.lang==="en"?"Open menu":"Abrir menu");}
-    requestAnimationFrame(()=>{
-      const header=document.querySelector("header");
-      const offset=(header?.getBoundingClientRect().height||0)+12;
-      const top=target.getBoundingClientRect().top+window.scrollY-offset;
-      window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
-      history.replaceState(null,"",href);
-    });
-  },true);
+
 })();
 </script>
 <script type="application/json" id="nowPublishedSnapshot">{"schemaVersion":1,"updatedAt":"2026-12-28T04:40:55.759Z","items":[{"id":"7cb8231f-bf6c-4618-bc14-2a94086481b8","title":"ELLE MEN mostra os bastidores de Becky com ZEEKR na China","url":"https://x.com/ElleMenThailand/status/2137398189053579697","imageUrl":"https://beckydatabase.com/assets/news/ellemen-zeekr-becky-20261228.jpg","imageAlt":"ELLE MEN mostra os bastidores de Becky com ZEEKR na China","imageCredit":"ELLE MEN Thailand · frame do vídeo oficial","imagePositionX":50,"imagePositionY":50,"imageFit":"cover","imageSourceUrl":"https://x.com/ElleMenThailand/status/2137398189053579697","summary":"Em novo vídeo, a ELLE MEN Thailand apresenta os bastidores da sessão de moda de Becky Armstrong com a ZEEKR na China. As cenas incluem a fábrica inteligente da marca em Hangzhou e os diferentes looks usados pela artista ao lado dos veículos.","source":"ELLE MEN Thailand","category":"Moda","publishedAt":"2026-12-28","status":"published","portalPublishedAt":"2026-12-28T04:40:55.759Z"},{"id":"elle-zeekr-20261227","title":"Becky em Xangai com ZEEKR","url":"https://x.com/ELLEThailand/status/2137035746988949977","imageUrl":"https://i.ytimg.com/vi/bdmYqKvBXbE/maxresdefault.jpg","imageAlt":"Becky em Xangai com ZEEKR","imageCredit":"ELLE Thailand · miniatura oficial do vídeo sobre a campanha ZEEKR no YouTube.","imagePositionX":55,"imagePositionY":40,"imageFit":"cover","imageSourceUrl":"https://www.youtube.com/watch?v=bdmYqKvBXbE","summary":"A ELLE Thailand acompanhou Becky Armstrong, Friend of ZEEKR, em pontos marcantes de Xangai, mostrando seu estilo ao lado dos veículos elétricos da marca.","source":"ELLE Thailand","category":"Moda","publishedAt":"2026-12-27","status":"published"},{"id":"cielor-20261227","title":"Novidades da coleção Dollhouse","url":"https://x.com/CielorStore/status/2137050853131341907","imageUrl":"https://cielor.store/cdn/shop/files/dollhouse-becky-02.jpg?v=1797947354&width=600","imageAlt":"Novidades da coleção Dollhouse","imageCredit":"CIELOR, galeria oficial da campanha Dollhouse (fotógrafo não informado).","imagePositionX":52,"imagePositionY":32,"imageFit":"cover","imageSourceUrl":"","summary":"A CIELOR revelou os conjuntos especiais de fim de ano da coleção Dollhouse, incluindo um trio de acessórios e combinações de camiseta e calça. A campanha apresenta Becky com uma das peças da coleção.","source":"CIELOR","category":"Parcerias","publishedAt":"2026-12-27","status":"published"},{"id":"410c760d-4ff8-4f69-852c-4690faa38923","title":"Vogue Thailand relembra Becky na retrospectiva One Day With 2026","url":"https://vogue.co.th/article/one-day-with-wrap-up-2026","imageUrl":"https://files.vogue.co.th/uploads/S__30449666.webp","imageAlt":"Vogue Thailand relembra Becky na retrospectiva One Day With 2026","imageCredit":"Vogue Thailand · imagem da publicação; crédito individual a conferir.","imagePositionX":71,"imagePositionY":15,"imageFit":"cover","imageSourceUrl":"https://vogue.co.th/article/becky-one-day-with-album","summary":"A Vogue Thailand publicou em 26 de dezembro uma retrospectiva dos 16 episódios de One Day With em 2026 e recordou Becky Armstrong como a primeira convidada do programa. Trata-se de uma retrospectiva da série de vídeos, não de uma nova entrevista individual.","source":"Vogue Thailand","category":"Editorial","publishedAt":"2026-12-26","status":"published"},{"id":"5f5c96cd-9842-4cf8-9dd7-426cee037bd3","title":"Harper’s Bazaar Thailand destaca o look de Natal de Becky","url":"https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/","imageUrl":"https://harpersbazaar.co.th/wp-content/uploads/2026/12/IMG_3595-edited-768x1024.jpg","imageAlt":"Harper’s Bazaar Thailand destaca o look de Natal de Becky","imageCredit":"Galeria original Harper’s Bazaar Thailand (crédito individual não informado).","imagePositionX":5,"imagePositionY":0,"imageFit":"cover","imageSourceUrl":"https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/","summary":"A revista reuniu looks de artistas para o Natal de 2026, incluindo Becky Armstrong, com uma seleção de moda e beleza para as celebrações de fim de ano.","source":"Harper’s Bazaar Thailand","category":"Moda","publishedAt":"2026-12-25","status":"published"},{"id":"elle-20261224","title":"Becky entre os nomes de destaque da moda de luxo de 2026","url":"https://ellethailand.com/the-thai-faces-of-global-luxury-2026/","imageUrl":"https://cassette.sphdigital.com.sg/image/harpersbazaar/b5cab38b206069c4b2e1e009fbe4368372d125f040fbb9b6cbc8dc9671ce6380?q=85&w=660","imageAlt":"Becky entre os nomes de destaque da moda de luxo de 2026","imageCredit":"Cortesia da Miu Miu, via Harper’s Bazaar Singapore (imagem ilustrativa da retrospectiva).","imagePositionX":50,"imagePositionY":0,"imageFit":"cover","imageSourceUrl":"https://www.harpersbazaar.com.sg/celebrity/z-thai-brand-ambassadors/","summary":"A retrospectiva de moda de luxo de 2026 da ELLE Thailand destaca a trajetória de Becky, nomeada embaixadora da Tod’s e da Miu Miu durante o ano.","source":"ELLE Thailand","category":"Moda","publishedAt":"2026-12-24","status":"published"}]}</script>
@@ -5401,11 +5301,11 @@ main > section[id] { scroll-margin-top: 104px; }
  new MutationObserver(boot).observe(panel,{attributes:true,attributeFilter:['hidden','style']});
  top.querySelectorAll('[data-angel-route]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.angelRoute)));
  function goTop(e){if(e)e.preventDefault();top.open=true;top.scrollIntoView({behavior:'smooth',block:'start'});if(nav&&document.getElementById('menuButton')?.getAttribute('aria-expanded')==='true')document.getElementById('menuButton').click();}
- nav?.addEventListener('click',goTop);if(location.hash==='#angelclub-top')goTop();
+ if(location.hash==='#angelclub-top')goTop();
  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='angel-height'&&Number.isFinite(d.height)&&d.height>=200&&d.height<10000){frame.style.height=Math.ceil(d.height)+'px';loader.hidden=true;if(!ready){ready=true;frame.contentWindow.postMessage({type:'angel-route',route:pendingRoute},location.origin)}}});
- const pt={nav:'JOGOS',barSub:'Jogos para os Angels · conquiste suas Asas XP',memorySub:'Encontre os pares',questSub:'Desafie seu conhecimento',ranking:'Ver ranking dos Angels',inviteTag:'DESAFIOS PARA OS ANGELS',inviteDesc:'Becky Memory e Angel Quest. Jogue, acumule Asas XP e evolua no ranking da comunidade.',loading:'Carregando o Angel Club…',separate:'Abrir Angel Club em tela cheia'},en={nav:'GAMES',barSub:'Games for Angels · earn your Wings XP',memorySub:'Find the matching pairs',questSub:'Test your knowledge',ranking:'View Angels leaderboard',inviteTag:'CHALLENGES FOR ANGELS',inviteDesc:'Becky Memory and Angel Quest. Play, earn Wings XP and rise on the community leaderboard.',loading:'Loading Angel Club…',separate:'Open Angel Club in full screen'};
+ const pt={nav:'JOGOS',desktopNav:'ANGEL CLUB · JOGOS',barSub:'Jogos para os Angels · conquiste suas Asas XP',memorySub:'Encontre os pares',questSub:'Desafie seu conhecimento',ranking:'Ver ranking dos Angels',inviteTag:'DESAFIOS PARA OS ANGELS',inviteDesc:'Becky Memory e Angel Quest. Jogue, acumule Asas XP e evolua no ranking da comunidade.',loading:'Carregando o Angel Club…',separate:'Abrir Angel Club em tela cheia'},en={nav:'GAMES',desktopNav:'ANGEL CLUB · GAMES',barSub:'Games for Angels · earn your Wings XP',memorySub:'Find the matching pairs',questSub:'Test your knowledge',ranking:'View Angels leaderboard',inviteTag:'CHALLENGES FOR ANGELS',inviteDesc:'Becky Memory and Angel Quest. Play, earn Wings XP and rise on the community leaderboard.',loading:'Loading Angel Club…',separate:'Open Angel Club in full screen'};
  function localize(){const lang=document.querySelector('.language-option[aria-pressed="true"]')?.dataset.language==='en'?en:pt;for(const el of document.querySelectorAll('[data-angel-text]')){const text=lang[el.dataset.angelText];if(text&&el.textContent!==text)el.textContent=text}}
- document.querySelectorAll('.language-option').forEach(b=>b.addEventListener('click',()=>setTimeout(localize,100)));localize();boot();
+ document.addEventListener('site-language-change',localize);document.querySelectorAll('.language-option').forEach(b=>b.addEventListener('click',()=>setTimeout(localize,100)));localize();boot();
 })();
 </script><script id="unspoken-world-script">
 (()=>{const el=document.getElementById('musica');if(!el)return;
@@ -5426,5 +5326,90 @@ document.addEventListener("site-language-change",refresh);refresh();setInterval(
 })();
 </script>
 
+<script id="portal-navigation">
+(() => {
+  const header=document.querySelector('header'), nav=document.getElementById('mainNav'), menu=document.getElementById('menuButton');
+  const desktop=matchMedia('(min-width: 1051px)');
+  const anchors=[...nav.querySelectorAll('a[href^="#"]')].map(link=>{
+    const section=document.getElementById(link.hash.slice(1));
+    if(!section)return null;
+    const first=section.querySelector('.hero-tag, .characters-kicker, .section-tag, h2');
+    return {link,section,point:first||section};
+  }).filter(Boolean);
+  const english=()=>document.documentElement.lang==='en';
+  const headerHeight=()=>header.getBoundingClientRect().height;
+  function gameLabel(){const label=document.querySelector('.portal-game-link span');if(label)label.textContent=english()?'ANGEL CLUB · GAMES':'ANGEL CLUB · JOGOS'}
+  function measure(){document.documentElement.style.setProperty('--portal-header-height',headerHeight()+'px')}
+  function setMenu(open){
+    const expanded=!desktop.matches&&open;
+    nav.classList.toggle('bd-menu-open',expanded);
+    nav.classList.toggle('active',expanded);
+    nav.setAttribute('aria-hidden',String(!desktop.matches&&!expanded));
+    menu.setAttribute('aria-expanded',String(expanded));
+    menu.setAttribute('aria-label',english()?(expanded?'Close menu':'Open menu'):(expanded?'Fechar menu':'Abrir menu'));
+    measure();
+  }
+  function setActive(item){
+    anchors.forEach(a=>a===item?a.link.setAttribute('aria-current','location'):a.link.removeAttribute('aria-current'));
+  }
+  function align(item){
+    if(!item)return;
+    measure();
+    const y=item.section.id==='inicio'?0:window.scrollY+item.point.getBoundingClientRect().top-headerHeight()-18;
+    window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+    setActive(item);
+  }
+  function itemFor(hash){return anchors.find(item=>item.link.hash===hash)}
+  let initialPending=Boolean(itemFor(location.hash)), scrollFrame=0, lockedItem=null, alignFrame=0;
+  function cancelInitial(){initialPending=false;lockedItem=null}
+  function maintainAlignment(){
+    measure();
+    if(!lockedItem||alignFrame)return;
+    alignFrame=requestAnimationFrame(()=>{
+      alignFrame=0;
+      if(!lockedItem)return;
+      const gap=lockedItem.point.getBoundingClientRect().top-header.getBoundingClientRect().bottom;
+      if(lockedItem.section.id==='inicio'?window.scrollY>1:Math.abs(gap-18)>2)align(lockedItem);
+    });
+  }
+  function navigate(item,write){
+    cancelInitial(); setMenu(false); lockedItem=item;
+    if(write&&location.hash!==item.link.hash)history.pushState(null,'',item.link.hash);
+    requestAnimationFrame(()=>align(item));
+  }
+  menu.addEventListener('click',e=>{e.preventDefault();setMenu(!nav.classList.contains('bd-menu-open'))});
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('#mainNav a, header .logo');
+    if(link){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      const item=itemFor(link.hash);
+      if(item){e.preventDefault();navigate(item,true)}
+      else setMenu(false);
+    }else if(nav.classList.contains('bd-menu-open')&&!menu.contains(e.target))setMenu(false);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('bd-menu-open')){setMenu(false);menu.focus()}});
+  window.addEventListener('hashchange',()=>{const item=itemFor(location.hash);if(item)navigate(item,false)});
+  function track(){
+    scrollFrame=0;
+    const line=headerHeight()+36;
+    let current=anchors[0];
+    for(const item of anchors){if(item.point.getBoundingClientRect().top<=line)current=item;else break}
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3)current=anchors.at(-1);
+    if(current)setActive(current);
+  }
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(track)},{passive:true});
+  desktop.addEventListener('change',()=>{setMenu(false);track()});
+  if('ResizeObserver' in window){const observer=new ResizeObserver(maintainAlignment);observer.observe(header);observer.observe(document.body);}
+  window.addEventListener('resize',maintainAlignment,{passive:true});
+  document.addEventListener('site-language-change',()=>{gameLabel();setMenu(false);measure()});
+  for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,cancelInitial,{passive:true});
+  gameLabel();setMenu(false);track();
+  if(initialPending){
+    lockedItem=itemFor(location.hash);
+    requestAnimationFrame(()=>{if(initialPending)align(itemFor(location.hash))});
+    window.addEventListener('load',()=>{if(initialPending){align(itemFor(location.hash));initialPending=false}},{once:true});
+  }
+})();
+</script>
 </body>
 </html>
