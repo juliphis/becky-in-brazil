@@ -2652,7 +2652,61 @@ main > section[id] { scroll-margin-top: 104px; }
 .memory-invite-art{display:grid!important;place-items:center}
 .memory-invite-art svg{display:block;width:100%;height:100%;overflow:hidden}
 </style>
-<link rel="stylesheet" href="assets/becky-now-unified.css?v=2"><style id="angel-portal-integration-css">
+<style id="becky-now-unified-style">/* Layout original de fotos em movimento, com coleção única e detalhes ao tocar. */
+.bd-unified #nowStage,.bd-unified .classic-stage{height:auto!important;min-height:0!important;overflow:visible!important;padding:24px 16px 28px!important;perspective:none!important}
+.bd-unified #nowOrbit{display:grid!important;position:relative!important;inset:auto!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 19px;align-items:start;justify-items:center;transform:none!important;transform-style:flat!important;z-index:1;pointer-events:auto}
+.bd-unified .now-floor,.bd-unified .now-watermark,.bd-unified #beckyNewsFeed{display:none!important}
+.bd-unified .news-unified-card{--glow:#b980dd;display:block;position:relative;isolation:isolate;min-width:0;width:100%;max-width:225px;aspect-ratio:3/4;overflow:hidden;text-decoration:none!important;color:#f7effa!important;border:2px solid var(--glow);border-radius:15px;background:linear-gradient(145deg,#31223e,#20172c);box-shadow:0 0 12px color-mix(in srgb,var(--glow) 72%,transparent),0 10px 25px #0b051d99;animation:unified-hover 6s ease-in-out infinite;animation-delay:var(--stagger,0s);transform:translateY(0);transition:border-color .25s,box-shadow .25s,scale .25s;cursor:pointer;padding:0;text-align:left;font-family:inherit}
+.bd-unified .news-unified-card[hidden]{display:none!important}
+.bd-unified .news-unified-card:hover,.bd-unified .news-unified-card:focus-visible{border-color:#e7addb;box-shadow:0 0 25px var(--glow);scale:1.025}
+.bd-unified .news-unified-card>img{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;background:#2b203b}
+.bd-unified .news-unified-card::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0d0617d9);pointer-events:none}
+.bd-unified .unified-caption{position:absolute;z-index:2;inset:auto 9px 11px;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 7px #000;color:#fff}
+.bd-unified .unified-meta{font-size:10px;color:#f4c9e7;font-weight:800;letter-spacing:.07em;overflow-wrap:anywhere;line-height:1.15}
+.bd-unified .unified-title{font:800 clamp(.86rem,1.55vw,1.12rem)/1.15 system-ui,sans-serif;margin:0;color:#fff;overflow-wrap:anywhere}
+.bd-unified .unified-tap{color:#f1caec;font-size:11px;font-weight:700;opacity:.94}
+.bd-unified .unified-footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 18px;color:#d3c4d9;font-size:13px}
+.bd-unified .unified-footer button{background:#382647;border:1px solid #bc8ab8;color:#f7edf8;padding:10px 16px;border-radius:9px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
+.bd-unified .unified-footer button[hidden]{display:none}
+.bd-unified .unified-footer a{color:#efb7dc;text-decoration:underline}
+.bd-unified.now-motion-paused .news-unified-card,.bd-unified .news-unified-card:hover{animation-play-state:paused}
+@keyframes unified-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#unifiedDetail{background:linear-gradient(160deg,#251b31,#160f22);border:1px solid #9c75a9;color:#f7edf9;border-radius:17px;padding:0;width:min(92vw,530px);max-height:88dvh;overflow:auto;box-shadow:0 20px 80px #06030ac9;margin:auto}
+#unifiedDetail::backdrop{background:#08050cbb;backdrop-filter:blur(3px)}
+#unifiedDetail .detail-inner{padding:16px}
+#unifiedDetail .detail-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#251937;border-radius:11px;margin-bottom:14px}
+#unifiedDetail .detail-meta{font-size:13px;letter-spacing:.06em;color:#eab4da;font-weight:800}
+#unifiedDetail h3{font:700 clamp(1.5rem,5vw,2rem)/1.18 Georgia,serif;margin:9px 0 12px;color:#fff}
+#unifiedDetail p{font-size:16px;line-height:1.5;color:#e4d6eb;margin:0 0 12px}
+#unifiedDetail .detail-source{font-size:13px;color:#dcb8df;overflow-wrap:anywhere}
+#unifiedDetail .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#unifiedDetail .detail-actions button,#unifiedDetail .detail-actions a{flex:1 1 auto;display:flex;justify-content:center;align-items:center;min-height:46px;text-align:center;padding:10px 12px;color:#f7edf8;background:#30223d;border:1px solid #a780ac;border-radius:10px;text-decoration:none;font:700 14px/1.25 system-ui;cursor:pointer}
+#unifiedDetail .detail-actions a{background:#dba5d0;color:#26172d;border-color:#edbee4}
+@media(max-width:900px){.bd-unified #nowOrbit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.bd-unified #nowOrbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px!important}.bd-unified #nowStage{padding:16px 6px 18px!important}.bd-unified .news-unified-card{border-radius:13px;max-width:180px}.bd-unified .unified-caption{inset:auto 7px 9px;gap:3px}.bd-unified .unified-title{font-size:13px}.bd-unified .unified-meta{font-size:10px}.bd-unified .unified-tap{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.bd-unified .news-unified-card{animation:none}}
+
+.bd-unified #nowStage[hidden]+.unified-footer{display:none!important}
+
+/* Alternate formations preserve feed priority and every card's motion. */
+.bd-unified #nowOrbit[data-now-layout="waves"] .news-unified-card:nth-child(even){margin-top:25px}
+.bd-unified #nowOrbit[data-now-layout="featured"] .news-unified-card:first-child{grid-column:span 2;max-width:none;aspect-ratio:3/2}
+.bd-unified #nowOrbit[data-now-layout="compact"]{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px}
+.bd-unified #nowOrbit[data-now-layout="compact"] .news-unified-card{max-width:166px}
+.bd-unified.now-motion-paused #nowOrbit .news-unified-card{animation-play-state:paused!important}
+.bd-unified .now-refresh{flex:0 0 auto;display:inline-grid;place-items:center;width:42px;height:42px;min-width:42px;padding:0}
+.bd-unified .now-refresh:disabled{opacity:.6;cursor:wait}
+.now-feed-status{width:100%;font-size:11px;color:#dfcce5;min-height:1.3em}
+.now-feed-status:empty{display:none}
+@media(max-width:900px){.bd-unified #nowOrbit[data-now-layout="compact"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){
+ .bd-unified #nowOrbit[data-now-layout="waves"] .news-unified-card:nth-child(even){margin-top:16px}
+ .bd-unified #nowOrbit[data-now-layout="featured"] .news-unified-card:first-child{grid-column:span 2;max-width:100%;width:100%}
+ .bd-unified #nowOrbit[data-now-layout="compact"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px!important}
+ .bd-unified #nowOrbit[data-now-layout="compact"] .news-unified-card{max-width:140px}
+ .now-top-controls{flex-wrap:wrap;align-items:center}
+}
+</style><style id="angel-portal-integration-css">
 .angel-shortcut-wrap{padding-block:14px 0}
 .angel-shortcut{border:1px solid #75518c;border-radius:14px;background:linear-gradient(130deg,#2d1b43,#161128 70%);box-shadow:0 0 18px #4e317122;color:#f8edf9;overflow:hidden;scroll-margin-top:90px}
 .angel-shortcut summary{display:flex;align-items:center;gap:12px;padding:12px 17px;cursor:pointer;list-style:none}
@@ -2710,7 +2764,7 @@ main > section[id] { scroll-margin-top: 104px; }
 @media(max-width:700px){#musica .uw-hero{grid-template-columns:1fr 38%}#musica .uw-hero-copy{padding:17px 14px}#musica .uw-hero h3{font-size:clamp(1.55rem,6vw,2.4rem)}#musica .uw-hero p{font-size:.86rem}#musica .uw-hero .button{font-size:.72rem;padding:9px}#musica .uw-stats{gap:10px;margin:16px 0}#musica .uw-stats strong{font-size:1.3rem}#musica .uw-stats span{font-size:.65rem}#musica .uw-tour-hero-img{object-fit:contain;background:#30213c}#musica .uw-cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#musica .uw-city-body{padding:12px}#musica .uw-city h4{font-size:1rem}#musica .uw-ep{grid-template-columns:1fr;padding:14px;gap:18px}#musica .uw-ep-visual{min-height:260px}}
 </style>
 </head>
-<body>
+<body class="bd-unified">
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
 <svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0">
 <symbol id="database-emblem" viewBox="280 65 715 715">
@@ -2888,8 +2942,22 @@ main > section[id] { scroll-margin-top: 104px; }
 <div class="now-toolbar now-toolbar-expanded"><span class="now-live-label"><i></i> CURADORIA EDITORIAL · ATUALIZAÇÃO DIÁRIA</span><div class="now-top-controls"><button class="now-control" id="nowPause" type="button" aria-pressed="false">PAUSAR MOVIMENTO</button><button class="now-control" id="nowShuffle" type="button">REORGANIZAR PAINEL ↗</button></div></div>
 <div class="now-stage classic-stage" id="nowStage" aria-label="Painel Becky Now">
 <div class="now-watermark" aria-hidden="true">NOW</div><div class="now-floor" aria-hidden="true"></div>
-<div class="now-orbit classic-orbit" id="nowOrbit">
-<a class="now-float-card nf1" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-float-copy"><b>MODA · ELLE THAILAND</b><strong>ELLE × RALPH LAUREN</strong><small>Capa digital de dezembro com looks Fall/Winter 2026, editorial e bastidores.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
+<div class="now-orbit classic-orbit" id="nowOrbit" data-now-layout="aligned">
+<a class="news-unified-card" href="https://x.com/ElleMenThailand/status/2137398189053579697" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: ELLE MEN mostra os bastidores de Becky com ZEEKR na China" data-news-id="7cb8231f-bf6c-4618-bc14-2a94086481b8" style="--glow:#ff75da;--stagger:0.00s"><img src="https://beckydatabase.com/assets/news/ellemen-zeekr-becky-20261228.jpg" alt="ELLE MEN mostra os bastidores de Becky com ZEEKR na China" loading="eager" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">Moda</span><strong class="unified-title">ELLE MEN mostra os bastidores de Becky com ZEEKR na China</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://vogue.co.th/article/one-day-with-wrap-up-2026" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: Vogue Thailand relembra Becky na retrospectiva One Day With 2026" data-news-id="410c760d-4ff8-4f69-852c-4690faa38923" style="--glow:#a98aff;--stagger:-0.43s"><img src="https://files.vogue.co.th/uploads/S__30449666.webp" alt="Vogue Thailand relembra Becky na retrospectiva One Day With 2026" loading="eager" decoding="async" style="object-fit:cover;object-position:71% 15%"><span class="unified-caption"><span class="unified-meta">Editorial</span><strong class="unified-title">Vogue Thailand relembra Becky na retrospectiva One Day With 2026</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/CielorStore/status/2137050853131341907" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: Novidades da coleção Dollhouse" data-news-id="cielor-20261227" style="--glow:#75c3f0;--stagger:-0.86s"><img src="https://cielor.store/cdn/shop/files/dollhouse-becky-02.jpg?v=1797947354&amp;width=600" alt="Novidades da coleção Dollhouse" loading="eager" decoding="async" style="object-fit:cover;object-position:52% 32%"><span class="unified-caption"><span class="unified-meta">Parcerias</span><strong class="unified-title">Novidades da coleção Dollhouse</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/ELLEThailand/status/2137035746988949977" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: Becky em Xangai com ZEEKR" data-news-id="elle-zeekr-20261227" style="--glow:#f6cf93;--stagger:-1.29s"><img src="https://i.ytimg.com/vi/bdmYqKvBXbE/maxresdefault.jpg" alt="Becky em Xangai com ZEEKR" loading="eager" decoding="async" style="object-fit:cover;object-position:55% 40%"><span class="unified-caption"><span class="unified-meta">Moda</span><strong class="unified-title">Becky em Xangai com ZEEKR</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: Harper’s Bazaar Thailand destaca o look de Natal de Becky" data-news-id="5f5c96cd-9842-4cf8-9dd7-426cee037bd3" style="--glow:#ad8af5;--stagger:-1.72s"><img src="https://harpersbazaar.co.th/wp-content/uploads/2026/12/IMG_3595-edited-768x1024.jpg" alt="Harper’s Bazaar Thailand destaca o look de Natal de Becky" loading="lazy" decoding="async" style="object-fit:cover;object-position:5% 0%"><span class="unified-caption"><span class="unified-meta">Moda</span><strong class="unified-title">Harper’s Bazaar Thailand destaca o look de Natal de Becky</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://ellethailand.com/the-thai-faces-of-global-luxury-2026/" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: Becky entre os nomes de destaque da moda de luxo de 2026" data-news-id="elle-20261224" style="--glow:#e28ed0;--stagger:-2.15s"><img src="https://cassette.sphdigital.com.sg/image/harpersbazaar/b5cab38b206069c4b2e1e009fbe4368372d125f040fbb9b6cbc8dc9671ce6380?q=85&amp;w=660" alt="Becky entre os nomes de destaque da moda de luxo de 2026" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 0%"><span class="unified-caption"><span class="unified-meta">Moda</span><strong class="unified-title">Becky entre os nomes de destaque da moda de luxo de 2026</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: ELLE × RALPH LAUREN" style="--glow:#68e9ff;--stagger:-2.58s"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">MODA · ELLE THAILAND</span><strong class="unified-title">ELLE × RALPH LAUREN</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: L&#x27;ORÉAL PARIS THAILAND" style="--glow:#d5a1ea;--stagger:-3.01s"><img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Becky Armstrong na campanha de fim de ano da L&#x27;Oréal Paris" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">BELEZA · CAMPANHA</span><strong class="unified-title">L&#x27;ORÉAL PARIS THAILAND</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: HARPER&#x27;S BAZAAR × MIU MIU" hidden style="--glow:#ff75da;--stagger:-3.44s"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong em editorial Miu Miu para Harper&#x27;s Bazaar Thailand" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">MODA · EDITORIAL</span><strong class="unified-title">HARPER&#x27;S BAZAAR × MIU MIU</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: NATAL COM BECKY" hidden style="--glow:#a98aff;--stagger:-3.87s"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Imagem oficial da mensagem de Natal da Becky Entertainment" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">EQUIPE OFICIAL · NATAL</span><strong class="unified-title">NATAL COM BECKY</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: TOD&#x27;S" hidden style="--glow:#75c3f0;--stagger:-4.30s"><img src="https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg" alt="Becky Armstrong para a Tod&#x27;s" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">MODA · EMBAIXADORA</span><strong class="unified-title">TOD&#x27;S</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: BECKY&#x27;S LITTLE KITCHEN" hidden style="--glow:#f6cf93;--stagger:-4.73s"><img src="assets/becky-belly-blue.jpg" alt="Becky na campanha Belly, com fundo azul, piscando e segurando um produto" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">CONTEÚDO · BELLY</span><strong class="unified-title">BECKY&#x27;S LITTLE KITCHEN</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://x.com/beckyentofc/status/2136345903632150928?5F=pIo75IYAPaS6b2F0nY4&amp;s=19" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: CIELOR · DOLLHOUSE" hidden style="--glow:#ad8af5;--stagger:-5.16s"><img src="assets/becky-cielor-glasses.jpg" alt="Becky Armstrong para Cielor, usando óculos" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">PROJETO · @CIELORSTORE</span><strong class="unified-title">CIELOR · DOLLHOUSE</strong><span class="unified-tap">Ver detalhes</span></span></a>
+<a class="news-unified-card" href="https://www.instagram.com/share/H0gwmRRcc" target="_blank" rel="noopener noreferrer" aria-label="Ver notícia: BECKY × MAX&amp;Co." hidden style="--glow:#e28ed0;--stagger:-5.59s"><img src="assets/becky-madame-figaro-bw.jpg" alt="Becky Armstrong em retrato preto e branco para Madame Figaro" loading="lazy" decoding="async" style="object-fit:cover;object-position:50% 50%"><span class="unified-caption"><span class="unified-meta">IMPRENSA · MADAME FIGARO HK</span><strong class="unified-title">BECKY × MAX&amp;Co.</strong><span class="unified-tap">Ver detalhes</span></span></a></div></div>
+<template id="nowOriginalCards"><a class="now-float-card nf1" href="https://x.com/ELLEThailand/status/2134982216811941897" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/HaNroVfakAEhxaU.jpg" alt="Becky Armstrong na capa digital da ELLE Thailand com Ralph Lauren" loading="lazy"><span class="now-float-copy"><b>MODA · ELLE THAILAND</b><strong>ELLE × RALPH LAUREN</strong><small>Capa digital de dezembro com looks Fall/Winter 2026, editorial e bastidores.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
 <a class="now-float-card nf2" href="https://x.com/LOrealParisTH" target="_blank" rel="noopener noreferrer"><img src="https://pbs.twimg.com/media/G6WgmTVbAAATPPp.jpg" alt="Becky Armstrong na campanha de fim de ano da L'Oréal Paris" loading="lazy"><span class="now-float-copy"><b>BELEZA · CAMPANHA</b><strong>L'ORÉAL PARIS THAILAND</strong><small>Campanha de fim de ano com Becky e produtos da marca.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
 <a class="now-float-card nf3" href="https://harpersbazaar.co.th/digital-cover/becky-armstrong-digital-cover-bazaar-with-miumiu/" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp/960px-MIU_MIU_Rebecca_Armstrong_Brand_Ambassador_4_5_%282%29.webp" alt="Becky Armstrong em editorial Miu Miu para Harper's Bazaar Thailand" loading="lazy"><span class="now-float-copy"><b>MODA · EDITORIAL</b><strong>HARPER'S BAZAAR × MIU MIU</strong><small>Capa digital de dezembro com looks Miu Miu Holiday 2026.</small><em>LER MATÉRIA ORIGINAL ↗</em></span></a>
 <a class="now-float-card nf4" href="https://x.com/beckyentofc" target="_blank" rel="noopener noreferrer" aria-label="Mensagem de Natal da Becky Entertainment"><img src="https://pbs.twimg.com/media/HaTJK8_bkAAs6YA.jpg" alt="Imagem oficial da mensagem de Natal da Becky Entertainment" loading="lazy"><span class="now-float-copy"><b>EQUIPE OFICIAL · NATAL</b><strong>NATAL COM BECKY</strong><small>Mensagem de boas festas publicada pela Becky Entertainment em dezembro de 2026.</small><em>ABRIR PERFIL OFICIAL ↗</em></span></a>
@@ -2897,7 +2965,7 @@ main > section[id] { scroll-margin-top: 104px; }
 <a class="now-float-card nf6" href="https://x.com/BellyOfficialTH" target="_blank" rel="noopener noreferrer"><img src="assets/becky-belly-blue.jpg" alt="Becky na campanha Belly, com fundo azul, piscando e segurando um produto" loading="lazy"><span class="now-float-copy"><b>CONTEÚDO · BELLY</b><strong>BECKY'S LITTLE KITCHEN</strong><small>Conteúdo culinário e novidades relacionadas à marca Belly.</small><em>LOCALIZAR PUBLICAÇÃO ↗</em></span></a>
 <a class="now-float-card nf7" href="https://x.com/beckyentofc/status/2136345903632150928?5F=pIo75IYAPaS6b2F0nY4&amp;s=19" target="_blank" rel="noopener noreferrer" aria-label="Becky Armstrong para Cielor Dollhouse, publicação da Becky Entertainment"><img src="assets/becky-cielor-glasses.jpg" alt="Becky Armstrong para Cielor, usando óculos" loading="lazy"><span class="now-float-copy"><b>PROJETO · @CIELORSTORE</b><strong>CIELOR · DOLLHOUSE</strong><small>Becky para CIELOR, em imagens da coleção Dollhouse.</small><em>ABRIR REPOST DA BECKY ENTERTAINMENT ↗</em></span></a>
 <a class="now-float-card nf8" href="https://www.instagram.com/share/H0gwmRRcc" target="_blank" rel="noopener noreferrer" aria-label="Publicação da Madame Figaro Hong Kong sobre Becky Armstrong"><img src="assets/becky-madame-figaro-bw.jpg" alt="Becky Armstrong em retrato preto e branco para Madame Figaro" loading="lazy"><span class="now-float-copy"><b>IMPRENSA · MADAME FIGARO HK</b><strong>BECKY × MAX&amp;Co.</strong><small>Editorial da Madame Figaro Hong Kong sobre Becky Armstrong e a coleção Fall/Winter 2026 da MAX&amp;Co.</small><em>ABRIR PUBLICAÇÃO ORIGINAL ↗</em></span></a>
-</div></div>
+</template>
 
 <section class="news-feed-section" id="beckyNewsFeed" aria-labelledby="beckyNewsFeedTitle">
   <div class="news-feed-heading"><div><p class="section-tag">ACOMPANHE AS NOVIDADES</p><h3 id="beckyNewsFeedTitle">ÚLTIMAS <span class="pink">NOTÍCIAS.</span></h3><p>Notícias, campanhas e novidades da carreira de Becky, reunidas em um só lugar.</p></div></div>
@@ -5231,7 +5299,144 @@ main > section[id] { scroll-margin-top: 104px; }
   },true);
 })();
 </script>
-<script src="assets/becky-now-unified.js?v=2"></script><script id="angel-portal-integration">
+<script type="application/json" id="nowPublishedSnapshot">{"schemaVersion":1,"updatedAt":"2026-12-28T04:40:55.759Z","items":[{"id":"7cb8231f-bf6c-4618-bc14-2a94086481b8","title":"ELLE MEN mostra os bastidores de Becky com ZEEKR na China","url":"https://x.com/ElleMenThailand/status/2137398189053579697","imageUrl":"https://beckydatabase.com/assets/news/ellemen-zeekr-becky-20261228.jpg","imageAlt":"ELLE MEN mostra os bastidores de Becky com ZEEKR na China","imageCredit":"ELLE MEN Thailand · frame do vídeo oficial","imagePositionX":50,"imagePositionY":50,"imageFit":"cover","imageSourceUrl":"https://x.com/ElleMenThailand/status/2137398189053579697","summary":"Em novo vídeo, a ELLE MEN Thailand apresenta os bastidores da sessão de moda de Becky Armstrong com a ZEEKR na China. As cenas incluem a fábrica inteligente da marca em Hangzhou e os diferentes looks usados pela artista ao lado dos veículos.","source":"ELLE MEN Thailand","category":"Moda","publishedAt":"2026-12-28","status":"published","portalPublishedAt":"2026-12-28T04:40:55.759Z"},{"id":"elle-zeekr-20261227","title":"Becky em Xangai com ZEEKR","url":"https://x.com/ELLEThailand/status/2137035746988949977","imageUrl":"https://i.ytimg.com/vi/bdmYqKvBXbE/maxresdefault.jpg","imageAlt":"Becky em Xangai com ZEEKR","imageCredit":"ELLE Thailand · miniatura oficial do vídeo sobre a campanha ZEEKR no YouTube.","imagePositionX":55,"imagePositionY":40,"imageFit":"cover","imageSourceUrl":"https://www.youtube.com/watch?v=bdmYqKvBXbE","summary":"A ELLE Thailand acompanhou Becky Armstrong, Friend of ZEEKR, em pontos marcantes de Xangai, mostrando seu estilo ao lado dos veículos elétricos da marca.","source":"ELLE Thailand","category":"Moda","publishedAt":"2026-12-27","status":"published"},{"id":"cielor-20261227","title":"Novidades da coleção Dollhouse","url":"https://x.com/CielorStore/status/2137050853131341907","imageUrl":"https://cielor.store/cdn/shop/files/dollhouse-becky-02.jpg?v=1797947354&width=600","imageAlt":"Novidades da coleção Dollhouse","imageCredit":"CIELOR, galeria oficial da campanha Dollhouse (fotógrafo não informado).","imagePositionX":52,"imagePositionY":32,"imageFit":"cover","imageSourceUrl":"","summary":"A CIELOR revelou os conjuntos especiais de fim de ano da coleção Dollhouse, incluindo um trio de acessórios e combinações de camiseta e calça. A campanha apresenta Becky com uma das peças da coleção.","source":"CIELOR","category":"Parcerias","publishedAt":"2026-12-27","status":"published"},{"id":"410c760d-4ff8-4f69-852c-4690faa38923","title":"Vogue Thailand relembra Becky na retrospectiva One Day With 2026","url":"https://vogue.co.th/article/one-day-with-wrap-up-2026","imageUrl":"https://files.vogue.co.th/uploads/S__30449666.webp","imageAlt":"Vogue Thailand relembra Becky na retrospectiva One Day With 2026","imageCredit":"Vogue Thailand · imagem da publicação; crédito individual a conferir.","imagePositionX":71,"imagePositionY":15,"imageFit":"cover","imageSourceUrl":"https://vogue.co.th/article/becky-one-day-with-album","summary":"A Vogue Thailand publicou em 26 de dezembro uma retrospectiva dos 16 episódios de One Day With em 2026 e recordou Becky Armstrong como a primeira convidada do programa. Trata-se de uma retrospectiva da série de vídeos, não de uma nova entrevista individual.","source":"Vogue Thailand","category":"Editorial","publishedAt":"2026-12-26","status":"published"},{"id":"5f5c96cd-9842-4cf8-9dd7-426cee037bd3","title":"Harper’s Bazaar Thailand destaca o look de Natal de Becky","url":"https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/","imageUrl":"https://harpersbazaar.co.th/wp-content/uploads/2026/12/IMG_3595-edited-768x1024.jpg","imageAlt":"Harper’s Bazaar Thailand destaca o look de Natal de Becky","imageCredit":"Galeria original Harper’s Bazaar Thailand (crédito individual não informado).","imagePositionX":5,"imagePositionY":0,"imageFit":"cover","imageSourceUrl":"https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/","summary":"A revista reuniu looks de artistas para o Natal de 2026, incluindo Becky Armstrong, com uma seleção de moda e beleza para as celebrações de fim de ano.","source":"Harper’s Bazaar Thailand","category":"Moda","publishedAt":"2026-12-25","status":"published"},{"id":"elle-20261224","title":"Becky entre os nomes de destaque da moda de luxo de 2026","url":"https://ellethailand.com/the-thai-faces-of-global-luxury-2026/","imageUrl":"https://cassette.sphdigital.com.sg/image/harpersbazaar/b5cab38b206069c4b2e1e009fbe4368372d125f040fbb9b6cbc8dc9671ce6380?q=85&w=660","imageAlt":"Becky entre os nomes de destaque da moda de luxo de 2026","imageCredit":"Cortesia da Miu Miu, via Harper’s Bazaar Singapore (imagem ilustrativa da retrospectiva).","imagePositionX":50,"imagePositionY":0,"imageFit":"cover","imageSourceUrl":"https://www.harpersbazaar.com.sg/celebrity/z-thai-brand-ambassadors/","summary":"A retrospectiva de moda de luxo de 2026 da ELLE Thailand destaca a trajetória de Becky, nomeada embaixadora da Tod’s e da Miu Miu durante o ano.","source":"ELLE Thailand","category":"Moda","publishedAt":"2026-12-24","status":"published"}]}</script>
+<script id="becky-now-unified-script">(function(){
+ const orbit=document.getElementById("nowOrbit"),stage=document.getElementById("nowStage");
+ const pause=document.getElementById("nowPause"),layoutButton=document.getElementById("nowShuffle");
+ if(!orbit||!stage||!pause||!layoutButton)return;
+ const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value)e.textContent=value;return e};
+ const safeUrl=v=>{try{const u=new URL(v,location.href);return u.protocol==="https:"?u.href:""}catch{return ""}};
+ const pt={pause:"PAUSAR MOVIMENTO",resume:"RETOMAR MOVIMENTO",layout:"REORGANIZAR PAINEL",layouts:["Alinhado","Ondas","Destaque","Compacto"],refresh:"Atualizar notícias",loading:"Atualizando notícias…",updated:"Notícias atualizadas.",error:"Não foi possível atualizar agora. As notícias disponíveis foram mantidas.",details:"Ver detalhes",more:"Ver mais notícias",less:"Mostrar só as recentes",close:"Fechar",open:"Abrir publicação original",photo:"Foto: ",read:"Leia a publicação original.",view:"Ver notícia: ",unavailable:"Imagem indisponível na fonte original",count:(a,b)=>a+" de "+b+" notícias",description:"As novidades em movimento, reunidas em um único painel. Toque em uma foto para ver a descrição completa e acessar a fonte original."};
+ const en={pause:"PAUSE MOTION",resume:"RESUME MOTION",layout:"REARRANGE PANEL",layouts:["Aligned","Waves","Featured","Compact"],refresh:"Refresh news",loading:"Refreshing news…",updated:"News updated.",error:"Could not refresh now. Available news has been kept.",details:"View details",more:"See more news",less:"Show recent only",close:"Close",open:"Open original publication",photo:"Photo: ",read:"Read the original publication.",view:"View news: ",unavailable:"Image unavailable from the original source",count:(a,b)=>a+" of "+b+" news items",description:"The latest updates, all in one moving panel. Tap a photo to read the full description and visit the original source."};
+ const english=()=>document.documentElement.lang==="en";
+ const labels=()=>english()?en:pt;
+ const extraEnglish={
+  "Vogue Thailand relembra Becky na retrospectiva One Day With 2026":"Vogue Thailand remembers Becky in its One Day With 2026 retrospective",
+  "A Vogue Thailand publicou em 26 de dezembro uma retrospectiva dos 16 episódios de One Day With em 2026 e recordou Becky Armstrong como a primeira convidada do programa. Trata-se de uma retrospectiva da série de vídeos, não de uma nova entrevista individual.":"On December 26, Vogue Thailand published a retrospective of the 16 One Day With episodes in 2026, remembering Becky Armstrong as the first guest. This is a retrospective of the video series, not a new individual interview.",
+  "Vogue Thailand · Foto: Vogue Thailand · imagem da publicação; crédito individual a conferir.":"Vogue Thailand · Photo: image from the publication; individual credit to be confirmed."
+ };
+ const tr=s=>english()?(extraEnglish[s]||window.__BD_TRANSLATIONS?.[s]||s):s;
+ const articleText=(x,key)=>english()?(x[key+"En"]||tr(x[key]||"")):(x[key]||"");
+ const originals=[...(document.getElementById("nowOriginalCards")?.content||orbit).querySelectorAll(".now-float-card")].map((a,i)=>({id:null,key:"legacy-"+i,url:a.getAttribute("href"),imageUrl:a.querySelector("img")?.getAttribute("src"),imageAlt:a.querySelector("img")?.alt,title:a.querySelector("strong")?.textContent,summary:a.querySelector("small")?.textContent,category:a.querySelector("b")?.textContent,source:a.querySelector("em")?.textContent,legacy:true}));
+ // Old feed schema: observed first Git publication order (not source article date).
+ // New per-item portalPublishedAt, when supplied, takes precedence; unseen IDs
+ // without this field are newer than this verified baseline. Multiple unknown
+ // entries with no portal timestamp can only retain feed order, not exact arrival.
+ const baseline=["410c760d-4ff8-4f69-852c-4690faa38923","cielor-20261227","elle-zeekr-20261227","5f5c96cd-9842-4cf8-9dd7-426cee037bd3","elle-20261224"];
+ const baselineTimes=["2026-12-28T03:56:10Z","2026-12-28T00:37:04Z","2026-12-28T00:03:53Z","2026-12-28T00:03:53Z","2026-12-28T00:03:53Z"];
+ const stamp=x=>{const n=Date.parse(x.portalPublishedAt||"");return Number.isFinite(n)?n:baseline.includes(x.id)?Date.parse(baselineTimes[baseline.indexOf(x.id)]):Infinity};
+ function orderFeed(items){
+  const approved=items.filter(x=>x&&x.status==="published"&&x.title&&safeUrl(x.url)&&safeUrl(x.imageUrl));
+  approved.sort((a,b)=>{const first=stamp(a),second=stamp(b);if(first!==second)return first>second?-1:1;
+   const ai=baseline.indexOf(a.id),bi=baseline.indexOf(b.id);return ai>=0&&bi>=0?ai-bi:0});
+  const seen=new Set();return [...approved,...originals].filter(x=>{const key=safeUrl(x.url);if(!key||seen.has(key))return false;seen.add(key);return true});
+ }
+ const pos=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):50;
+ const formatDate=x=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(x.publishedAt||""))return "";return english()?new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(x.publishedAt+"T00:00:00Z")):x.publishedAt.split("-").reverse().join("/")};
+ const meta=x=>[articleText(x,"category"),formatDate(x)].filter(Boolean).join(" · ");
+ const source=x=>{if(x.legacy)return "";const raw=[x.source,x.imageCredit?pt.photo+x.imageCredit:""].filter(Boolean).join(" · ");const translated=tr(raw);return english()&&translated===raw?[x.source,x.imageCredit?en.photo+(x.imageCreditEn||x.imageCredit):""].filter(Boolean).join(" · "):translated};
+ function styleImg(img,x){
+  img.style.objectFit=x.imageFit==="contain"?"contain":"cover";
+  img.style.objectPosition=pos(x.imagePositionX)+"% "+pos(x.imagePositionY)+"%";
+  img.addEventListener("error",()=>{img.removeAttribute("src");img.alt=labels().unavailable;img.dataset.unavailable="true"},{once:true});
+ }
+ const dialog=el("dialog");dialog.id="unifiedDetail";dialog.dataset.nowDynamic="";dialog.setAttribute("aria-labelledby","unifiedDetailTitle");document.body.append(dialog);
+ let focused=null,detail=null;
+ function showDetails(x,button){
+  focused=button;detail=x;renderDetail();
+  if(!dialog.open){dialog.showModal();dialog.querySelector("button").focus({preventScroll:true})}
+ }
+ function renderDetail(){
+  if(!detail)return;
+  const x=detail,l=labels();dialog.replaceChildren();
+  const inner=el("div","detail-inner"),img=el("img","detail-image");
+  img.alt=tr(x.imageAlt||x.title);styleImg(img,x);img.src=safeUrl(x.imageUrl);
+  const title=el("h3",null,articleText(x,"title"));title.id="unifiedDetailTitle";
+  inner.append(img,el("div","detail-meta",meta(x)),title,el("p",null,articleText(x,"summary")||l.read));
+  if(source(x))inner.append(el("p","detail-source",source(x)));
+  const actions=el("div","detail-actions"),close=el("button",null,l.close),original=el("a",null,x.legacy?tr(x.source||l.open):l.open);
+  close.type="button";close.onclick=()=>dialog.close();original.href=safeUrl(x.url);original.target="_blank";original.rel="noopener noreferrer";actions.append(close,original);inner.append(actions);dialog.append(inner);
+ }
+ dialog.addEventListener("close",()=>{if(focused?.isConnected)focused.focus({preventScroll:true});focused=null;detail=null});
+ dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+ const max=8,step=4;let count=max,all=[],nodes=[],signature="",mode=0,busy=false,statusKey="";
+ const glows=["#ff75da","#a98aff","#75c3f0","#f6cf93","#ad8af5","#e28ed0","#68e9ff","#d5a1ea"],modes=["aligned","waves","featured","compact"];
+ const foot=el("div","unified-footer"),counter=el("span");foot.dataset.nowDynamic="";counter.setAttribute("aria-live","polite");
+ const more=el("button"),less=el("button");more.type=less.type="button";foot.append(counter,more,less);stage.after(foot);
+ const refresh=el("button","now-control now-refresh");refresh.type="button";refresh.dataset.nowDynamic="";refresh.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>';
+ layoutButton.after(refresh);
+ const status=el("span","now-feed-status");status.dataset.nowDynamic="";status.setAttribute("role","status");refresh.parentElement.after(status);
+ const desc=document.querySelector("#novidades .section-description");
+ [orbit,pause,layoutButton,desc].filter(Boolean).forEach(n=>n.dataset.nowDynamic="");
+ function translate(){
+  const l=labels(),paused=document.body.classList.contains("now-motion-paused");
+  pause.textContent=paused?l.resume:l.pause;pause.setAttribute("aria-pressed",String(paused));
+  layoutButton.textContent=l.layout+" · "+l.layouts[mode];layoutButton.setAttribute("aria-label",l.layout+": "+l.layouts[mode]);
+  refresh.setAttribute("aria-label",l.refresh);refresh.title=l.refresh;
+  status.textContent=statusKey?l[statusKey]:"";
+  if(desc)desc.textContent=l.description;
+  more.textContent=l.more;less.textContent=l.less;counter.textContent=l.count(Math.min(count,nodes.length),nodes.length);
+  nodes.forEach((card,i)=>{
+   const x=all[i];card.setAttribute("aria-label",l.view+articleText(x,"title"));card.querySelector(".unified-meta").textContent=articleText(x,"category");card.querySelector(".unified-title").textContent=articleText(x,"title");card.querySelector(".unified-tap").textContent=l.details;
+   const img=card.querySelector("img");img.alt=img.dataset.unavailable?l.unavailable:tr(x.imageAlt||x.title);
+  });
+  if(dialog.open)renderDetail();
+ }
+ function render(){
+  nodes.forEach((a,i)=>a.hidden=i>=count);
+  more.hidden=count>=nodes.length;less.hidden=count<=max;
+  counter.textContent=labels().count(Math.min(count,nodes.length),nodes.length)
+ }
+ function setItems(items){
+  const next=orderFeed(items),nextSignature=JSON.stringify(next);
+  if(nextSignature===signature)return;
+  signature=nextSignature;all=next;nodes=[];
+  for(const [i,x] of all.entries()){
+   const card=el("button","news-unified-card");card.type="button";if(x.id)card.dataset.newsId=x.id;card.style.setProperty("--glow",glows[i%glows.length]);card.style.setProperty("--stagger",(-i*.43)+"s");
+   const img=el("img");img.loading=i<4?"eager":"lazy";img.decoding="async";styleImg(img,x);img.src=safeUrl(x.imageUrl);
+   const cap=el("span","unified-caption");cap.append(el("span","unified-meta"),el("strong","unified-title"),el("span","unified-tap"));
+   card.append(img,cap);card.onclick=()=>showDetails(x,card);nodes.push(card)
+  }
+  document.body.classList.add("bd-unified");orbit.replaceChildren(...nodes);translate();render();
+ }
+ function updateLayout(){orbit.dataset.nowLayout=modes[mode];translate()}
+ // Older page scripts also bound these same controls. Capture and stop the
+ // duplicate handlers so one click means exactly one pause or layout change.
+ pause.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();document.body.classList.toggle("now-motion-paused");translate()},true);
+ layoutButton.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();mode=(mode+1)%modes.length;updateLayout()},true);
+ more.onclick=()=>{count+=step;render()};less.onclick=()=>{count=max;render()};
+ const snapshot=JSON.parse(document.getElementById("nowPublishedSnapshot").textContent);
+ const cacheKey="becky-now-public-cache-v1";
+ const validFeed=f=>f&&Array.isArray(f.items)&&f.items.every(x=>x&&x.status==="published"&&typeof x.id==="string"&&x.title&&safeUrl(x.url)&&safeUrl(x.imageUrl));
+ function cachedFeed(){try{const f=JSON.parse(localStorage.getItem(cacheKey)||"null");return validFeed(f)&&Date.parse(f.updatedAt||"")>=Date.parse(snapshot.updatedAt||"")?f:null}catch{return null}}
+ let initialDone=false,retryTimer=null,lastChecked=0,currentFeed=cachedFeed()||snapshot;
+ function openDirect(){if(initialDone)return;const targetId=new URLSearchParams(location.search).get("noticia");const target=targetId?all.findIndex(x=>x.id===targetId):-1;if(target>=0){initialDone=true;count=Math.max(count,target+1);render();showDetails(all[target],nodes[target])}}
+ function remember(f){try{localStorage.setItem(cacheKey,JSON.stringify(f))}catch{}}
+ async function load(manual=false){
+  if(busy)return;busy=true;refresh.disabled=true;refresh.setAttribute("aria-busy","true");
+  if(manual){statusKey="loading";translate()}
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+  try{
+   const response=await fetch("/news.json?refresh="+Date.now(),{cache:"no-store",signal:controller.signal});if(!response.ok)throw Error("Feed unavailable");const feed=await response.json();if(!validFeed(feed))throw Error("Invalid feed");
+   if(Date.parse(feed.updatedAt||"")<Date.parse(currentFeed.updatedAt||""))throw Error("Older feed");
+   currentFeed=feed;lastChecked=Date.now();setItems(feed.items);remember(feed);statusKey=manual?"updated":"";
+   if(!manual)openDirect();
+  }catch(error){
+   statusKey="error";if(!manual)openDirect();console.warn("Becky Now:",error)
+  }finally{clearTimeout(timeout);busy=false;refresh.disabled=false;refresh.removeAttribute("aria-busy");translate()}
+ }
+ refresh.onclick=()=>load(true);
+ document.addEventListener("site-language-change",translate);
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("now-motion-paused");
+ updateLayout();setItems(currentFeed.items);
+ // The initial cards and controls already exist before the network request.
+ // A failed refresh never removes the last available published cards.
+ load().then(()=>{if(statusKey==="error")retryTimer=setTimeout(()=>{retryTimer=null;load()},4000)});
+ window.addEventListener("online",()=>{if(retryTimer){clearTimeout(retryTimer);retryTimer=null}load()});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastChecked>60000)load()});
+ window.addEventListener("pageshow",e=>{if(e.persisted)load()});
+})();
+</script><script id="angel-portal-integration">
 (function(){
  const top=document.getElementById('angelclub-top'),panel=document.getElementById('nowGamePanel'),frame=document.getElementById('angelGameFrame'),loader=document.querySelector('.angel-loader'),nav=document.getElementById('angelNav');
  let booted=false,ready=false,pendingRoute='jogos';
