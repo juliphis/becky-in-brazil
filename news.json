@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T00:37:01.750Z",
+  "updatedAt": "2026-12-28T03:56:10.338Z",
   "items": [
     {
       "id": "elle-zeekr-20261227",
@@ -34,6 +34,23 @@
       "source": "CIELOR",
       "category": "Parcerias",
       "publishedAt": "2026-12-27",
+      "status": "published"
+    },
+    {
+      "id": "410c760d-4ff8-4f69-852c-4690faa38923",
+      "title": "Vogue Thailand relembra Becky na retrospectiva One Day With 2026",
+      "url": "https://vogue.co.th/article/one-day-with-wrap-up-2026",
+      "imageUrl": "https://files.vogue.co.th/uploads/S__30449666.webp",
+      "imageAlt": "Vogue Thailand relembra Becky na retrospectiva One Day With 2026",
+      "imageCredit": "Vogue Thailand · imagem da publicação; crédito individual a conferir.",
+      "imagePositionX": 71,
+      "imagePositionY": 15,
+      "imageFit": "cover",
+      "imageSourceUrl": "https://vogue.co.th/article/becky-one-day-with-album",
+      "summary": "A Vogue Thailand publicou em 26 de dezembro uma retrospectiva dos 16 episódios de One Day With em 2026 e recordou Becky Armstrong como a primeira convidada do programa. Trata-se de uma retrospectiva da série de vídeos, não de uma nova entrevista individual.",
+      "source": "Vogue Thailand",
+      "category": "Editorial",
+      "publishedAt": "2026-12-26",
       "status": "published"
     },
     {
