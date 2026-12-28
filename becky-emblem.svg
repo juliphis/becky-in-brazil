@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<ellipse cx="25" cy="7" fill="none" rx="14" ry="4" stroke="#F0D04B" stroke-width="2.5" transform="rotate(-12 25 7)"></ellipse>
+<text fill="#F5EDF7" font-family="Georgia,serif" font-size="51" font-weight="bold" x="7" y="55">B</text>
+<path d="M39 22c8-4 11-10 14-16 2 8 0 14-5 19 5-1 8-4 10-8-1 11-7 17-16 20" fill="none" stroke="#B77AE8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<path d="m29 38 9 6-9 6Z" fill="#F0D04B"></path>
+</svg>
