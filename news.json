@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T04:40:55.759Z",
+  "updatedAt": "2026-12-28T14:38:22.650Z",
   "items": [
     {
       "id": "7cb8231f-bf6c-4618-bc14-2a94086481b8",
@@ -19,6 +19,24 @@
       "publishedAt": "2026-12-28",
       "status": "published",
       "portalPublishedAt": "2026-12-28T04:40:55.759Z"
+    },
+    {
+      "id": "40cec68c-7732-4696-9636-cd477575d498",
+      "title": "Belly divulga novo vídeo de Becky’s Little Kitchen",
+      "url": "https://x.com/BellyOfficialTH/status/2137541580227514588",
+      "imageUrl": "https://beckydatabase.com/assets/news/beckys-little-kitchen-20261228.jpg",
+      "imageAlt": "Belly divulga novo vídeo de Becky’s Little Kitchen",
+      "imageCredit": "Belly Official TH · frame ilustrado do vídeo oficial",
+      "imagePositionX": 50,
+      "imagePositionY": 50,
+      "imageFit": "contain",
+      "imageSourceUrl": "https://x.com/BellyOfficialTH/status/2137541580227514588",
+      "summary": "Em novo vídeo publicado pela Belly, Becky Armstrong aparece na cozinha experimentando uma bebida e comentando o sabor. A produção traz a identidade visual de Becky’s Little Kitchen, com uma versão ilustrada da artista.",
+      "source": "Belly",
+      "category": "Parcerias",
+      "publishedAt": "2026-12-28",
+      "status": "published",
+      "portalPublishedAt": "2026-12-28T14:38:22.650Z"
     },
     {
       "id": "elle-zeekr-20261227",
