@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T00:02:09.549Z",
+  "updatedAt": "2026-12-28T00:37:01.750Z",
   "items": [
     {
       "id": "elle-zeekr-20261227",
@@ -16,6 +16,23 @@
       "summary": "A ELLE Thailand acompanhou Becky Armstrong, Friend of ZEEKR, em pontos marcantes de Xangai, mostrando seu estilo ao lado dos veículos elétricos da marca.",
       "source": "ELLE Thailand",
       "category": "Moda",
+      "publishedAt": "2026-12-27",
+      "status": "published"
+    },
+    {
+      "id": "cielor-20261227",
+      "title": "Novidades da coleção Dollhouse",
+      "url": "https://x.com/CielorStore/status/2137050853131341907",
+      "imageUrl": "https://cielor.store/cdn/shop/files/dollhouse-becky-02.jpg?v=1797947354&width=600",
+      "imageAlt": "Novidades da coleção Dollhouse",
+      "imageCredit": "CIELOR, galeria oficial da campanha Dollhouse (fotógrafo não informado).",
+      "imagePositionX": 52,
+      "imagePositionY": 32,
+      "imageFit": "cover",
+      "imageSourceUrl": "",
+      "summary": "A CIELOR revelou os conjuntos especiais de fim de ano da coleção Dollhouse, incluindo um trio de acessórios e combinações de camiseta e calça. A campanha apresenta Becky com uma das peças da coleção.",
+      "source": "CIELOR",
+      "category": "Parcerias",
       "publishedAt": "2026-12-27",
       "status": "published"
     },
