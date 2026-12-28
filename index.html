@@ -2651,7 +2651,7 @@ main > section[id] { scroll-margin-top: 104px; }
 .memory-invite-art{display:grid!important;place-items:center}
 .memory-invite-art svg{display:block;width:58px;height:58px;overflow:visible}
 </style>
-<link rel="stylesheet" href="assets/becky-now-unified.css?v=1"><style id="angel-portal-integration-css">
+<link rel="stylesheet" href="assets/becky-now-unified.css?v=2"><style id="angel-portal-integration-css">
 .angel-shortcut-wrap{padding-block:14px 0}
 .angel-shortcut{border:1px solid #75518c;border-radius:14px;background:linear-gradient(130deg,#2d1b43,#161128 70%);box-shadow:0 0 18px #4e317122;color:#f8edf9;overflow:hidden;scroll-margin-top:90px}
 .angel-shortcut summary{display:flex;align-items:center;gap:12px;padding:12px 17px;cursor:pointer;list-style:none}
@@ -4499,7 +4499,7 @@ main > section[id] { scroll-margin-top: 104px; }
         const ignoredTextParents = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE"]);
 
         function translateTextNode(node, language) {
-            if (!node || !node.parentElement || ignoredTextParents.has(node.parentElement.tagName) || node.parentElement.closest("[data-uw-dynamic]")) return;
+            if (!node || !node.parentElement || ignoredTextParents.has(node.parentElement.tagName) || node.parentElement.closest("[data-uw-dynamic],[data-now-dynamic]")) return;
 
             if (!originalTextByNode.has(node)) {
                 originalTextByNode.set(node, node.nodeValue);
@@ -5229,7 +5229,7 @@ main > section[id] { scroll-margin-top: 104px; }
   },true);
 })();
 </script>
-<script src="assets/becky-now-unified.js?v=1"></script><script id="angel-portal-integration">
+<script src="assets/becky-now-unified.js?v=2"></script><script id="angel-portal-integration">
 (function(){
  const top=document.getElementById('angelclub-top'),panel=document.getElementById('nowGamePanel'),frame=document.getElementById('angelGameFrame'),loader=document.querySelector('.angel-loader'),nav=document.getElementById('angelNav');
  let booted=false,ready=false,pendingRoute='jogos';
