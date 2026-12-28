@@ -2631,7 +2631,7 @@ main > section[id] { scroll-margin-top: 104px; }
  header #menuButton{position:relative!important;z-index:5002!important;display:block!important;pointer-events:auto!important}
 }
 .memory-invite{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin:26px 0 20px;padding:22px;border:1px solid rgba(231,166,216,.42);border-radius:18px;background:radial-gradient(circle at 8% 50%,rgba(143,93,184,.25),transparent 40%),linear-gradient(120deg,#1a1230,#100d20);box-shadow:0 12px 32px rgba(0,0,0,.18)}
-.memory-invite-art{width:58px;height:58px;display:grid;place-items:center;border:1px solid rgba(231,166,216,.55);border-radius:50%;color:#e7a6d8;font-size:30px}
+.memory-invite-art{width:58px;height:58px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;align-self:center;color:#e7a6d8}
 .memory-invite-copy .section-tag{margin:0 0 7px;font-size:9px;letter-spacing:.16em;color:#e7a6d8}
 .memory-invite-copy h3{margin:0 0 6px;font:700 24px Georgia,serif;color:#fff}
 .memory-invite-copy p:last-child{margin:0;color:#d9cfe3;font-size:13px;line-height:1.5}
@@ -2639,7 +2639,7 @@ main > section[id] { scroll-margin-top: 104px; }
 .memory-invite-button:focus-visible{outline:2px solid #f2c3e9;outline-offset:3px}
 .now-experience-tabs{scroll-margin-top:90px}
 #nowGamePanel{scroll-margin-top:100px}
-@media(max-width:600px){.memory-invite{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px}.memory-invite-art{width:46px;height:46px;font-size:24px}.memory-invite-copy h3{font-size:20px}.memory-invite-copy p:last-child{font-size:12px}.memory-invite-button{grid-column:1/-1;width:100%;padding:14px}}
+@media(max-width:600px){.memory-invite{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px}.memory-invite-art{width:46px;height:46px;align-self:start;margin-top:12px}.memory-invite-copy h3{font-size:20px}.memory-invite-copy p:last-child{font-size:12px}.memory-invite-button{grid-column:1/-1;width:100%;padding:14px}}
 </style>
 
 <style id="language-memory-navigation-review">
@@ -2650,7 +2650,7 @@ main > section[id] { scroll-margin-top: 104px; }
 </style>
 <style id="memory-invite-database-mark-fix">
 .memory-invite-art{display:grid!important;place-items:center}
-.memory-invite-art svg{display:block;width:58px;height:58px;overflow:visible}
+.memory-invite-art svg{display:block;width:100%;height:100%;overflow:hidden}
 </style>
 <link rel="stylesheet" href="assets/becky-now-unified.css?v=2"><style id="angel-portal-integration-css">
 .angel-shortcut-wrap{padding-block:14px 0}
