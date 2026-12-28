@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<ellipse cx="25" cy="7" fill="none" rx="14" ry="4" stroke="#F0D04B" stroke-width="2.5" transform="rotate(-12 25 7)"></ellipse>
-<text fill="#F5EDF7" font-family="Georgia,serif" font-size="51" font-weight="bold" x="7" y="55">B</text>
-<path d="M39 22c8-4 11-10 14-16 2 8 0 14-5 19 5-1 8-4 10-8-1 11-7 17-16 20" fill="none" stroke="#B77AE8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
-<path d="m29 38 9 6-9 6Z" fill="#F0D04B"></path>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="280 65 715 715" role="img" aria-labelledby="title">
+  <title id="title">Becky Database</title>
+  <path fill="#f6a6da" d="M305 760C315 628 329 478 410 384C507 277 637 272 798 272V222a20 20 0 0 1 40 0v73c-2 50-51 66-157 90C491 429 359 494 305 760Z"/>
+  <path fill="#f6a6da" d="M863 169a20 20 0 0 1 40 0v122a20 20 0 0 1-40 0Z"/>
+  <path fill="#f6a6da" d="M928 111a20 20 0 0 1 40 0v139c-1 18-18 40-44 63 2-8 4-19 4-28Z"/>
+  <path fill="#fdf0e8" d="M305 760C333 636 403 548 505 478C621 414 763 405 851 359C920 325 951 285 967 252C955 351 928 420 855 463C764 518 655 512 540 536C431 557 344 630 305 760Z"/>
+  <path fill="#c8a5e9" d="M305 760C329 690 373 622 458 585C586 529 770 552 872 466C852 554 766 614 648 635C532 654 434 628 364 686C339 705 319 731 305 760Z"/>
 </svg>

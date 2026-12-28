@@ -77,7 +77,7 @@ function warmMemoryPhotos(){
  if(memoryPhotos.length)return;
  for(const [src] of MEMORY_DECK){const img=new Image();img.decoding="async";img.fetchPriority="low";img.src=src;memoryPhotos.push(img)}
 }
-function renderCard(b,card,open){const img=b.querySelector("img");img.src=open?card.pic[0]:"/becky-emblem.svg";img.alt=open?card.pic[1]:"";b.setAttribute("aria-label",open?card.pic[1]:"Carta fechada");b.classList.toggle("revealed",open)}
+function renderCard(b,card,open){const img=b.querySelector("img");img.src=open?card.pic[0]:"/becky-emblem.svg?v=wing1";img.alt=open?card.pic[1]:"";b.setAttribute("aria-label",open?card.pic[1]:"Carta fechada");b.classList.toggle("revealed",open)}
 async function startMemory(){
  if(memoryBusy)return;
  memoryBusy=true;resetClock("memory");memoryStarted=false;turn++;first=null;moves=0;pairs=0;locked=true;lastMemoryXp=0;memoryRun=null;memorySequence=[];beginFastPromise=null;
