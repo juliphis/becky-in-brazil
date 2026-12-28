@@ -1,5 +1,57 @@
 {
-  "updatedAt": null,
-  "items": [],
-  "schemaVersion": 1
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28T00:02:09.549Z",
+  "items": [
+    {
+      "id": "elle-zeekr-20261227",
+      "title": "Becky em Xangai com ZEEKR",
+      "url": "https://x.com/ELLEThailand/status/2137035746988949977",
+      "imageUrl": "https://i.ytimg.com/vi/bdmYqKvBXbE/maxresdefault.jpg",
+      "imageAlt": "Becky em Xangai com ZEEKR",
+      "imageCredit": "ELLE Thailand · miniatura oficial do vídeo sobre a campanha ZEEKR no YouTube.",
+      "imagePositionX": 55,
+      "imagePositionY": 40,
+      "imageFit": "cover",
+      "imageSourceUrl": "https://www.youtube.com/watch?v=bdmYqKvBXbE",
+      "summary": "A ELLE Thailand acompanhou Becky Armstrong, Friend of ZEEKR, em pontos marcantes de Xangai, mostrando seu estilo ao lado dos veículos elétricos da marca.",
+      "source": "ELLE Thailand",
+      "category": "Moda",
+      "publishedAt": "2026-12-27",
+      "status": "published"
+    },
+    {
+      "id": "5f5c96cd-9842-4cf8-9dd7-426cee037bd3",
+      "title": "Harper’s Bazaar Thailand destaca o look de Natal de Becky",
+      "url": "https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/",
+      "imageUrl": "https://harpersbazaar.co.th/wp-content/uploads/2026/12/IMG_3595-edited-768x1024.jpg",
+      "imageAlt": "Harper’s Bazaar Thailand destaca o look de Natal de Becky",
+      "imageCredit": "Galeria original Harper’s Bazaar Thailand (crédito individual não informado).",
+      "imagePositionX": 5,
+      "imagePositionY": 0,
+      "imageFit": "cover",
+      "imageSourceUrl": "https://harpersbazaar.co.th/lifestyle/entertainment/celebrity-christmas-looks-2026/",
+      "summary": "A revista reuniu looks de artistas para o Natal de 2026, incluindo Becky Armstrong, com uma seleção de moda e beleza para as celebrações de fim de ano.",
+      "source": "Harper’s Bazaar Thailand",
+      "category": "Moda",
+      "publishedAt": "2026-12-25",
+      "status": "published"
+    },
+    {
+      "id": "elle-20261224",
+      "title": "Becky entre os nomes de destaque da moda de luxo de 2026",
+      "url": "https://ellethailand.com/the-thai-faces-of-global-luxury-2026/",
+      "imageUrl": "https://cassette.sphdigital.com.sg/image/harpersbazaar/b5cab38b206069c4b2e1e009fbe4368372d125f040fbb9b6cbc8dc9671ce6380?q=85&w=660",
+      "imageAlt": "Becky entre os nomes de destaque da moda de luxo de 2026",
+      "imageCredit": "Cortesia da Miu Miu, via Harper’s Bazaar Singapore (imagem ilustrativa da retrospectiva).",
+      "imagePositionX": 50,
+      "imagePositionY": 0,
+      "imageFit": "cover",
+      "imageSourceUrl": "https://www.harpersbazaar.com.sg/celebrity/z-thai-brand-ambassadors/",
+      "summary": "A retrospectiva de moda de luxo de 2026 da ELLE Thailand destaca a trajetória de Becky, nomeada embaixadora da Tod’s e da Miu Miu durante o ano.",
+      "source": "ELLE Thailand",
+      "category": "Moda",
+      "publishedAt": "2026-12-24",
+      "status": "published"
+    }
+  ]
 }
