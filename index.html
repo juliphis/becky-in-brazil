@@ -5659,19 +5659,50 @@ document.addEventListener("site-language-change",refresh);refresh();setInterval(
 </script>
 <script id="arcade-warmup">
 (function(){
- const answers=document.getElementById('warmAnswers'),feedback=document.getElementById('warmFeedback');let answered=null;
- function message(){
-  if(answered===null)return;
-  const en=document.documentElement.lang==='en';
-  feedback.textContent=answered===1?(en?'✓ Correct! Becky played Thanya in TharnType 2. +5 practice XP (not ranked).':'✓ Acertou! A Becky interpretou Thanya em TharnType 2. +5 XP de treino (fora do ranking).'):(en?'Almost! The answer is TharnType 2.':'Quase! A resposta é TharnType 2.');
+ const title=document.getElementById('warmupTitle'),answers=document.getElementById('warmAnswers'),feedback=document.getElementById('warmFeedback'),next=document.getElementById('warmContinue');
+ if(!title||!answers||!feedback||!next)return;
+ const questions=[
+  {id:'debut',pt:'Em qual série a Becky estreou na TV?',en:"Which series marked Becky's TV debut?",a:['GAP: The Series','TharnType 2','The Loyal Pin','Girl From Nowhere'],c:1,why:['A Becky interpretou Thanya em TharnType 2.','Becky played Thanya in TharnType 2.']},
+  {id:'birthplace',pt:'Em qual cidade a Becky nasceu?',en:'Which city was Becky born in?',a:['Londres','Bangkok','Sydney','Auckland'],ae:['London','Bangkok','Sydney','Auckland'],c:1,why:['Ela nasceu em Bangkok, na Tailândia.','She was born in Bangkok, Thailand.']},
+  {id:'birthday',pt:'Em que mês a Becky faz aniversário?',en:"Which month is Becky's birthday?",a:['Novembro','Outubro','Dezembro','Janeiro'],ae:['November','October','December','January'],c:2,why:['O aniversário dela é dia 5 de dezembro.','Her birthday is December 5.']},
+  {id:'princess',pt:'Em qual série a Becky interpreta a princesa Anin?',en:'In which series does Becky play Princess Anin?',a:['The Loyal Pin','GAP: The Series','The Air','TharnType 2'],c:0,why:['Anin é a princesa de The Loyal Pin.','Anin is the princess in The Loyal Pin.']},
+  {id:'scifi',pt:'Em qual produção a Becky vive uma história de ficção científica?',en:'Which production features Becky in a science fiction story?',a:['Long Live Love!','GAP: The Series','Uranus 2324','The Loyal Pin'],c:2,why:['Uranus 2324 combina ficção científica e romance.','Uranus 2324 combines science fiction and romance.']},
+  {id:'ep',pt:'Qual é o nome do primeiro EP solo da Becky?',en:"What is Becky's debut solo EP called?",a:['Runaway','Skin','Wild','UNSPOKEN'],c:3,why:['UNSPOKEN é o EP solo de estreia.','UNSPOKEN is her debut solo EP.']},
+  {id:'tour',pt:'Em qual cidade começou a turnê UNSPOKEN?',en:'Which city hosted the opening of the UNSPOKEN tour?',a:['Paris','Manila','São Paulo','Bangkok'],c:1,why:['A primeira apresentação foi em Manila.','The first show took place in Manila.']},
+  {id:'collection',pt:'De qual marca é a coleção Dollhouse?',en:'Which brand released the Dollhouse collection?',a:['Belly','Miu Miu','CIELOR','Tod’s'],c:2,why:['Dollhouse é uma coleção da CIELOR.','Dollhouse is a CIELOR collection.']},
+  {id:'name',pt:'Qual é o nome completo da Becky?',en:"What is Becky's full name?",a:['Rebecca Patricia Armstrong','Rebecca Victoria Armstrong','Rebecca Penelope Armstrong','Rebecca Elizabeth Armstrong'],c:0,why:['O nome completo é Rebecca Patricia Armstrong.','Her full name is Rebecca Patricia Armstrong.']}
+ ];
+ const key='bd-warmup-rotation-v1',ids=questions.map(q=>q.id);
+ function shuffle(list){for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
+ function pick(){
+  let state={remaining:[],last:null};
+  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.remaining))state={remaining:[...new Set(saved.remaining)].filter(id=>ids.includes(id)),last:saved.last}}catch{}
+  if(!state.remaining.length){state.remaining=shuffle([...ids]);if(state.remaining[0]===state.last&&state.remaining.length>1)[state.remaining[0],state.remaining[1]]=[state.remaining[1],state.remaining[0]]}
+  const id=state.remaining.shift();try{localStorage.setItem(key,JSON.stringify({remaining:state.remaining,last:id}))}catch{}
+  return questions.find(q=>q.id===id);
+ }
+ const question=pick();let answered=null;
+ title.removeAttribute('data-angel-text');feedback.removeAttribute('data-angel-text');
+ function localize(){
+  const en=document.documentElement.lang==='en',options=en&&question.ae?question.ae:question.a;
+  title.textContent=en?question.en:question.pt;
+  [...answers.querySelectorAll('button[data-answer]')].forEach((button,i)=>{
+   let label=button.querySelector('span');if(!label){label=document.createElement('span');label.textContent='ABCD'[i]}
+   button.replaceChildren(label,document.createTextNode(' '+options[i]));
+  });
+  if(answered===null){feedback.textContent=en?'Choose an answer!':'Escolha uma resposta!';return}
+  feedback.textContent=answered===question.c?(en?'✓ Correct! ':'✓ Acertou! ')+question.why[en?1:0]+(en?' +5 practice XP (not ranked).':' +5 XP de treino (fora do ranking).'):(en?'Almost! The answer is ':'Quase! A resposta é ')+options[question.c]+'.';
  }
  answers.addEventListener('click',e=>{
   const button=e.target.closest('button[data-answer]');if(!button||answered!==null)return;
   answered=Number(button.dataset.answer);
-  for(const b of answers.querySelectorAll('button')){b.setAttribute('aria-disabled','true');if(Number(b.dataset.answer)===1)b.classList.add('correct');else if(b===button)b.classList.add('wrong')}
-  feedback.removeAttribute('data-angel-text');feedback.dataset.state=answered===1?'correct':'wrong';message();const next=document.getElementById("warmContinue");next.href=next.dataset.href;next.removeAttribute("aria-disabled");next.removeAttribute("tabindex");
+  for(const b of answers.querySelectorAll('button')){b.setAttribute('aria-disabled','true');if(Number(b.dataset.answer)===question.c)b.classList.add('correct');else if(b===button)b.classList.add('wrong')}
+  feedback.dataset.state=answered===question.c?'correct':'wrong';
+  localize();next.href=next.dataset.href;next.removeAttribute('aria-disabled');next.removeAttribute('tabindex');
  });
- document.addEventListener('site-language-change',message);
+ document.addEventListener('site-language-change',localize);
+ new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ localize();
 })();
 </script>
 </body>
