@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T11:35:13.722Z",
+  "updatedAt": "2026-12-29T11:35:32.259Z",
   "items": [
     {
       "id": "6d21508d-7cb5-462d-b322-0ffb46595d28",
@@ -140,6 +140,24 @@
       "category": "Moda",
       "publishedAt": "2026-12-24",
       "status": "published"
+    },
+    {
+      "id": "9abc10a7-a01b-48a5-8f51-ef0fbb744403",
+      "title": "WILD encerra o ano relembrando a era UNSPOKEN",
+      "url": "https://www.instagram.com/signedbywild/reel/Dhh67-Esdhs/",
+      "imageUrl": "https://img.youtube.com/vi/3zDrvVQIxr8/maxresdefault.jpg",
+      "imageAlt": "WILD encerra o ano relembrando a era UNSPOKEN",
+      "imageCredit": "WILD (imagem ilustrativa de Here Right Now)",
+      "imagePositionX": 50,
+      "imagePositionY": 50,
+      "imageFit": "cover",
+      "imageSourceUrl": "https://www.youtube.com/watch?v=3zDrvVQIxr8",
+      "summary": "A WILD compartilhou um vídeo de fim de ano agradecendo aos fãs que acompanharam a jornada de Rebecca Armstrong em 2026 e deixando um recado para o próximo ano.",
+      "source": "WILD",
+      "category": "Música",
+      "publishedAt": "2026-12-23",
+      "status": "published",
+      "portalPublishedAt": "2026-12-29T11:35:32.259Z"
     }
   ]
 }
