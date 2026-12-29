@@ -1,7 +1,25 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T14:50:32.958Z",
+  "updatedAt": "2026-12-29T11:35:13.722Z",
   "items": [
+    {
+      "id": "6d21508d-7cb5-462d-b322-0ffb46595d28",
+      "title": "FEED relembra 2026 com Becky Armstrong",
+      "url": "https://x.com/feed_4_future/status/2137866227276271758",
+      "imageUrl": "https://pbs.twimg.com/media/HCdEY6_b0AA6Grf.jpg",
+      "imageAlt": "FEED relembra 2026 com Becky Armstrong",
+      "imageCredit": "Tod’s (foto ilustrativa)",
+      "imagePositionX": 50,
+      "imagePositionY": 27,
+      "imageFit": "cover",
+      "imageSourceUrl": "https://www.tods.com/us-en/Brand-Ambassador-Rebecca-Patricia-Armstrong-for-Tods/",
+      "summary": "A FEED publicou uma retrospectiva em vídeo dedicada à Becky, como parte da série FEED Recap 2026. Confira a publicação original do veículo.",
+      "source": "FEED",
+      "category": "Editorial",
+      "publishedAt": "2026-12-29",
+      "status": "published",
+      "portalPublishedAt": "2026-12-29T11:35:13.722Z"
+    },
     {
       "id": "7cb8231f-bf6c-4618-bc14-2a94086481b8",
       "title": "ELLE MEN mostra os bastidores de Becky com ZEEKR na China",
