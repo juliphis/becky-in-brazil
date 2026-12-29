@@ -2933,7 +2933,41 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 #negocios .fa-belly-links{flex-direction:column;align-items:flex-start}
 }
 </style>
-</head>
+<style id="angel-portal-showcase">
+.angel-entry{display:flex;align-items:center;gap:13px;background:linear-gradient(105deg,#34203e,#201629);border:1px solid #a76fa4;border-radius:12px;padding:12px 16px;color:#fff;text-decoration:none!important}
+.angel-entry svg{width:38px;height:38px;flex:none}.angel-entry span{flex:1}.angel-entry strong{display:block;color:#efb5df;font-size:15px;letter-spacing:.06em}.angel-entry small{display:block;color:#d7c4db;font-size:13px}.angel-entry b{color:#f8d3ef;font-size:12px;letter-spacing:.08em}.angel-entry:hover{border-color:#edbde3}
+#jogos{padding-top:48px;padding-bottom:48px}.angel-section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:23px}.angel-section-header .section-description{margin-bottom:0}.angel-header-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.angel-full{background:none;border:0;padding:0;cursor:pointer;color:#ecb6e0;text-decoration:underline;font-size:14px;white-space:nowrap}
+.angel-showcase{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}.angel-feature{position:relative;overflow:hidden;min-height:360px;border:1px solid #986198;border-radius:18px;color:#fff;text-decoration:none!important;display:flex;align-items:flex-end;isolation:isolate;transition:border-color .2s,transform .2s;box-shadow:0 12px 35px #08061055}.angel-feature:hover{transform:translateY(-3px);border-color:#ffc6e9}
+.angel-quest-feature{background:#211426}.quest-photo{position:absolute;inset:0 0 0 33%;z-index:-2;background:url('https://beckydatabase.com/assets/news/ellemen-zeekr-becky-20261228.jpg') right center/cover no-repeat;opacity:.97;mask-image:linear-gradient(90deg,transparent,#000 22%)}.angel-quest-feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1b1028fa 0%,#21152bf1 28%,#27182da0 53%,#180e2100 92%),linear-gradient(0deg,#191022e8,transparent 53%)}
+.angel-feature-copy{padding:26px;max-width:70%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.angel-pill{font-size:12px;letter-spacing:.1em;font-weight:800;color:#f1c0e3;border:1px solid #d49cce88;border-radius:5px;padding:5px 9px;background:#1c102caa}.angel-feature h3{font:700 clamp(2rem,4vw,3.3rem)/.98 Georgia,serif;color:#fff;margin:0}.angel-feature h3 em{font-style:normal;color:#f3b6dc}.angel-feature p{color:#f1e2ef;line-height:1.45;margin:0;font-size:15px}.angel-play{display:inline-flex;align-items:center;gap:14px;border-radius:7px;background:#edb0d9;color:#231027;padding:10px 17px;font-weight:800;font-size:15px}.angel-feature small{font-size:12px;color:#dfc1dc}
+.angel-memory-feature{background:radial-gradient(ellipse at 50% 13%,#65467c,#251833 70%);flex-direction:column;align-items:stretch;justify-content:flex-end}.angel-memory-feature .angel-feature-copy{max-width:100%;padding:18px 24px 23px}.memory-artwork{display:flex;justify-content:center;align-items:center;height:126px;padding-top:20px;gap:0}.memory-artwork span{width:62px;height:84px;overflow:hidden;border:2px solid #da9dd6;border-radius:9px;background:#332342;box-shadow:0 7px 20px #08060bb0;transform:rotate(-11deg)}.memory-artwork span:nth-child(2){z-index:2;transform:translateY(-9px) rotate(3deg);margin:0 -8px}.memory-artwork span:last-child{transform:rotate(11deg)}.memory-artwork img,.memory-artwork svg{width:100%;height:100%;object-fit:cover}.memory-artwork svg{padding:8px}
+.angel-daily-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin:15px 0;background:#2a2033;border:1px solid #9c7c50;border-radius:10px;color:#efd5a0}.angel-daily-strip span{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.angel-daily-strip small{color:#e4d8e6;font-size:14px}.angel-daily-strip a,.angel-controls a,.angel-controls button{padding:9px 12px;border:1px solid #a379a4;border-radius:7px;color:#f2c6e8;text-decoration:none!important;background:#281b34;font-weight:700;font-size:14px}
+.angel-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.angel-controls[hidden],#angelEmbeddedMount[hidden],.angel-showcase[hidden],.angel-daily-strip[hidden]{display:none!important}.angel-controls [aria-current="page"]{background:#edb0d9;color:#231027}.angel-controls button{cursor:pointer}.angel-explore{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:18px;color:#cbbcd1;font-size:13px}.angel-explore a{color:#edb7dd;text-decoration:underline}.angel-loader{text-align:center;padding:28px}.now-experience-tabs,#nowGamePanel{display:none!important}#angelGameFrame{min-height:320px;width:100%;border:0;display:block}#angelGameFrame[hidden]{display:none!important}#angelShareStatus{font-size:13px;overflow-wrap:anywhere;color:#e7bedf}
+@media(max-width:700px){#jogos{padding:38px 0}.angel-section-header{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:18px}.angel-showcase{grid-template-columns:1fr;gap:12px}.angel-feature{min-height:290px}.angel-feature-copy{max-width:75%;padding:20px;gap:10px}.quest-photo{inset:0 0 0 20%}.angel-quest-feature:before{background:linear-gradient(90deg,#1b1028f0 0%,#23152be8 27%,#24152c8a 66%,#1b102820 100%),linear-gradient(0deg,#191022d9,transparent 60%)}.angel-feature h3{font-size:2.5rem}.angel-feature p{font-size:14px}.angel-memory-feature{min-height:215px;flex-direction:row;align-items:center;justify-content:flex-start}.memory-artwork{width:33%;height:100%;flex:none;padding:0 4px}.memory-artwork span{width:38px;height:58px}.memory-artwork span:nth-child(2){margin:0 -10px}.angel-memory-feature .angel-feature-copy{padding:16px 12px 16px 0;gap:7px}.angel-memory-feature h3{font-size:1.9rem}.angel-daily-strip{align-items:start}.angel-daily-strip span{gap:3px;flex-direction:column;align-items:flex-start}.angel-daily-strip a{white-space:nowrap}.angel-entry small{font-size:12px}.angel-explore{gap:10px}}
+</style>
+<style id="arcade-entrance-style">
+#jogos .angel-section-header{align-items:flex-end;margin-bottom:18px}#jogos .section-title{font-weight:900;letter-spacing:-.045em}#jogos .arcade-tag{color:#f3a7e5}
+.angel-showcase{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:stretch}
+.arcade-quest{border:1px solid #f3a1e1;border-radius:22px;background:radial-gradient(ellipse at 82% 10%,#4e2a77,#22152f 70%);box-shadow:0 0 25px #e775d425,0 16px 55px #0006;overflow:hidden;position:relative;color:#fff}
+.arcade-quest-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 19px;border-bottom:1px solid #bd83c544}.arcade-level{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.06em}.arcade-level svg{width:28px;height:28px}.arcade-warmup{color:#f6d38d;background:#362b35;border:1px solid #f6d38d88;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800}
+.arcade-start{position:relative;min-height:287px;isolation:isolate;display:flex;align-items:center}.arcade-photo{position:absolute;inset:0 0 0 39%;background:url('https://beckydatabase.com/assets/news/ellemen-zeekr-becky-20261228.jpg') center 34%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 37%);z-index:-2;opacity:.85}.arcade-start:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#20142dfc 0%,#241634ed 39%,#331b45a0 71%,#29153205)}.arcade-start-copy{padding:22px;max-width:82%;width:600px}.arcade-kicker{color:#f4b9e3;font-size:12px;letter-spacing:.08em;font-weight:800;margin:0 0 8px}.arcade-start h3{font:900 clamp(1.45rem,3vw,2.35rem)/1.06 system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 19px;max-width:440px}.warm-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.warm-answers button{display:flex;align-items:center;gap:7px;text-align:left;padding:9px 10px;border:1px solid #a576b0;border-radius:10px;background:#30213ce8;color:#fff;cursor:pointer;font:700 13px/1.25 system-ui,sans-serif;min-height:42px;transition:background .15s,border .15s,transform .15s}.warm-answers button>span{background:#4b365f;border-radius:5px;padding:4px 7px;font-size:12px;color:#ecc9f4}.warm-answers button:not([aria-disabled]):hover{background:#5e3578;border-color:#f7b3e7;transform:translateY(-2px)}.warm-answers button.correct{background:#194937;border-color:#9ef1ba;color:#ddffe5;box-shadow:0 0 18px #65e7a42a}.warm-answers button.wrong{background:#5a283f;border-color:#f497b5}.warm-answers button[aria-disabled]{cursor:default}.warm-feedback{font-size:13px;color:#d7c4df;min-height:34px;margin:11px 0 0;font-weight:700}.warm-feedback[data-state="correct"]{color:#aef2c2}.warm-feedback[data-state="wrong"]{color:#ffe0a5}
+.arcade-start-footer{padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(100deg,#3e2454,#2b1b3d);border-top:1px solid #ac75b35e}.arcade-start-footer b{display:block;color:#fff;font-size:15px}.arcade-start-footer small{color:#d6bfdc;font-size:12px}.arcade-play{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:12px 15px;background:linear-gradient(100deg,#f4a7de,#bda1ff);color:#1d1029!important;font:900 13px system-ui,sans-serif;border-radius:12px;text-decoration:none!important;box-shadow:0 5px 0 #734387,0 10px 25px #f4a7de24;transition:transform .15s,box-shadow .15s}.arcade-play:hover{transform:translateY(-2px)}.arcade-play:active{transform:translateY(3px);box-shadow:0 2px 0 #734387}.angel-memory-feature{border-radius:22px;border-color:#b786dc;background:radial-gradient(ellipse at 50% 20%,#694891,#241732 74%);justify-content:space-between}.angel-memory-feature .memory-artwork{height:155px;padding-top:30px}.angel-memory-feature .memory-artwork span{width:79px;height:103px;border-width:2px;box-shadow:0 5px 0 #2c163f,0 12px 24px #0008}.angel-memory-feature .angel-feature-copy{gap:11px}.angel-memory-feature h3{font:900 clamp(1.65rem,3.5vw,2.7rem)/.94 system-ui,sans-serif;letter-spacing:-.045em;max-width:100%}.angel-memory-feature h3 em{display:block}.angel-memory-feature .angel-play{background:linear-gradient(100deg,#af83ef,#d3a6ef);border-radius:11px;box-shadow:0 4px 0 #58407c;font-weight:900}.angel-daily-strip{border-color:#c8a364;background:linear-gradient(95deg,#44313d,#241933);border-radius:14px}.angel-daily-strip b{color:#ffe4a6}
+@media(max-width:700px){.angel-showcase{grid-template-columns:1fr}.arcade-quest-header{padding:11px 13px}.arcade-start{min-height:248px}.arcade-start-copy{padding:16px;max-width:100%}.arcade-photo{inset:0 0 0 30%;opacity:.63}.arcade-start:before{background:linear-gradient(90deg,#20142df6,#241634bd 74%,#331b4580)}.arcade-start h3{font-size:1.7rem;margin-bottom:13px;max-width:255px}.warm-answers button{font-size:12px;padding:7px;gap:5px}.warm-answers button>span{font-size:11px;padding:3px 5px}.arcade-start-footer{padding:13px;align-items:stretch;flex-direction:column}.arcade-play{padding:11px}.angel-memory-feature{flex-direction:row;align-items:center;justify-content:flex-start;min-height:190px}.angel-memory-feature .memory-artwork{width:35%;height:110px;padding-top:0}.angel-memory-feature .memory-artwork span{width:45px;height:62px}.angel-memory-feature .angel-feature-copy{padding:15px 11px 15px 0}.angel-memory-feature h3{font-size:1.8rem}.arcade-tag{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.warm-answers button,.arcade-play{transition:none;transform:none!important}}
+</style><style id="arcade-flow-style">
+.arcade-play[aria-disabled="true"]{opacity:.48;filter:saturate(.55);pointer-events:none;box-shadow:none;cursor:default}
+@media(max-width:700px){
+ #jogos .angel-section-header{align-items:flex-start;text-align:left}
+ #jogos .angel-header-actions{justify-content:flex-start;max-width:100%;gap:12px;flex-wrap:wrap}
+ #jogos .angel-header-actions .angel-full{white-space:normal;font-size:13px}
+ #jogos .angel-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #jogos .angel-controls a,#jogos .angel-controls button{font-size:13px;min-height:42px;display:grid;place-items:center;padding:8px 4px;text-align:center}
+ #jogos .angel-controls #angelShare{grid-column:1/-1}
+}
+</style><style id="mobile-quest-flow">
+.angel-retry{background:#edb0d9;color:#231027;border:0;border-radius:8px;font-weight:800;padding:9px 12px;cursor:pointer;margin:8px}
+.angel-retry-link{color:#f2c1e6;text-decoration:underline;display:block}
+</style></head>
 <body class="bd-unified">
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
 <svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0">
@@ -2956,7 +2990,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
                 ☰ MENU
             </button>
 <nav aria-label="Navegação principal" id="mainNav"><a href="#inicio">INÍCIO</a>
-<a href="/jogos.html" id="angelNav" data-angel-text="nav">JOGOS</a>
+<a href="#jogos" id="angelNav" data-angel-text="nav">JOGOS</a>
 <a href="#novidades">BECKY NOW</a>
 <a href="#calendar">CALENDÁRIO</a>
 <a href="#show">GUIA DO SHOW</a>
@@ -2967,7 +3001,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 <a href="#fashion">FASHION</a> <a href="#negocios">NEGÓCIOS</a>
 <a href="#canais-oficiais">CANAIS OFICIAIS</a>
 <a href="#sobre">PORTAL</a></nav>
-<a class="portal-game-link" href="/jogos.html"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#database-emblem"></use></svg><span data-angel-text="desktopNav">ANGEL CLUB · JOGOS</span></a>
+<a class="portal-game-link" href="#jogos"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#database-emblem"></use></svg><span data-angel-text="desktopNav">ANGEL CLUB · JOGOS</span></a>
 <div aria-label="Escolher idioma / Choose language" class="language-switch">
 <button aria-label="Português" aria-pressed="true" class="language-option active" data-language="pt" type="button">
 
@@ -2988,7 +3022,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 </div>
 </section>
 <main>
-<section class="container angel-shortcut-wrap" aria-label="Angel Club"><details id="angelclub-top" class="angel-shortcut"><summary><div class="angel-shortcut-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#database-emblem"></use></svg></div><span class="angel-shortcut-copy"><strong>ANGEL <span>CLUB</span></strong><small data-angel-text="barSub">Jogos para os Angels · conquiste suas Asas XP</small></span><span class="angel-shortcut-open" aria-hidden="true">+</span></summary><div class="angel-shortcut-actions"><button type="button" data-angel-route="memory"><b>01 · BECKY MEMORY</b><small data-angel-text="memorySub">Encontre os pares</small></button><button type="button" data-angel-route="quest"><b>02 · ANGEL QUEST</b><small data-angel-text="questSub">Desafie seu conhecimento</small></button><button type="button" data-angel-route="ranking" class="angel-rank-action" data-angel-text="ranking">Ver ranking dos Angels</button></div></details></section>
+<section class="container angel-shortcut-wrap" aria-label="Angel Club"><a class="angel-entry" href="#jogos"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#database-emblem"></use></svg><span><strong>ANGEL CLUB</strong><small data-angel-text="newEntry">Desafie seus conhecimentos sobre a Becky!</small></span><b data-angel-text="entryPlay">JOGAR</b></a></section>
 <!-- DESTAQUE PRINCIPAL -->
 <section class="hero" id="inicio">
 <div class="container hero-grid">
@@ -3103,6 +3137,30 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 </div>
 </section>
 <!-- COLEÇÃO ESPECIAL: AS PERSONAGENS DA BECKY -->
+<section class="section" id="jogos" aria-labelledby="angelSectionTitle">
+<div class="container angel-section">
+<div class="angel-section-header"><div><p class="section-tag arcade-tag" data-angel-text="newKicker">DESAFIO DOS ANGELS</p><h2 class="section-title" id="angelSectionTitle">ANGEL <span class="pink">CLUB.</span></h2><p class="section-description" data-angel-text="newIntro">Bora testar seus conhecimentos sobre a Becky?</p></div><div class="angel-header-actions"><button class="angel-full" id="angelShareHub" type="button" data-angel-text="shareHubLabel">Compartilhar jogos</button><a class="angel-full" id="angelFull" href="/jogos.html" data-angel-text="separate">Abrir em tela cheia</a></div></div>
+<div class="angel-showcase" id="angelShowcase">
+<article class="arcade-quest" aria-labelledby="warmupTitle">
+    <div class="arcade-quest-header">
+        <span class="arcade-level"> <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#database-emblem"></use></svg> <span data-angel-text="quizLabel">ANGEL QUEST · JOGO 01</span></span>
+        <span class="arcade-warmup" data-angel-text="warmLabel">AQUECIMENTO</span>
+    </div>
+    <div class="arcade-start"><div class="arcade-photo" role="img" aria-label="Becky Armstrong"></div><div class="arcade-start-copy">
+      <p class="arcade-kicker" data-angel-text="warmKicker">VALENDO SÓ A BRINCADEIRA...</p>
+      <h3 id="warmupTitle" data-angel-text="warmQuestion">Em qual série a Becky estreou na TV?</h3>
+      <div class="warm-answers" id="warmAnswers"><button type="button" data-answer="0"><span>A</span> GAP: The Series</button><button type="button" data-answer="1"><span>B</span> TharnType 2</button><button type="button" data-answer="2"><span>C</span> The Loyal Pin</button><button type="button" data-answer="3"><span>D</span> Girl From Nowhere</button></div>
+      <p class="warm-feedback" id="warmFeedback" role="status" data-angel-text="warmDefault">Escolha uma resposta!</p>
+    </div></div>
+    <div class="arcade-start-footer"><div><b data-angel-text="warmFull">Vamos para o desafio completo?</b><small data-angel-text="warmMeta">6 perguntas · até 130 Asas XP · ranking</small></div><a class="arcade-play" id="warmContinue" role="button" data-href="#angel-quest" aria-disabled="true" tabindex="-1"><span data-angel-text="playQuiz">CONTINUAR JOGANDO</span><span aria-hidden="true">▶</span></a></div>
+    </article>
+<a class="angel-feature angel-memory-feature" href="#becky-memory"><div class="memory-artwork" aria-hidden="true"><span><img src="https://beckydatabase.com/assets/becky-belly-blue.jpg" alt=""></span><span><svg viewBox="0 0 64 64"><use href="#database-emblem"></use></svg></span><span><img src="https://beckydatabase.com/assets/becky-cielor-glasses.jpg" alt=""></span></div><div class="angel-feature-copy"><span class="angel-pill" data-angel-text="memoryLabel">JOGO 02 · MEMÓRIA</span><h3>BECKY <em>MEMORY</em></h3><p data-angel-text="memoryTeaser">Encontre os pares de fotos da Becky.</p><span class="angel-play"><span data-angel-text="playMemory">Jogar memória</span> <span aria-hidden="true">›</span></span><small data-angel-text="memoryXP">6 pares · até 120 Asas XP</small></div></a>
+</div>
+<div class="angel-daily-strip" id="angelDaily"><span><b>+30 Asas XP</b><small data-angel-text="comboCopy">Complete os dois jogos no mesmo dia.</small></span><a href="#ranking-angels" data-angel-text="rankLink">Ver ranking</a></div>
+<div class="angel-controls" id="angelControls" hidden><a href="#jogos" data-angel-text="allGames">Todos os jogos</a><a href="#angel-quest">Angel Quest</a><a href="#becky-memory">Becky Memory</a><a href="#ranking-angels" data-angel-text="rankLink">Ver ranking</a><button type="button" id="angelShare" data-angel-text="shareGame">Compartilhar link</button></div>
+<div id="angelEmbeddedMount" hidden><p class="angel-loader" data-angel-text="loading">Carregando o Angel Club…</p><iframe id="angelGameFrame" title="Angel Club: Becky Memory e Angel Quest" hidden scrolling="no" allow="web-share; clipboard-write"></iframe></div><p id="angelShareStatus" role="status"></p>
+<div class="angel-explore"><span data-angel-text="explore">Explore também o Becky Database:</span><a href="#novidades">Becky Now</a><a href="#fashion">Fashion</a><a href="#calendar" data-angel-text="exploreCalendar">Calendário</a></div>
+</div></section>
 <section class="section news" id="novidades">
 <div class="container becky-now-editorial now-classic">
 <div class="now-heading"><div><p class="section-tag">O QUE ESTÁ ACONTECENDO?</p><h2 class="section-title">BECKY <span class="pink">NOW.</span></h2><p class="section-description">As últimas novidades da Becky. Toque em uma foto para ler a notícia e acessar a fonte original.</p></div></div>
@@ -3138,11 +3196,11 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 <section class="memory-invite" id="memoryInvite" aria-labelledby="memoryInviteTitle">
   <div class="memory-invite-art" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Becky Database"><use href="#database-emblem"></use></svg></div>
   <div class="memory-invite-copy"><p class="section-tag" data-angel-text="inviteTag">DESAFIOS PARA OS ANGELS</p><h3 id="memoryInviteTitle">ANGEL <span class="pink">CLUB.</span></h3><p data-angel-text="inviteDesc">Becky Memory e Angel Quest. Jogue, acumule Asas XP e evolua no ranking da comunidade.</p></div>
-  <button type="button" class="memory-invite-button" id="openMemoryGame">JOGAR AGORA <span aria-hidden="true">↗</span></button>
+  <button type="button" class="memory-invite-button" id="openAngelClub">JOGAR AGORA <span aria-hidden="true">↗</span></button>
 </section>
 
-<div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel" data-angel-text="nav">JOGOS</button></div>
-<div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div id="angelEmbeddedMount"><p class="angel-loader" data-angel-text="loading">Carregando o Angel Club…</p><iframe id="angelGameFrame" title="Angel Club: Becky Memory e Angel Quest" hidden></iframe><p class="angel-fallback"><a href="/jogos.html" data-angel-text="separate">Abrir Angel Club em tela cheia</a></p></div><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BECKY</p><h3>BECKY <span class="pink">MEMORY.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div>
+<button id="openMemoryGame" type="button" hidden></button><div class="now-experience-tabs" role="tablist" aria-label="Experiências Becky Now"><button class="now-experience-tab is-active" id="nowNewsTab" type="button" role="tab" aria-selected="true" aria-controls="nowNewsPanel">NOTÍCIAS</button><button class="now-experience-tab" id="nowGameTab" type="button" role="tab" aria-selected="false" aria-controls="nowGamePanel" data-angel-text="nav">JOGOS</button></div>
+<div class="now-memory-panel" id="nowGamePanel" role="tabpanel" aria-labelledby="nowGameTab" hidden><div class="memory-heading"><div><p class="section-tag">PAUSA PARA BECKY</p><h3>BECKY <span class="pink">MEMORY.</span></h3><p>Encontre os pares com fotos da Becky.</p></div><div class="memory-stats"><span>TENTATIVAS <b id="memoryMoves">0</b></span><span>PARES <b id="memoryPairs">0/6</b></span></div></div><div class="memory-board" id="memoryBoard" aria-label="Jogo da memória com fotos de Becky Armstrong"></div><div class="memory-footer"><span id="memoryMessage" aria-live="polite">Encontre os seis pares!</span><button class="now-control" id="memoryRestart" type="button">EMBARALHAR CARTAS ↻</button></div>
 <div class="memory-ranking-preview" aria-labelledby="memoryRankingTitle">
   <div class="memory-ranking-heading"><div><p class="section-tag">BECKY DATABASE · COMUNIDADE</p><h4 id="memoryRankingTitle">RANKING <span class="pink">GLOBAL.</span></h4><p>As melhores partidas da comunidade, em um só lugar.</p></div><span class="memory-ranking-status" id="memoryRankingStatus">AO VIVO</span></div>
   <div class="memory-ranking-empty" id="memoryRankingEmpty"><span aria-hidden="true">✦</span><strong>SEU NOME PODE ESTAR AQUI.</strong><p>Complete os seis pares e envie seu resultado para entrar no ranking da comunidade.</p></div>
@@ -5411,20 +5469,75 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 })();
 </script><script id="angel-portal-integration">
 (function(){
- const top=document.getElementById('angelclub-top'),panel=document.getElementById('nowGamePanel'),frame=document.getElementById('angelGameFrame'),loader=document.querySelector('.angel-loader'),nav=document.getElementById('angelNav');
- let booted=false,ready=false,pendingRoute='jogos';
- const routes=new Set(['jogos','memory','quest','ranking']);
- const gameURL=route=>'/jogos.html?embed=1'+(route==='jogos'?'':'#'+route);
- function boot(){if(panel.hidden||panel.style.display==='none')return;if(!booted){booted=true;frame.hidden=false;frame.style.height='700px';frame.src=gameURL(pendingRoute)}else if(ready)frame.contentWindow.postMessage({type:'angel-route',route:pendingRoute},location.origin)}
- function open(route){pendingRoute=routes.has(route)?route:'jogos';if(panel.hidden||panel.style.display==='none')document.getElementById('nowGameTab').click();boot();if(ready)frame.contentWindow.postMessage({type:'angel-route',route:pendingRoute},location.origin);requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}));}
- new MutationObserver(boot).observe(panel,{attributes:true,attributeFilter:['hidden','style']});
- top.querySelectorAll('[data-angel-route]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.angelRoute)));
- function goTop(e){if(e)e.preventDefault();top.open=true;top.scrollIntoView({behavior:'smooth',block:'start'});if(nav&&document.getElementById('menuButton')?.getAttribute('aria-expanded')==='true')document.getElementById('menuButton').click();}
- if(location.hash==='#angelclub-top')goTop();
- window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;const d=e.data;if(d?.type==='angel-height'&&Number.isFinite(d.height)&&d.height>=200&&d.height<10000){frame.style.height=Math.ceil(d.height)+'px';loader.hidden=true;if(!ready){ready=true;frame.contentWindow.postMessage({type:'angel-route',route:pendingRoute},location.origin)}}});
- const pt={nav:'JOGOS',desktopNav:'ANGEL CLUB · JOGOS',barSub:'Jogos para os Angels · conquiste suas Asas XP',memorySub:'Encontre os pares',questSub:'Desafie seu conhecimento',ranking:'Ver ranking dos Angels',inviteTag:'DESAFIOS PARA OS ANGELS',inviteDesc:'Becky Memory e Angel Quest. Jogue, acumule Asas XP e evolua no ranking da comunidade.',loading:'Carregando o Angel Club…',separate:'Abrir Angel Club em tela cheia'},en={nav:'GAMES',desktopNav:'ANGEL CLUB · GAMES',barSub:'Games for Angels · earn your Wings XP',memorySub:'Find the matching pairs',questSub:'Test your knowledge',ranking:'View Angels leaderboard',inviteTag:'CHALLENGES FOR ANGELS',inviteDesc:'Becky Memory and Angel Quest. Play, earn Wings XP and rise on the community leaderboard.',loading:'Loading Angel Club…',separate:'Open Angel Club in full screen'};
- function localize(){const lang=document.querySelector('.language-option[aria-pressed="true"]')?.dataset.language==='en'?en:pt;for(const el of document.querySelectorAll('[data-angel-text]')){const text=lang[el.dataset.angelText];if(text&&el.textContent!==text)el.textContent=text}}
- document.addEventListener('site-language-change',localize);document.querySelectorAll('.language-option').forEach(b=>b.addEventListener('click',()=>setTimeout(localize,100)));localize();boot();
+ const section=document.getElementById('jogos'),panel=document.getElementById('angelEmbeddedMount'),frame=document.getElementById('angelGameFrame'),loader=panel.querySelector('.angel-loader'),showcase=document.getElementById('angelShowcase'),daily=document.getElementById('angelDaily'),controls=document.getElementById('angelControls'),full=document.getElementById('angelFull');
+ const routes={'#jogos':'jogos','#angel-quest':'quest','#becky-memory':'memory','#ranking-angels':'ranking'},hashes={jogos:'#jogos',quest:'#angel-quest',memory:'#becky-memory',ranking:'#ranking-angels'};
+ let current='jogos',loaded=false,ready=false,heightSeen=false,loadTimer;const gamePage='/jogos.html';
+ function tellRoute(route){if(ready&&frame.contentWindow)frame.contentWindow.postMessage({type:'angel-route',route},location.origin)}
+ function retryTimer(){
+   clearTimeout(loadTimer);
+   if(panel.hidden||heightSeen)return;
+   loadTimer=setTimeout(()=>{
+     if(panel.hidden||heightSeen)return;
+     loader.hidden=false;frame.hidden=true;
+     loader.replaceChildren(document.createTextNode('O jogo demorou para carregar. '));
+     const retry=document.createElement('button');retry.type='button';retry.className='angel-retry';retry.textContent='Tentar novamente';retry.onclick=()=>loadFrame(current);loader.append(retry);
+     const link=document.createElement('a');link.href=full.href;link.className='angel-retry-link';link.textContent='Abrir em tela cheia';loader.append(link);
+   },12000);
+ }
+ function loadFrame(route){
+   loaded=true;ready=false;heightSeen=false;frame.hidden=false;loader.hidden=false;
+   loader.textContent='Carregando o Angel Club…';frame.style.height='460px';
+   frame.src=gamePage+'?embed=1#'+route;retryTimer();
+ }
+ document.getElementById('warmAnswers').addEventListener('click',()=>{if(!loaded)loadFrame('jogos')},{once:true});
+ function show(route){
+  if(!hashes[route])return;
+  current=route;const playing=route!=='jogos';
+  showcase.hidden=playing;daily.hidden=playing;controls.hidden=!playing;panel.hidden=!playing;
+  full.href=gamePage+(playing?'#'+route:'');
+  controls.querySelectorAll('a').forEach(a=>{if(a.hash===hashes[route])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(!playing){if(ready)frame.contentWindow.postMessage({type:'angel-route',route:'jogos'},location.origin);return;}
+  if(!loaded)loadFrame(route);else {frame.hidden=false;tellRoute(route);retryTimer();}
+ }
+ function sync(){const route=routes[location.hash];if(route)show(route);else if(ready){frame.contentWindow.postMessage({type:'angel-route',route:'jogos'},location.origin);show('jogos')}}
+ function navigate(hash){if(location.hash!==hash)location.hash=hash;else{sync();section.scrollIntoView({block:'start'})}}
+ document.getElementById('openAngelClub').addEventListener('click',()=>navigate('#jogos'));
+ window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
+ document.addEventListener('angel-navigation',sync);
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
+  const d=e.data;
+  if(d?.type==='angel-ready'){ready=true;tellRoute(current);}
+  if(d?.type==='angel-height'&&Number.isFinite(d.height)&&d.height>=200&&d.height<10000){heightSeen=true;frame.style.height=Math.ceil(d.height)+'px';loader.hidden=true;frame.hidden=false;clearTimeout(loadTimer);if(!ready){ready=true;tellRoute(current)}}
+  if(d?.type==='angel-focus-question'&&current==='quest'&&!panel.hidden&&matchMedia('(max-width:700px)').matches&&Number.isFinite(d.top)&&d.top>=0&&d.top<10000){
+    requestAnimationFrame(()=>{
+     const target=frame.getBoundingClientRect().top+d.top,header=document.querySelector('header').getBoundingClientRect().bottom+12;
+     if(d.first||target<header-8||target>innerHeight-130){document.dispatchEvent(new Event('angel-release-align'));window.scrollTo({top:Math.max(0,window.scrollY+target-header),behavior:'instant'})}
+    });
+  }
+  if(d?.type==='angel-next-visible'&&current==='quest'&&!panel.hidden&&matchMedia('(max-width:700px)').matches&&Number.isFinite(d.bottom)&&Number.isFinite(d.feedback)&&d.bottom<10000){
+    requestAnimationFrame(()=>{
+      const ft=frame.getBoundingClientRect().top,header=document.querySelector('header').getBoundingClientRect().bottom+12;
+      const needed=ft+d.bottom-(innerHeight-16),safe=ft+d.feedback-header;
+      if(needed>5&&safe>0){document.dispatchEvent(new Event('angel-release-align'));window.scrollBy({top:Math.min(needed,safe),behavior:'smooth'})}
+    });
+  }
+  if(d?.type==='angel-view'&&ready&&hashes[d.route]&&d.route!==current&&!panel.hidden){show(d.route);history.replaceState(null,'',hashes[d.route]);}
+  if(d?.type==='angel-scroll'&&Number.isFinite(d.top)&&!panel.hidden&&d.top>=0&&d.top<10000){
+    document.dispatchEvent(new Event('angel-release-align'));
+    requestAnimationFrame(()=>window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top+d.top-document.querySelector('header').getBoundingClientRect().height-18,behavior:'instant'}));
+  }
+  if(d?.type==='angel-profile'&&Number.isFinite(d.top)&&!panel.hidden){window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top+d.top-document.querySelector('header').getBoundingClientRect().height-18,behavior:'smooth'})}
+ });
+ async function shareLink(){
+  const url=location.origin+location.pathname+hashes[current];let ok=false;
+  try{if(navigator.share){await navigator.share({title:'Angel Club · Becky Database',url});return}await navigator.clipboard.writeText(url);ok=true}catch(e){if(e.name==='AbortError')return}
+  document.getElementById('angelShareStatus').textContent=ok?(document.documentElement.lang==='en'?'Link copied!':'Link copiado!'):url;
+ }
+ document.getElementById('angelShare').addEventListener('click',shareLink);document.getElementById('angelShareHub').addEventListener('click',shareLink);
+ const pt={"nav": "JOGOS", "desktopNav": "ANGEL CLUB · JOGOS", "newEntry": "Desafie seus conhecimentos sobre a Becky!", "entryPlay": "JOGAR", "newKicker": "DESAFIO DOS ANGELS", "newIntro": "Bora testar seus conhecimentos sobre a Becky?", "separate": "Abrir em tela cheia", "quizLabel": "ANGEL QUEST · JOGO 01", "questTeaser": "De séries e filmes à moda, música e curiosidades. Acerte as perguntas e descubra o quanto você conhece a Becky.", "playQuiz": "CONTINUAR JOGANDO", "quizXP": "6 perguntas · até 130 Asas XP", "memoryLabel": "JOGO 02 · MEMÓRIA", "memoryTeaser": "Encontre os pares de fotos da Becky.", "playMemory": "Jogar memória", "memoryXP": "6 pares · até 120 Asas XP", "comboCopy": "Complete os dois jogos no mesmo dia.", "rankLink": "Ver ranking", "allGames": "Todos os jogos", "shareGame": "Compartilhar link", "shareHubLabel": "Compartilhar jogos", "loading": "Carregando o Angel Club…", "explore": "Explore também o Becky Database:", "exploreCalendar": "Calendário", "inviteTag": "DESAFIOS PARA OS ANGELS", "inviteDesc": "Becky Memory e Angel Quest. Jogue, acumule Asas XP e evolua no ranking da comunidade.", "warmLabel": "AQUECIMENTO", "warmKicker": "VALENDO SÓ A BRINCADEIRA...", "warmQuestion": "Em qual série a Becky estreou na TV?", "warmDefault": "Escolha uma resposta!", "warmFull": "Vamos para o desafio completo?", "warmMeta": "6 perguntas · até 130 Asas XP · ranking"},en={"nav": "GAMES", "desktopNav": "ANGEL CLUB · GAMES", "newEntry": "Test your Becky knowledge!", "entryPlay": "PLAY", "newKicker": "ANGELS CHALLENGE", "newIntro": "Ready to test your Becky knowledge?", "separate": "Open full screen", "quizLabel": "ANGEL QUEST · GAME 01", "questTeaser": "From series and films to fashion, music and trivia. Find out how much you know about Becky.", "playQuiz": "KEEP PLAYING", "quizXP": "6 questions · up to 130 Wings XP", "memoryLabel": "GAME 02 · MEMORY", "memoryTeaser": "Find the matching Becky photos.", "playMemory": "Play memory", "memoryXP": "6 pairs · up to 120 Wings XP", "comboCopy": "Complete both games on the same day.", "rankLink": "View leaderboard", "allGames": "All games", "shareGame": "Share link", "shareHubLabel": "Share games", "loading": "Loading Angel Club…", "explore": "Explore Becky Database:", "exploreCalendar": "Calendar", "inviteTag": "CHALLENGES FOR ANGELS", "inviteDesc": "Becky Memory and Angel Quest. Play, earn Wings XP and rise on the community leaderboard.", "warmLabel": "WARM-UP", "warmKicker": "JUST FOR FUN...", "warmQuestion": "Which series marked Becky's TV debut?", "warmDefault": "Choose an answer!", "warmFull": "Ready for the full challenge?", "warmMeta": "6 questions · up to 130 Wings XP · leaderboard"};
+ function localize(){const lang=document.documentElement.lang==='en'?en:pt;for(const el of document.querySelectorAll('[data-angel-text]')){const t=lang[el.dataset.angelText];if(t&&el.textContent!==t)el.textContent=t}}
+ document.addEventListener('site-language-change',localize);document.querySelectorAll('.language-option').forEach(b=>b.addEventListener('click',()=>setTimeout(localize,100)));localize();sync();
 })();
 </script><script id="unspoken-world-script">
 (()=>{const el=document.getElementById('musica');if(!el)return;
@@ -5478,9 +5591,10 @@ document.addEventListener("site-language-change",refresh);refresh();setInterval(
     window.scrollTo({top:Math.max(0,y),behavior:'instant'});
     setActive(item);
   }
-  function itemFor(hash){return anchors.find(item=>item.link.hash===hash)}
+  function itemFor(hash){if(['#angel-quest','#becky-memory','#ranking-angels'].includes(hash))hash='#jogos';return anchors.find(item=>item.link.hash===hash)}
   let initialPending=Boolean(itemFor(location.hash)), scrollFrame=0, lockedItem=null, alignFrame=0;
   function cancelInitial(){initialPending=false;lockedItem=null}
+  document.addEventListener('angel-release-align',cancelInitial);
   function maintainAlignment(){
     measure();
     if(!lockedItem||alignFrame)return;
@@ -5493,12 +5607,12 @@ document.addEventListener("site-language-change",refresh);refresh();setInterval(
   }
   function navigate(item,write){
     cancelInitial(); setMenu(false); lockedItem=item;
-    if(write&&location.hash!==item.link.hash)history.pushState(null,'',item.link.hash);
+    if(write&&location.hash!==item.link.hash){history.pushState(null,'',item.link.hash);document.dispatchEvent(new Event('angel-navigation'));}
     requestAnimationFrame(()=>align(item));
   }
   menu.addEventListener('click',e=>{e.preventDefault();setMenu(!nav.classList.contains('bd-menu-open'))});
   document.addEventListener('click',e=>{
-    const link=e.target.closest('#mainNav a, header .logo');
+    const link=e.target.closest('#mainNav a, header .logo, .portal-game-link');
     if(link){
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       const item=itemFor(link.hash);
@@ -5522,7 +5636,7 @@ document.addEventListener("site-language-change",refresh);refresh();setInterval(
   window.addEventListener('resize',maintainAlignment,{passive:true});
   document.addEventListener('site-language-change',()=>{gameLabel();setMenu(false);measure()});
   for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,cancelInitial,{passive:true});
-  gameLabel();setMenu(false);track();
+  window.addEventListener('blur',()=>{if(document.activeElement?.id==='angelGameFrame')cancelInitial()});gameLabel();setMenu(false);track();
   if(initialPending){
     lockedItem=itemFor(location.hash);
     requestAnimationFrame(()=>{if(initialPending)align(itemFor(location.hash))});
@@ -5541,6 +5655,23 @@ document.addEventListener("site-language-change",refresh);refresh();setInterval(
  function update(){prev.disabled=track.scrollLeft<3;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-3}
  function move(direction){const card=track.firstElementChild;if(!card)return;const gap=parseFloat(getComputedStyle(track).columnGap)||0;const step=card.getBoundingClientRect().width+gap;track.scrollBy({left:direction*step,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
  prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));track.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update,{passive:true});update();
+})();
+</script>
+<script id="arcade-warmup">
+(function(){
+ const answers=document.getElementById('warmAnswers'),feedback=document.getElementById('warmFeedback');let answered=null;
+ function message(){
+  if(answered===null)return;
+  const en=document.documentElement.lang==='en';
+  feedback.textContent=answered===1?(en?'✓ Correct! Becky played Thanya in TharnType 2. +5 practice XP (not ranked).':'✓ Acertou! A Becky interpretou Thanya em TharnType 2. +5 XP de treino (fora do ranking).'):(en?'Almost! The answer is TharnType 2.':'Quase! A resposta é TharnType 2.');
+ }
+ answers.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-answer]');if(!button||answered!==null)return;
+  answered=Number(button.dataset.answer);
+  for(const b of answers.querySelectorAll('button')){b.setAttribute('aria-disabled','true');if(Number(b.dataset.answer)===1)b.classList.add('correct');else if(b===button)b.classList.add('wrong')}
+  feedback.removeAttribute('data-angel-text');feedback.dataset.state=answered===1?'correct':'wrong';message();const next=document.getElementById("warmContinue");next.href=next.dataset.href;next.removeAttribute("aria-disabled");next.removeAttribute("tabindex");
+ });
+ document.addEventListener('site-language-change',message);
 })();
 </script>
 </body>
