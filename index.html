@@ -3158,7 +3158,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 </div>
 <div class="angel-daily-strip" id="angelDaily"><span><b>+30 Asas XP</b><small data-angel-text="comboCopy">Complete os dois jogos no mesmo dia.</small></span><a href="#ranking-angels" data-angel-text="rankLink">Ver ranking</a></div>
 <div class="angel-controls" id="angelControls" hidden><a href="#jogos" data-angel-text="allGames">Todos os jogos</a><a href="#angel-quest">Angel Quest</a><a href="#becky-memory">Becky Memory</a><a href="#ranking-angels" data-angel-text="rankLink">Ver ranking</a><button type="button" id="angelShare" data-angel-text="shareGame">Compartilhar link</button></div>
-<div id="angelEmbeddedMount" hidden><p class="angel-loader" data-angel-text="loading">Carregando o Angel Club…</p><iframe id="angelGameFrame" title="Angel Club: Becky Memory e Angel Quest" hidden scrolling="no" allow="web-share; clipboard-write"></iframe></div><p id="angelShareStatus" role="status"></p>
+<div id="angelEmbeddedMount" hidden><p class="angel-loader">Carregando o Angel Club…</p><iframe id="angelGameFrame" title="Angel Club: Becky Memory e Angel Quest" hidden scrolling="no" allow="web-share; clipboard-write"></iframe></div><p id="angelShareStatus" role="status"></p>
 <div class="angel-explore"><span data-angel-text="explore">Explore também o Becky Database:</span><a href="#novidades">Becky Now</a><a href="#fashion">Fashion</a><a href="#calendar" data-angel-text="exploreCalendar">Calendário</a></div>
 </div></section>
 <section class="section news" id="novidades">
@@ -5471,44 +5471,61 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 (function(){
  const section=document.getElementById('jogos'),panel=document.getElementById('angelEmbeddedMount'),frame=document.getElementById('angelGameFrame'),loader=panel.querySelector('.angel-loader'),showcase=document.getElementById('angelShowcase'),daily=document.getElementById('angelDaily'),controls=document.getElementById('angelControls'),full=document.getElementById('angelFull');
  const routes={'#jogos':'jogos','#angel-quest':'quest','#becky-memory':'memory','#ranking-angels':'ranking'},hashes={jogos:'#jogos',quest:'#angel-quest',memory:'#becky-memory',ranking:'#ranking-angels'};
- let current='jogos',loaded=false,ready=false,heightSeen=false,loadTimer;const gamePage='/jogos.html';
- function tellRoute(route){if(ready&&frame.contentWindow)frame.contentWindow.postMessage({type:'angel-route',route},location.origin)}
+ let current='jogos',loaded=false,ready=false,acknowledged=false,loadTimer,requestId=0,session=0;
+ const gamePage='/jogos.html';
+ const lang=()=>document.documentElement.lang==='en';
+ function loading(){loader.hidden=false;loader.textContent=lang()?'Loading Angel Club…':'Carregando o Angel Club…';frame.style.visibility='hidden';frame.style.height='360px'}
+ function tellRoute(){if(ready&&frame.contentWindow)frame.contentWindow.postMessage({type:'angel-route',route:current,requestId,session:String(session),visible:!panel.hidden},location.origin)}
  function retryTimer(){
    clearTimeout(loadTimer);
-   if(panel.hidden||heightSeen)return;
+   if(panel.hidden||acknowledged)return;
+   const expected=requestId,expectedSession=session;
    loadTimer=setTimeout(()=>{
-     if(panel.hidden||heightSeen)return;
-     loader.hidden=false;frame.hidden=true;
-     loader.replaceChildren(document.createTextNode('O jogo demorou para carregar. '));
-     const retry=document.createElement('button');retry.type='button';retry.className='angel-retry';retry.textContent='Tentar novamente';retry.onclick=()=>loadFrame(current);loader.append(retry);
-     const link=document.createElement('a');link.href=full.href;link.className='angel-retry-link';link.textContent='Abrir em tela cheia';loader.append(link);
+     if(panel.hidden||acknowledged||requestId!==expected||session!==expectedSession)return;
+     loader.hidden=false;frame.style.visibility='hidden';
+     loader.replaceChildren(document.createTextNode(lang()?'The game took too long to load. ':'O jogo demorou para carregar. '));
+     const retry=document.createElement('button');retry.type='button';retry.className='angel-retry';retry.textContent=lang()?'Try again':'Tentar novamente';retry.onclick=()=>loadFrame(current);loader.append(retry);
+     const link=document.createElement('a');link.href=full.href;link.className='angel-retry-link';link.textContent=lang()?'Open full screen':'Abrir em tela cheia';loader.append(link);
    },12000);
  }
  function loadFrame(route){
-   loaded=true;ready=false;heightSeen=false;frame.hidden=false;loader.hidden=false;
-   loader.textContent='Carregando o Angel Club…';frame.style.height='460px';
-   frame.src=gamePage+'?embed=1#'+route;retryTimer();
+   if(panel.hidden||route==='jogos')return;
+   loaded=true;ready=false;acknowledged=false;session++;requestId++;frame.hidden=false;loading();
+   frame.src=gamePage+'?embed=1&bridge=2&session='+session+'#'+route;retryTimer();
  }
- document.getElementById('warmAnswers').addEventListener('click',()=>{if(!loaded)loadFrame('jogos')},{once:true});
  function show(route){
   if(!hashes[route])return;
+  const changed=current!==route||panel.hidden!==(route==='jogos');
   current=route;const playing=route!=='jogos';
   showcase.hidden=playing;daily.hidden=playing;controls.hidden=!playing;panel.hidden=!playing;
   full.href=gamePage+(playing?'#'+route:'');
   controls.querySelectorAll('a').forEach(a=>{if(a.hash===hashes[route])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(!playing){if(ready)frame.contentWindow.postMessage({type:'angel-route',route:'jogos'},location.origin);return;}
-  if(!loaded)loadFrame(route);else {frame.hidden=false;tellRoute(route);retryTimer();}
+  if(!playing){clearTimeout(loadTimer);if(loaded&&changed){requestId++;acknowledged=false;tellRoute()}return;}
+  if(!loaded){loadFrame(route);return;}
+  frame.hidden=false;
+  if(changed){requestId++;acknowledged=false;loading();tellRoute();retryTimer();}
  }
- function sync(){const route=routes[location.hash];if(route)show(route);else if(ready){frame.contentWindow.postMessage({type:'angel-route',route:'jogos'},location.origin);show('jogos')}}
+ function sync(){const route=routes[location.hash];if(route)show(route);else if(loaded)show('jogos')}
  function navigate(hash){if(location.hash!==hash)location.hash=hash;else{sync();section.scrollIntoView({block:'start'})}}
  document.getElementById('openAngelClub').addEventListener('click',()=>navigate('#jogos'));
  window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
  document.addEventListener('angel-navigation',sync);
  window.addEventListener('message',e=>{
   if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
-  const d=e.data;
-  if(d?.type==='angel-ready'){ready=true;tellRoute(current);}
-  if(d?.type==='angel-height'&&Number.isFinite(d.height)&&d.height>=200&&d.height<10000){heightSeen=true;frame.style.height=Math.ceil(d.height)+'px';loader.hidden=true;frame.hidden=false;clearTimeout(loadTimer);if(!ready){ready=true;tellRoute(current)}}
+  const d=e.data;if(!d||d.session!==String(session))return;
+  if(d.type==='angel-ready'){ready=true;tellRoute();return;}
+  if(d.type==='angel-rendered'&&d.requestId===requestId&&d.route===current&&!panel.hidden&&['gate','question','result','memory','ranking','error'].includes(d.kind)&&Number.isFinite(d.height)&&d.height>=100&&d.height<15000){
+   acknowledged=true;frame.style.height=Math.ceil(d.height)+'px';loader.hidden=true;frame.style.visibility='visible';clearTimeout(loadTimer);return;
+  }
+  if(d.type==='angel-pending'&&d.requestId===requestId&&d.route===current&&!panel.hidden){
+   if(acknowledged){acknowledged=false;loader.hidden=false;loader.textContent=lang()?'Loading Angel Club…':'Carregando o Angel Club…';
+    if(Number.isFinite(d.height)&&d.height>=100&&d.height<15000)frame.style.height=Math.ceil(d.height)+'px';
+    retryTimer();}
+   return;
+  }
+  if(d.type==='angel-height'&&acknowledged&&d.requestId===requestId&&d.route===current&&!panel.hidden&&Number.isFinite(d.height)&&d.height>=100&&d.height<15000){frame.style.height=Math.ceil(d.height)+'px';return;}
+  if(d.type==='angel-view'&&ready&&d.requestId===requestId&&hashes[d.route]&&d.route!==current&&!panel.hidden){show(d.route);history.replaceState(null,'',hashes[d.route]);return;}
+  if(!acknowledged||panel.hidden||d.route!==current)return;
   if(d?.type==='angel-focus-question'&&current==='quest'&&!panel.hidden&&matchMedia('(max-width:700px)').matches&&Number.isFinite(d.top)&&d.top>=0&&d.top<10000){
     requestAnimationFrame(()=>{
      const target=frame.getBoundingClientRect().top+d.top,header=document.querySelector('header').getBoundingClientRect().bottom+12;
@@ -5522,7 +5539,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
       if(needed>5&&safe>0){document.dispatchEvent(new Event('angel-release-align'));window.scrollBy({top:Math.min(needed,safe),behavior:'smooth'})}
     });
   }
-  if(d?.type==='angel-view'&&ready&&hashes[d.route]&&d.route!==current&&!panel.hidden){show(d.route);history.replaceState(null,'',hashes[d.route]);}
+
   if(d?.type==='angel-scroll'&&Number.isFinite(d.top)&&!panel.hidden&&d.top>=0&&d.top<10000){
     document.dispatchEvent(new Event('angel-release-align'));
     requestAnimationFrame(()=>window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top+d.top-document.querySelector('header').getBoundingClientRect().height-18,behavior:'instant'}));
