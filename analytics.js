@@ -1,3 +1,4 @@
+// Os jogos incorporados ao portal não geram uma segunda visita.
 /* Consentimento de métricas do Becky Database. Nenhum dado do ranking é enviado. */
 (function () {
   'use strict';
