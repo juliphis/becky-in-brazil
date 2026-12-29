@@ -14,7 +14,7 @@
   const write = (key, value) => { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (_) {} };
   if (mode === 'teste') write(testKey, '1');
   if (mode === 'normal') write(testKey, null);
-  isTest = mode === 'teste' || (mode !== 'normal' && read(testKey) === '1');
+  isTest = mode === 'teste' || (mode !== 'normal' && (window.BDGameTest === true || read(testKey) === '1'));
   if (mode === 'teste' || mode === 'normal') {
     params.delete('modo');
     history.replaceState(history.state, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
@@ -32,7 +32,7 @@
     document.head.appendChild(script);
   }
   // Mantém o contador Cloudflare existente no portal, excluindo todo modo teste.
-  if (official && !isTest && !/\/jogos(?:\.html)?\/?$/.test(location.pathname)) {
+  if (official && !isTest && !/\/(?:jogos(?:-daily-live)?|angel-rush-live)(?:\.html)?\/?$/.test(location.pathname)) {
     appendScript('https://static.cloudflareinsights.com/beacon.min.js', {type:'module','data-cf-beacon':'{"token":"7b1ccd78c5ca466eb22f2a74d57efda5"}'});
   }
   function start() {
