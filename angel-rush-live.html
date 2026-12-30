@@ -27,7 +27,19 @@
 @media(max-width:350px){#intro{gap:6px;padding:8px}#intro .logo{font-size:29px}#intro .instructions b{padding:4px 5px;font-size:10px}#intro p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.stage-notice{transition:none}}
 </style>
-<script>(function(){let mode=false;try{const v=new URLSearchParams(location.search).get('modo');if(v==='teste')localStorage.setItem('bd-analytics-test','1');if(v==='normal')localStorage.removeItem('bd-analytics-test');mode=v==='teste'||(v!=='normal'&&localStorage.getItem('bd-analytics-test')==='1')}catch{mode=new URLSearchParams(location.search).get('modo')==='teste'}window.BDGameTest=mode;document.write('<script src="/angel-club-rush-'+(mode?'test':'live')+'.js"><\/script>')})()</script><script src="/analytics.js?v=2"></script><script src="/rush-engine.js?v=1"></script><style>#rushNick{padding:10px;background:#21172f;border:1px solid #a078af;border-radius:9px}#rushNick[hidden],#rushNext[hidden]{display:none!important}#rushNick input{width:100%;margin:6px 0;padding:8px;background:#190e28;color:white;border:1px solid #a078af;border-radius:5px;font:inherit}#rushNext{display:block;text-align:center;padding:10px;border:1px solid #b48abe;border-radius:9px;color:#efc5e8;font-weight:700;text-decoration:none}</style><style>.track .stage-notice{left:50%;top:50%;transform:translate(-50%,-50%) scale(.97);width:max-content;max-width:min(88%,340px);padding:9px 18px 10px;gap:2px;border:1px solid #f6c8e8;border-radius:14px;background:linear-gradient(125deg,#352047c9,#1d1232d9);box-shadow:0 0 23px #e5b5f466,0 1px 12px #140e2c66;text-shadow:0 2px 5px #150e26;transition:opacity .12s,transform .12s;z-index:3;pointer-events:none}.track .stage-notice.show{transform:translate(-50%,-50%) scale(1)}.track .stage-notice small{font-size:11px;letter-spacing:.16em;color:#ffdf92}.track .stage-notice strong{font-size:clamp(21px,6vw,29px);line-height:1.12;color:#fff0fa}.track .stage-notice b{font-size:11px;line-height:1.2;color:#ffd2f0}.track.stage-glow{border-color:#ffd5ee;box-shadow:0 0 24px #f5bade99;transition:border-color .12s,box-shadow .12s}@media(prefers-reduced-motion:reduce){.track .stage-notice,.track .stage-notice.show{transition:none;transform:translate(-50%,-50%)}.track.stage-glow{transition:none;box-shadow:none}}</style></head>
+<script>(function(){let mode=false;try{const v=new URLSearchParams(location.search).get('modo');if(v==='teste')localStorage.setItem('bd-analytics-test','1');if(v==='normal')localStorage.removeItem('bd-analytics-test');mode=v==='teste'||(v!=='normal'&&localStorage.getItem('bd-analytics-test')==='1')}catch{mode=new URLSearchParams(location.search).get('modo')==='teste'}window.BDGameTest=mode;document.write('<script src="/angel-club-rush-'+(mode?'test':'live')+'.js"><\/script>')})()</script><script src="/analytics.js?v=2"></script><script src="/rush-engine.js?v=1"></script><style>#rushNick{padding:10px;background:#21172f;border:1px solid #a078af;border-radius:9px}#rushNick[hidden],#rushNext[hidden]{display:none!important}#rushNick input{width:100%;margin:6px 0;padding:8px;background:#190e28;color:white;border:1px solid #a078af;border-radius:5px;font:inherit}#rushNext{display:block;text-align:center;padding:10px;border:1px solid #b48abe;border-radius:9px;color:#efc5e8;font-weight:700;text-decoration:none}</style><style>.track .stage-notice{left:50%;top:50%;transform:translate(-50%,-50%) scale(.97);width:max-content;max-width:min(88%,340px);padding:9px 18px 10px;gap:2px;border:1px solid #f6c8e8;border-radius:14px;background:linear-gradient(125deg,#352047c9,#1d1232d9);box-shadow:0 0 23px #e5b5f466,0 1px 12px #140e2c66;text-shadow:0 2px 5px #150e26;transition:opacity .12s,transform .12s;z-index:3;pointer-events:none}.track .stage-notice.show{transform:translate(-50%,-50%) scale(1)}.track .stage-notice small{font-size:11px;letter-spacing:.16em;color:#ffdf92}.track .stage-notice strong{font-size:clamp(21px,6vw,29px);line-height:1.12;color:#fff0fa}.track .stage-notice b{font-size:11px;line-height:1.2;color:#ffd2f0}.track.stage-glow{border-color:#ffd5ee;box-shadow:0 0 24px #f5bade99;transition:border-color .12s,box-shadow .12s}@media(prefers-reduced-motion:reduce){.track .stage-notice,.track .stage-notice.show{transition:none;transform:translate(-50%,-50%)}.track.stage-glow{transition:none;box-shadow:none}}</style><style id="rush-embedded-fit">@media(max-width:700px){
+ html.rush-embedded body.rush-fit main{height:100dvh;min-height:0;display:flex;flex-direction:column;gap:6px;padding:7px 10px max(5px,env(safe-area-inset-bottom));box-sizing:border-box}
+ html.rush-embedded body.rush-fit main>*{flex:none}
+ html.rush-embedded body.rush-fit .top{gap:5px}
+ html.rush-embedded body.rush-fit .hud{gap:5px}
+ html.rush-embedded body.rush-fit .stat{padding:5px 7px}
+ html.rush-embedded body.rush-fit .phase{padding:2px 3px 0}
+ html.rush-embedded body.rush-fit #track{flex:1 1 0;min-height:0}
+ html.rush-embedded body.rush-fit #game{width:100%;height:100%;min-height:0}
+ html.rush-embedded body.rush-fit .controls{gap:6px}
+ html.rush-embedded body.rush-fit .controls button{min-height:46px}
+ html.rush-embedded body.rush-fit #note{display:none}
+}</style></head>
 <body>
 <main><form id="rushNick" hidden><label for="rushNickname">Seu apelido para o desafio diário</label><input id="rushNickname" required minlength="2" maxlength="20" autocomplete="nickname"><button class="lang" type="submit">Salvar apelido</button><small id="rushNickError"></small></form>
 <header class="top"><div>BECKY DATABASE <span> / ANGEL CLUB</span></div><div class="top-actions"><button class="lang" id="sound" aria-label="Silenciar efeitos" aria-pressed="true">🔊</button><button class="lang" id="lang">EN</button></div></header>
@@ -61,6 +73,7 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), ctx=canvas.getContext('2d');
+const rushEmbedded=window.parent!==window&&new URLSearchParams(location.search).get('embed')==='1';if(rushEmbedded)document.documentElement.classList.add('rush-embedded');function notifyRushPlaying(on){if(!rushEmbedded)return;document.body.classList.toggle('rush-fit',on);parent.postMessage({type:on?'rush-started':'rush-ended'},location.origin)}
 const phases=[{name:'Here Right Now',top:'#1c103a',mid:'#2c174c',bottom:'#150d29',border:'#c68cff',glow:'#a66eff'},{name:'Skin',top:'#32172b',mid:'#512642',bottom:'#261126',border:'#f7a4ca',glow:'#e86caa'},{name:'Stuck in Between',top:'#14313b',mid:'#244253',bottom:'#10232b',border:'#8ad8da',glow:'#57c3dc'},{name:'Unsaid',top:'#1a2552',mid:'#25385b',bottom:'#11192e',border:'#a8b9ff',glow:'#8999f6'},{name:'Tonight',top:'#33223b',mid:'#4a3047',bottom:'#27172c',border:'#ffdf92',glow:'#ecc178'},{name:'Encore',top:'#311542',mid:'#4b265d',bottom:'#140c28',border:'#f1b0f4',glow:'#cf85ff'}];
 const phaseIndex=sec=>Math.min(5,Math.floor(sec/18));
 const W=420,H=580,PLAYER_Y=H-95, laneX=l=>W*(.18+.32*l), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -101,13 +114,13 @@ async function start(){
  const label=btn.textContent;btn.textContent=lang==='pt'?'Preparando…':'Preparing…';
  try{const run=await club.rushStart();if(run.engine!==1||run.maxTicks!==RushEngine.MAX_TICKS)throw Error('Versão de corrida incompatível');
   engine=RushEngine.create(run.seed);runId=run.run;events=[];rankPayload=null;rankPromise=null;rankError=false;firePending=false;accumulator=0;visualShots=[];dailyResult=null;
-  $('rushNext').hidden=true;$('rushRetry').hidden=true;state='countdown';elapsed=0;countdown=2.5;score=0;lives=3;pace=1;lane=1;px=laneX(1);combo=0;peak=0;wings=0;shieldTime=0;invuln=0;objects=[];particles=[];hearts=[];shots=[];impacts=[];charge=false;rows=0;record=false;hitFlash=0;stageTime=0;updateStage();show(null);updateHud();flash(t().ready,2.4);canvas.focus({preventScroll:true})
+  $('rushNext').hidden=true;$('rushRetry').hidden=true;state='countdown';elapsed=0;countdown=2.5;score=0;lives=3;pace=1;lane=1;px=laneX(1);combo=0;peak=0;wings=0;shieldTime=0;invuln=0;objects=[];particles=[];hearts=[];shots=[];impacts=[];charge=false;rows=0;record=false;hitFlash=0;stageTime=0;updateStage();show(null);updateHud();flash(t().ready,2.4);notifyRushPlaying(true);canvas.focus({preventScroll:true})
  }catch(e){$('rushNickError').textContent=e.message; $('rushNick').hidden=false;flash(e.message,3);btn.title=e.message;}
  finally{btn.disabled=false;btn.textContent=label;starting=false}
 }
 function move(n){if(state==='running'||state==='countdown'){enableAudio();lane=clamp(n,0,2)}}
 function pause(){if(state!=='running'&&state!=='countdown')return;state='paused';accumulator=0;updateStage();updatePower();updateShield();show('pauseLayer');$('toast').classList.remove('show')}
-function resume(){if(state!=='paused')return;enableAudio();state=countdown>0?'countdown':'running';updateStage();updatePower();updateShield();last=0;show(null);canvas.focus({preventScroll:true})}
+function resume(){if(state!=='paused')return;enableAudio();state=countdown>0?'countdown':'running';updateStage();updatePower();updateShield();last=0;show(null);notifyRushPlaying(true);canvas.focus({preventScroll:true})}
 function finishDisplay(){
  $('finalScore').textContent=score;$('endDetail').textContent=t().endDetail(Math.floor(elapsed),wings,peak);$('bestEnd').textContent=(record?t().newBest+' · ':'')+t().best+': '+best;
  $('xpEstimate').textContent=dailyResult?(lang==='pt'?'Melhor de hoje: ':'Today’s best: ')+dailyResult.dailyBest+' / 120 XP · +'+dailyResult.gameDelta+' XP'+(dailyResult.newBonus?(lang==='pt'?' +30 bônus':' +30 bonus'):'')+(elapsed>300?(lang==='pt'?' · Ranking: primeiros 5 min':' · Ranking: first 5 min'):''):rankError?(lang==='pt'?'Falha ao registrar XP. Tente novamente.':'Could not save XP. Retry.'):(lang==='pt'?'Validando corrida…':'Validating race…');
@@ -123,7 +136,7 @@ function submitRank(){
  return rankPromise
 }
 function finish(){
- state='end';updateStage();updatePower();updateShield();fx('end');record=score>best;if(record){best=score;try{localStorage.setItem(key,String(best))}catch{}}
+ state='end';notifyRushPlaying(false);updateStage();updatePower();updateShield();fx('end');record=score>best;if(record){best=score;try{localStorage.setItem(key,String(best))}catch{}}
  freezeRank();finishDisplay();show('end');$('toast').classList.remove('show');
  if(dailyResult)updateRushNext();else void submitRank();
 }

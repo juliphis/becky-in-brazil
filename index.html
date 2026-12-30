@@ -3024,7 +3024,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 #jogos:not([data-playing]) .angel-section-header .section-description{font-size:14px;line-height:1.35}
 #jogos:not([data-playing]) .angel-header-actions{gap:12px}
 #jogos:not([data-playing]) #angelFull{display:none}
-#jogos:not([data-playing]) .angel-hub-ranking{color:#ffe0a1;font-weight:800}
+#jogos:not([data-playing]) .angel-hub-ranking{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid #e8bc81;border-radius:999px;background:linear-gradient(125deg,#52364a,#35263f);color:#ffe3a8;font-size:12px;font-weight:850;line-height:1.2;text-decoration:none;box-shadow:0 2px 9px #f6c17a26}#jogos:not([data-playing]) .angel-hub-ranking::before{content:"♕";color:#ffe6af;font-size:14px;line-height:1}#jogos:not([data-playing]) .angel-hub-ranking:hover{border-color:#f9c5e6;color:#fff0ba}#jogos:not([data-playing]) .angel-hub-ranking:focus-visible{outline:3px solid #f4b5df;outline-offset:2px}
 #jogos:not([data-playing]) .angel-daily-compact{padding:11px 12px;margin-bottom:12px;gap:8px 10px;border-color:#986a9c;background:linear-gradient(125deg,#35213e,#271a31)}
 #jogos:not([data-playing]) .angel-daily-compact strong{font-size:14px;line-height:1.25}
 #jogos:not([data-playing]) .daily-title-playing,#jogos[data-playing] .daily-title-hub{display:none!important}
@@ -3082,7 +3082,29 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 }
 @media(max-width:360px){#jogos #angelShowcase>a{grid-template-columns:minmax(0,1fr) 102px}#jogos #angelShowcase .tile-action{gap:4px}#jogos #angelShowcase h3{font-size:21px}#jogos #angelShowcase p{font-size:12px}#jogos #angelShowcase .angel-pill{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#jogos #angelShowcase>a{transition:none;transform:none!important}}
-</style><script>(function(){let mode=false;try{const v=new URLSearchParams(location.search).get('modo');if(v==='teste')localStorage.setItem('bd-analytics-test','1');if(v==='normal')localStorage.removeItem('bd-analytics-test');mode=v==='teste'||(v!=='normal'&&localStorage.getItem('bd-analytics-test')==='1')}catch{mode=new URLSearchParams(location.search).get('modo')==='teste'}window.BDGameTest=mode;document.write('<script src="/angel-club-rush-'+(mode?'test':'live')+'.js"><\/script>')})()</script><script src="/analytics.js?v=2"></script></head>
+</style><style id="angel-desktop-art-balance">
+/* Only the desktop hub: mobile tiles and the active game panels remain unchanged. */
+@media(min-width:861px){
+ .angel-shortcut-wrap{max-width:1060px;margin-inline:auto}
+ .angel-home-game{grid-template-rows:clamp(102px,10vw,136px) auto 5px}
+ .angel-home-game .home-memory span{flex:0 1 clamp(46px,4.6vw,64px);height:clamp(61px,6vw,83px);border-radius:7px}
+ .angel-home-game .home-memory span:nth-child(2){margin:0 -7px;transform:translateY(-4px)}
+ .angel-home-game .home-quest b{font-size:32px;left:12px;bottom:10px}
+ #jogos:not([data-playing]) .angel-section{max-width:1060px;margin-inline:auto}
+ #jogos:not([data-playing]) #angelShowcase{gap:14px}
+ #jogos:not([data-playing]) #angelShowcase>a{grid-template-rows:clamp(156px,15vw,190px) auto}
+ #jogos:not([data-playing]) #angelShowcase h3{width:auto;max-width:100%;font-size:clamp(22px,2.25vw,30px);white-space:nowrap}
+ #jogos:not([data-playing]) #angelShowcase .angel-memory-feature h3 em{display:inline}
+ #jogos:not([data-playing]) #angelShowcase .rush-mini{background:radial-gradient(ellipse at center,#422b67,#211631 82%)}
+ #jogos:not([data-playing]) #angelShowcase .rush-mini svg{width:100%;height:100%;inset:0}
+ #jogos:not([data-playing]) #angelShowcase .memory-artwork{padding:14px 9px}
+ #jogos:not([data-playing]) #angelShowcase .memory-artwork span{width:clamp(64px,7.2vw,93px);height:clamp(87px,9.4vw,123px);border-radius:11px}
+ #jogos:not([data-playing]) #angelShowcase .memory-artwork span:nth-child(2){margin:0 -10px;transform:translateY(-7px) rotate(3deg)}
+ #jogos:not([data-playing]) #angelShowcase .quest-cover-mark{width:56px;height:56px;font-size:42px;bottom:36px;left:18px}
+ #jogos:not([data-playing]) #angelShowcase .quest-cover-choices{bottom:16px;left:16px;gap:5px}
+ #jogos:not([data-playing]) #angelShowcase .quest-cover-choices i{width:24px;height:24px;font-size:12px}
+}
+</style><style id="rush-mobile-fit">@media(max-width:700px){#angelRushMount[data-rush-playing] #angelRushFrame{height:calc(100dvh - var(--portal-header-height,70px) - 12px);min-height:390px}}</style><script>(function(){let mode=false;try{const v=new URLSearchParams(location.search).get('modo');if(v==='teste')localStorage.setItem('bd-analytics-test','1');if(v==='normal')localStorage.removeItem('bd-analytics-test');mode=v==='teste'||(v!=='normal'&&localStorage.getItem('bd-analytics-test')==='1')}catch{mode=new URLSearchParams(location.search).get('modo')==='teste'}window.BDGameTest=mode;document.write('<script src="/angel-club-rush-'+(mode?'test':'live')+'.js"><\/script>')})()</script><script src="/analytics.js?v=2"></script></head>
 <body class="bd-unified">
 <!-- Símbolo oficial do portal: reutilizado em todos os pontos para manter o desenho idêntico. -->
 <svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0">
@@ -5591,7 +5613,14 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
  }
  let profilePending=true;window.addEventListener('angelclubchange',()=>{dailyUI();if(!gate.hidden&&club.current())sync()});window.addEventListener('focus',()=>{void club.refresh(false).catch(()=>{})});setInterval(()=>{void club.refresh(false).catch(()=>{})},60000);void club.refresh(false).catch(e=>{document.getElementById('dailyNameError').textContent=e.message}).finally(()=>{profilePending=false;const b=gate.querySelector('button[type=submit]');if(b)b.disabled=false;if(!gate.hidden&&club.current())sync()});
  document.getElementById('dailyNameForm').addEventListener('submit',async e=>{e.preventDefault();if(profilePending)return;try{await club.select(document.getElementById('dailyName').value);gate.hidden=true;sync();dailyUI();if(window.BDGameTest)document.querySelector(".rush-play-note").textContent=document.documentElement.lang==="en"?"Local test mode · outside the official leaderboard":"Modo teste local · fora do ranking oficial"}catch(err){document.getElementById('dailyNameError').textContent=err.message}});
- window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===rushFrame.contentWindow&&e.data?.type==='daily-next'&&hashes[e.data.route])navigate(hashes[e.data.route])});
+ window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==rushFrame.contentWindow||current!=='rush'||rushMount.hidden)return;
+ if(e.data?.type==='daily-next'&&hashes[e.data.route])navigate(hashes[e.data.route]);
+ if(e.data?.type==='rush-started'){
+   rushMount.setAttribute('data-rush-playing','');if(matchMedia('(max-width:700px)').matches){document.dispatchEvent(new Event('angel-release-align'));requestAnimationFrame(()=>{if(current!=='rush'||rushMount.hidden)return;const header=document.querySelector('header').getBoundingClientRect().bottom;window.scrollTo({top:Math.max(0,window.scrollY+rushFrame.getBoundingClientRect().top-header-5),behavior:'instant'})})}
+ }
+ if(e.data?.type==='rush-ended')rushMount.removeAttribute('data-rush-playing');
+});
  
  const fullGame=document.getElementById('angelFullGame');
  function updateFull(){fullGame.href=full.href}
@@ -5613,12 +5642,12 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
  function loadFrame(route){
    if(panel.hidden||route==='jogos')return;
    loaded=true;ready=false;acknowledged=false;session++;requestId++;frame.hidden=false;loading();
-   frame.src=gamePage+'?embed=1&bridge=2&lang='+(lang()?'en':'pt')+'&session='+session+(window.BDGameTest?'&modo=teste':'')+'#'+route;retryTimer();
+   frame.src=gamePage+'?v=memory-cover-2&embed=1&bridge=2&lang='+(lang()?'en':'pt')+'&session='+session+(window.BDGameTest?'&modo=teste':'')+'#'+route;retryTimer();
  }
  function show(route){
   if(!hashes[route])return;
   if(['rush','memory','quest'].includes(route)&&!club.current()){
-   section.setAttribute('data-playing',route);showcase.hidden=true;daily.hidden=false;controls.hidden=false;gate.hidden=false;const submit=gate.querySelector('button[type=submit]');if(submit)submit.disabled=profilePending;panel.hidden=true;rushMount.hidden=true;full.href=route==='rush'?rushPage+'?lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':''):gamePage+'?lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':'')+'#'+route;updateFull();
+   section.setAttribute('data-playing',route);showcase.hidden=true;daily.hidden=false;controls.hidden=false;gate.hidden=false;const submit=gate.querySelector('button[type=submit]');if(submit)submit.disabled=profilePending;panel.hidden=true;rushMount.hidden=true;full.href=route==='rush'?rushPage+'?lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':''):gamePage+'?v=memory-cover-2&lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':'')+'#'+route;updateFull();
    controls.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===hashes[route])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});alignControls();dailyUI();return;
   }
   gate.hidden=true;dailyUI();
@@ -5627,14 +5656,14 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
    if(entering){if(loaded){current='jogos';panel.hidden=true;requestId++;acknowledged=false;tellRoute()}clearTimeout(loadTimer)}
    current='rush';section.setAttribute('data-playing','rush');showcase.hidden=true;daily.hidden=false;controls.hidden=false;panel.hidden=true;rushMount.hidden=false;full.hidden=false;full.href=rushPage+'?lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':'');updateFull();
    controls.querySelectorAll('a').forEach(a=>{if(a.hash===hashes.rush)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-   if(entering){rushFrame.src=full.href;alignControls()}
+   if(entering){rushMount.removeAttribute('data-rush-playing');rushFrame.src=full.href+'&embed=1&v=mobile-fit-1';alignControls()}
    return;
   }
-  if(current==='rush'){rushFrame.contentWindow?.postMessage({type:'rush-pause'},location.origin);rushFrame.removeAttribute('src');rushMount.hidden=true}
+  if(current==='rush'){rushFrame.contentWindow?.postMessage({type:'rush-pause'},location.origin);rushFrame.removeAttribute('src');rushMount.removeAttribute('data-rush-playing');rushMount.hidden=true}
   const changed=current!==route||panel.hidden!==(route==='jogos');
   current=route;const playing=route!=='jogos';if(playing)section.setAttribute('data-playing',route);else section.removeAttribute('data-playing');
   showcase.hidden=playing;daily.hidden=false;controls.hidden=!playing;panel.hidden=!playing;
-  full.hidden=false;full.href=gamePage+'?lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':'')+(playing?'#'+route:'');updateFull();if(playing&&changed)alignControls();
+  full.hidden=false;full.href=gamePage+'?v=memory-cover-2&lang='+(lang()?'en':'pt')+(window.BDGameTest?'&modo=teste':'')+(playing?'#'+route:'');updateFull();if(playing&&changed)alignControls();
   controls.querySelectorAll('a').forEach(a=>{if(a.hash===hashes[route])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(!playing){clearTimeout(loadTimer);if(loaded&&changed){requestId++;acknowledged=false;tellRoute()}return;}
   if(!loaded){loadFrame(route);return;}
@@ -5690,7 +5719,7 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
  }
  document.getElementById('angelShare').addEventListener('click',shareLink);document.getElementById('angelShareHub').addEventListener('click',shareLink);
  const pt={"rushLabel":"JOGO 01 · ARCADE","rushTeaser":"Desvie, recolha asas e bata seu recorde.","rushPlay":"Jogar agora","rushMeta":"3 vidas · velocidade crescente","rushTileXP":"Até 120 Asas XP","rushNote":"Ranking global · pontos validados ao concluir a corrida","nav": "JOGOS", "desktopNav": "ANGEL CLUB · JOGOS", "newEntry": "Desafie seus conhecimentos sobre a Becky!", "entryPlay": "JOGAR", "newKicker": "DESAFIO DOS ANGELS", "newIntro": "Bora jogar, Angels? Teste seus reflexos, sua memória e seus conhecimentos.", "separate": "Abrir em tela cheia", "quizLabel":"JOGO 02 · QUIZ", "questTeaser":"Moda, música, séries e curiosidades.", "playQuiz":"Jogar agora", "quizXP":"Até 130 Asas XP", "memoryLabel": "JOGO 03 · MEMÓRIA", "memoryTeaser":"Encontre os pares de fotos da Becky.", "playMemory":"Jogar agora", "memoryXP":"Até 120 Asas XP", "comboCopy": "Complete os três jogos no mesmo dia.", "rankLink": "Ver ranking", "allGames": "Todos os jogos", "shareGame": "Compartilhar link", "rankShort":"Ranking", "shareShort":"Compartilhar", "fullShort":"Tela cheia","dailyTitle":"Desafio diário","dailyHubTitle":"Jogue e complete os desafios diários","nickTitle":"Qual é seu apelido, Angel?","nickText":"Um apelido para os três jogos e para o ranking.","nickGo":"Salvar e jogar", "shareHubLabel": "Compartilhar jogos", "loading": "Carregando o Angel Club…", "explore": "Explore também o Becky Database:", "exploreCalendar": "Calendário", "inviteTag": "DESAFIOS PARA OS ANGELS", "inviteDesc": "Angel Rush, Angel Quest e Becky Memory. Jogue e desafie seus recordes.", "warmLabel": "AQUECIMENTO", "warmKicker": "VALENDO SÓ A BRINCADEIRA...", "warmQuestion": "Em qual série a Becky estreou na TV?", "warmDefault": "Escolha uma resposta!", "warmFull": "Vamos para o desafio completo?", "warmMeta": "6 perguntas · até 130 Asas XP · ranking"},en={"rushLabel":"GAME 01 · ARCADE","rushTeaser":"Dodge, collect wings and beat your record.","rushPlay":"Play now","rushMeta":"3 lives · increasing speed","rushTileXP":"Up to 120 Wings XP","rushNote":"Global leaderboard · validated race score","nav": "GAMES", "desktopNav": "ANGEL CLUB · GAMES", "newEntry": "Test your Becky knowledge!", "entryPlay": "PLAY", "newKicker": "ANGELS CHALLENGE", "newIntro": "Ready to play, Angels? Test your reflexes, memory and Becky knowledge.", "separate": "Open full screen", "quizLabel":"GAME 02 · QUIZ", "questTeaser":"Fashion, music, series and trivia.", "playQuiz":"Play now", "quizXP":"Up to 130 Wings XP", "memoryLabel": "GAME 03 · MEMORY", "memoryTeaser": "Find the matching Becky photos.", "playMemory":"Play now", "memoryXP":"Up to 120 Wings XP", "comboCopy": "Complete all three games on the same day.", "rankLink": "View leaderboard", "allGames": "All games", "shareGame": "Share link", "rankShort":"Ranking", "shareShort":"Share", "fullShort":"Full screen","dailyTitle":"Daily challenge","dailyHubTitle":"Play and complete the daily challenges","nickTitle":"What’s your nickname, Angel?","nickText":"One nickname for all three games and the leaderboard.","nickGo":"Save and play", "shareHubLabel": "Share games", "loading": "Loading Angel Club…", "explore": "Explore Becky Database:", "exploreCalendar": "Calendar", "inviteTag": "CHALLENGES FOR ANGELS", "inviteDesc": "Angel Rush, Angel Quest and Becky Memory. Play and beat your records.", "warmLabel": "WARM-UP", "warmKicker": "JUST FOR FUN...", "warmQuestion": "Which series marked Becky's TV debut?", "warmDefault": "Choose an answer!", "warmFull": "Ready for the full challenge?", "warmMeta": "6 questions · up to 130 Wings XP · leaderboard"};
- function localize(){const lang=document.documentElement.lang==='en'?en:pt;for(const el of document.querySelectorAll('[data-angel-text]')){const t=lang[el.dataset.angelText];if(t&&el.textContent!==t)el.textContent=t}if(current==='rush'){full.href=rushPage+'?lang='+(document.documentElement.lang==='en'?'en':'pt')+(window.BDGameTest?'&modo=teste':'');updateFull();rushFrame.contentWindow?.postMessage({type:'rush-language',lang:document.documentElement.lang},location.origin)}else{frame.contentWindow?.postMessage({type:'angel-language',lang:document.documentElement.lang},location.origin);if(current!=='jogos'){full.href=gamePage+'?lang='+(document.documentElement.lang==='en'?'en':'pt')+(window.BDGameTest?'&modo=teste':'')+'#'+current;updateFull()}}const nick=document.getElementById("dailyName");nick.placeholder=document.documentElement.lang==="en"?"Your nickname":"Seu apelido";nick.setAttribute("aria-label",document.documentElement.lang==="en"?"Nickname":"Apelido");dailyUI();if(window.BDGameTest)document.querySelector(".rush-play-note").textContent=document.documentElement.lang==="en"?"Local test mode · outside the official leaderboard":"Modo teste local · fora do ranking oficial"}
+ function localize(){const lang=document.documentElement.lang==='en'?en:pt;for(const el of document.querySelectorAll('[data-angel-text]')){const t=lang[el.dataset.angelText];if(t&&el.textContent!==t)el.textContent=t}if(current==='rush'){full.href=rushPage+'?lang='+(document.documentElement.lang==='en'?'en':'pt')+(window.BDGameTest?'&modo=teste':'');updateFull();rushFrame.contentWindow?.postMessage({type:'rush-language',lang:document.documentElement.lang},location.origin)}else{frame.contentWindow?.postMessage({type:'angel-language',lang:document.documentElement.lang},location.origin);if(current!=='jogos'){full.href=gamePage+'?v=memory-cover-2&lang='+(document.documentElement.lang==='en'?'en':'pt')+(window.BDGameTest?'&modo=teste':'')+'#'+current;updateFull()}}const nick=document.getElementById("dailyName");nick.placeholder=document.documentElement.lang==="en"?"Your nickname":"Seu apelido";nick.setAttribute("aria-label",document.documentElement.lang==="en"?"Nickname":"Apelido");dailyUI();if(window.BDGameTest)document.querySelector(".rush-play-note").textContent=document.documentElement.lang==="en"?"Local test mode · outside the official leaderboard":"Modo teste local · fora do ranking oficial"}
  document.addEventListener('site-language-change',localize);document.querySelectorAll('.language-option').forEach(b=>b.addEventListener('click',()=>setTimeout(localize,100)));localize();sync();
 })();
 </script><script id="unspoken-world-script">

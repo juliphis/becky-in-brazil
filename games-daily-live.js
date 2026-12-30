@@ -85,7 +85,19 @@ function warmMemoryPhotos(){
  if(memoryPhotos.length)return;
  for(const [src] of MEMORY_DECK){const img=new Image();img.decoding="async";img.fetchPriority="low";img.src=src;memoryPhotos.push(img)}
 }
-function renderCard(b,card,open){const img=b.querySelector("img");img.src=open?card.pic[0]:"/becky-emblem-arcade.svg";img.alt=open?card.pic[1]:"";b.setAttribute("aria-label",open?card.pic[1]:L("Carta fechada"));b.classList.toggle("revealed",open)}
+// Embed the official wing emblem in concealed cards. No network/image dependency.
+const MEMORY_BACK="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI4MCA2NSA3MTUgNzE1IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPkJlY2t5IERhdGFiYXNlPC90aXRsZT4KICA8cGF0aCBmaWxsPSIjZjZhNmRhIiBkPSJNMzA1IDc2MEMzMTUgNjI4IDMyOSA0NzggNDEwIDM4NEM1MDcgMjc3IDYzNyAyNzIgNzk4IDI3MlYyMjJhMjAgMjAgMCAwIDEgNDAgMHY3M2MtMiA1MC01MSA2Ni0xNTcgOTBDNDkxIDQyOSAzNTkgNDk0IDMwNSA3NjBaIi8+CiAgPHBhdGggZmlsbD0iI2Y2YTZkYSIgZD0iTTg2MyAxNjlhMjAgMjAgMCAwIDEgNDAgMHYxMjJhMjAgMjAgMCAwIDEtNDAgMFoiLz4KICA8cGF0aCBmaWxsPSIjZjZhNmRhIiBkPSJNOTI4IDExMWEyMCAyMCAwIDAgMSA0MCAwdjEzOWMtMSAxOC0xOCA0MC00NCA2MyAyLTggNC0xOSA0LTI4WiIvPgogIDxwYXRoIGZpbGw9IiNmZGYwZTgiIGQ9Ik0zMDUgNzYwQzMzMyA2MzYgNDAzIDU0OCA1MDUgNDc4QzYyMSA0MTQgNzYzIDQwNSA4NTEgMzU5QzkyMCAzMjUgOTUxIDI4NSA5NjcgMjUyQzk1NSAzNTEgOTI4IDQyMCA4NTUgNDYzQzc2NCA1MTggNjU1IDUxMiA1NDAgNTM2QzQzMSA1NTcgMzQ0IDYzMCAzMDUgNzYwWiIvPgogIDxwYXRoIGZpbGw9IiNjOGE1ZTkiIGQ9Ik0zMDUgNzYwQzMyOSA2OTAgMzczIDYyMiA0NTggNTg1QzU4NiA1MjkgNzcwIDU1MiA4NzIgNDY2Qzg1MiA1NTQgNzY2IDYxNCA2NDggNjM1QzUzMiA2NTQgNDM0IDYyOCAzNjQgNjg2QzMzOSA3MDUgMzE5IDczMSAzMDUgNzYwWiIvPgo8L3N2Zz4K";
+const memoryFallbackColors=['#a36bc4','#d377a8','#7c8ecd','#a881c8','#ca8462','#6fa6a6'];
+function memoryPhotoFallback(key){
+ const color=memoryFallbackColors[key%memoryFallbackColors.length]||'#a36bc4';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125"><rect width="100" height="125" rx="8" fill="#251831"/><rect x="5" y="5" width="90" height="115" rx="6" fill="none" stroke="'+color+'" stroke-width="2"/><text x="50" y="56" text-anchor="middle" font-family="system-ui,sans-serif" font-size="45" font-weight="800" fill="'+color+'">'+(key+1)+'</text><text x="50" y="83" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#f2e3f5">BECKY</text></svg>';
+ return 'data:image/svg+xml,'+encodeURIComponent(svg);
+}
+function renderCard(b,card,open){
+ const img=b.querySelector("img");img.onerror=null;img.alt=open?card.pic[1]:"";
+ if(open){img.onerror=()=>{img.onerror=null;if(b.classList.contains("revealed"))img.src=memoryPhotoFallback(card.key)};img.src=card.pic[0]}else img.src=MEMORY_BACK;
+ b.setAttribute("aria-label",open?card.pic[1]:L("Carta fechada"));b.classList.toggle("revealed",open)
+}
 async function startMemory(){
  if(memoryBusy)return;
  memoryBusy=true;resetClock("memory");memoryStarted=false;turn++;first=null;moves=0;pairs=0;locked=true;lastMemoryXp=0;memoryRun=null;memorySequence=[];beginFastPromise=null;memoryFeedback("");
