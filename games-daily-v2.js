@@ -40,7 +40,7 @@ function refreshProfile(){
  text("dailyStatus",["rush","quest","memory"].filter(k=>d[k]).length+L(" de 3 jogos concluídos"));
  if(view==="ranking")renderRanking();refreshNext();
 }
-let rushRecordCache=null,rushRecordError=false,rushRecordRequest=null;
+let rushRecordCache=null,rushRecordError=false,rushRecordRequest=null,rushShareBusy=false;
 const rushEs={"Histórico · corrida concluída": "Historial · carrera completada", "Histórico · primeiros 5 min": "Historial · primeros 5 min", "Corrida completa": "Carrera completa", "Limite de 60 min": "Límite de 60 min", "RECORDE ANGEL RUSH": "RÉCORD ANGEL RUSH", "PONTOS": "PUNTOS", "Teste local · sem recorde oficial.": "Prueba local · sin récord oficial.", "Pontos brutos validados, separados das Asas XP. Corridas novas: até 60 min; histórico: até 5 min.": "Puntos brutos verificados, independientes de las Alas XP. Carreras nuevas: hasta 60 min; historial: hasta 5 min.", "Não foi possível carregar os recordes.": "No se pudieron cargar los récords.", "Nenhum recorde validado ainda.": "Todavía no hay récords verificados.", "Carregando…": "Cargando…", " · Você": " · Tú", "Validado": "Verificado", "Sua posição: ": "Tu posición: ", "pontos": "puntos", "PLACARES DO ANGEL CLUB": "CLASIFICACIONES DE ANGEL CLUB", "Escolha Asas XP ou os recordes do Rush.": "Elige Alas XP o los récords de Rush.", "Escolher placar": "Elegir clasificación", "🪽 Asas XP": "🪽 Alas XP", "🏆 Recordes do Rush": "🏆 Récords de Rush", "Recordes do Angel Rush": "Récords de Angel Rush", "Maior pontuação de uma corrida, de todos os tempos.": "Mayor puntuación de una carrera de todos los tiempos.", "Seu recorde": "Tu récord", "Como os recordes funcionam?": "¿Cómo funcionan los récords?", "Vale a maior pontuação de uma corrida validada, sem somar partidas. As Asas XP continuam separadas: até 120 XP por dia no Rush. Corridas novas podem durar até 60 minutos; corridas antigas têm até 5 minutos de histórico.": "Cuenta la mejor carrera verificada, sin sumar partidas. Las Alas XP siguen separadas: hasta 120 XP al día en Rush. Las carreras nuevas pueden durar hasta 60 minutos; las antiguas tienen hasta 5 minutos de historial.", "Jogar Angel Rush": "Jugar Angel Rush"};function rushCopy(pt,en){return window.gameLanguage?.()==="es"?rushEs[pt]||pt:window.gameEnglish()?en:pt}
 function renderRushRecords(){
  const list=$("rushRecordsList");if(!list)return;
@@ -49,7 +49,7 @@ function renderRushRecords(){
  $('rushRecordPlay').href='/'+(window.BDGameTest?'?modo=teste'+(window.gameLanguage?.()==='es'?'&lang=es':''):window.gameLanguage?.()==='es'?'?lang=es':'')+'#angel-rush';
  text('rushRecordsTitle','ANGEL');text('rushRecordsPoints',rushCopy('PONTOS','POINTS'));
  text('rushRecordsInfo',window.BDGameTest?rushCopy('Teste local · sem recorde oficial.','Local test · no official record.'):rushCopy('Pontos brutos validados, separados das Asas XP. Corridas novas: até 60 min; histórico: até 5 min.','Verified raw points, separate from Wings XP. New runs: up to 60 min; legacy: up to 5 min.'));
- list.replaceChildren();const rows=Array.isArray(rushRecordCache?.ranking)?rushRecordCache.ranking:[];
+ list.replaceChildren();const rows=Array.isArray(rushRecordCache?.ranking)?rushRecordCache.ranking:[];const shareButton=$("rushRecordShare"),card=window.AngelRushRankingCards,locale=window.gameLanguage?.()||"pt";if(shareButton&&card){shareButton.textContent=card.ui[locale].open;shareButton.disabled=rushShareBusy||!rows.length;}
  if(!rows.length){const li=document.createElement('li');li.className='muted';li.textContent=rushRecordError?rushCopy('Não foi possível carregar os recordes.','Could not load records.'):rushRecordCache?rushCopy('Nenhum recorde validado ainda.','No verified record yet.'):rushCopy('Carregando…','Loading…');list.append(li)}
  for(const r of rows){const li=document.createElement('li');li.className='rank-row'+(r.mine?' mine':'');const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small'),pts=document.createElement('b');name.textContent=r.place+'. '+r.name+(r.mine?rushCopy(' · Você',' · You'):'');details.textContent=(kinds[r.kind]||rushCopy('Validado','Verified'))+' · '+formatTime(r.ticks/60);pts.textContent=String(r.raw);info.append(name,details);li.append(info,pts);list.append(li)}
  const mine=rushRecordCache?.mine; $('rushPersonalBest').textContent=mine?String(mine.raw):rushRecordCache?'—':'…';const outside=mine&&!rows.some(r=>r.mine);$('rushRecordsMine').hidden=!outside;if(outside)text('rushRecordsMine',rushCopy('Sua posição: ','Your rank: ')+mine.place+' · '+mine.raw+' '+rushCopy('pontos','points'));
@@ -65,6 +65,14 @@ rankTabButtons.forEach((button,i)=>{
  button.addEventListener("keydown",event=>{const key=event.key,which=key==="Home"?0:key==="End"?1:["ArrowLeft","ArrowRight"].includes(key)?1-i:-1;if(which>=0){event.preventDefault();selectRankTab(which,true)}});
 });
 function loadRushRecords(){if(rushRecordRequest)return rushRecordRequest;rushRecordError=false;renderRushRecords();rushRecordRequest=Promise.resolve().then(()=>club.rushRecords()).then(data=>{if(!data||!Array.isArray(data.ranking))throw Error('Unexpected record list');rushRecordCache=data}).catch(()=>{rushRecordError=true}).finally(()=>{rushRecordRequest=null;if(view==='ranking')renderRushRecords()});return rushRecordRequest}
+$("rushRecordShare").addEventListener("click",async()=>{
+ if(rushShareBusy||!window.AngelRushRankingCards)return;
+ const button=$("rushRecordShare"),status=$("rushShareStatus"),card=window.AngelRushRankingCards,lang=()=>window.gameLanguage?.()||"pt";
+ rushShareBusy=true;button.disabled=true;status.hidden=false;status.textContent=card.ui[lang()].loading;
+ try{await loadRushRecords();if(rushRecordError||!rushRecordCache)throw Error("Records unavailable");if(view!=="ranking"||$("rushRankingPanel").hidden)return;card.open(card.fromRecords(rushRecordCache,lang(),!!window.BDGameTest));status.hidden=true;}
+ catch{status.textContent=card.ui[lang()].unavailable;}
+ finally{rushShareBusy=false;renderRushRecords();}
+});
 let rankShareBusy=false;
 function renderRanking(){
  renderRushRecords();const entries=club.rank();
