@@ -11,6 +11,32 @@
   function wing(ctx,x,y,size){ctx.save();ctx.translate(x,y);ctx.scale(size/715,size/715);ctx.translate(-280,-65);for(const [color,d] of paths){ctx.fillStyle=color;ctx.fill(new Path2D(d))}ctx.restore()}
   function rounded(ctx,x,y,w,h,r,fill,stroke,width=2){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
   function label(ctx,text,x,y,size,color,weight=700,align='center',max=920){ctx.font=weight+' '+size+'px '+titleFonts;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;let t=String(text);while(ctx.measureText(t).width>max&&t.length>3)t=t.slice(0,-2)+'…';ctx.fillText(t,x,y)}
+  function podium(ctx,i,y,own){
+   const fills=[['#ffe48a','#ffca69','#ffc5bb','#f5a6d7','#e7b4f6'],['#343d62','#2b2340','#35334e'],['#4e2835','#321f33','#3b2634']];
+   const lines=['#edb2af','#aaaee1','#a76274'];
+   const medal=['#493145','#e5dfff','#e6a7a4','#c6a6e9','#c6a6e9'];
+   if(i<3){
+    const g=ctx.createLinearGradient(86,y,994,y+76),stops=i===0?[0,.28,.59,.82,1]:[0,.7,1];fills[i].forEach((c,j)=>g.addColorStop(stops[j],c));
+    ctx.save();if(i===0){ctx.shadowColor='#e9a9c4a8';ctx.shadowBlur=10}
+    rounded(ctx,86,y,908,76,20,g,lines[i],own?3:2);ctx.restore();
+    return {rank:medal[i],ink:i===0?'#29182d':'#fff0fa',sub:i===0?'#50384a':'#d7c5e0',score:i===0?'#29182d':medal[i],badge:i===0?'#fef0d7b0':'#160f24'};
+   }
+   rounded(ctx,86,y,908,76,20,own?'#41284b':'#261d35',own?'#f3b0e1':'#765b87',own?3:2);
+   return {rank:medal[i],ink:'#fff0fa',sub:'#d7c5e0',score:medal[i],badge:'#160f24'};
+  }
+  // Small game-themed ornaments set away from the original header and labels.
+  function sparkle(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x+2,y-2,x+r,y);ctx.quadraticCurveTo(x+2,y+2,x,y+r);ctx.quadraticCurveTo(x-2,y+2,x-r,y);ctx.quadraticCurveTo(x-2,y-2,x,y-r);ctx.fill()}
+  function miniAngel(ctx,x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowBlur=10;ctx.shadowColor='#ffc8f1';let g=ctx.createLinearGradient(-24,-20,26,24);g.addColorStop(0,'#fff4f7');g.addColorStop(.5,'#ffb6dd');g.addColorStop(1,'#9d7ce7');ctx.fillStyle=g;for(const d of [-1,1]){ctx.save();ctx.scale(d,1);ctx.beginPath();ctx.moveTo(0,11);ctx.bezierCurveTo(-5,-9,-17,-28,-32,-30);ctx.bezierCurveTo(-30,-17,-25,-13,-19,-8);ctx.bezierCurveTo(-28,-13,-30,-13,-29,-8);ctx.bezierCurveTo(-26,5,-16,15,0,11);ctx.fill();ctx.restore()}ctx.shadowBlur=0;ctx.fillStyle='#ffdf92';ctx.beginPath();ctx.ellipse(0,-19,8,3,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff1fb';ctx.beginPath();ctx.ellipse(0,1,6,10,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+  function gameMotif(ctx){
+   ctx.save();
+   // Two narrow, soft speed trails under the racing angel (not the brand icon).
+   ctx.lineCap='round';
+   for(const [x,y1,y2,c] of [[102,273,295,'#be9bd7a0'],[119,282,305,'#ffb6dd82'],[139,272,294,'#ffdf928f']]){ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke()}
+   miniAngel(ctx,120,271,.95);
+   sparkle(ctx,162,255,6,'#f4b7e3');sparkle(ctx,91,247,5,'#ffd890');
+   ctx.save();ctx.translate(948,270);const g=ctx.createRadialGradient(0,0,4,0,0,37);g.addColorStop(0,'#ffd89044');g.addColorStop(1,'#ffd89000');ctx.fillStyle=g;ctx.fillRect(-37,-37,74,74);ctx.strokeStyle='#ffd890b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.stroke();miniAngel(ctx,0,4,.48);ctx.restore();
+   sparkle(ctx,916,241,6,'#ffe3a0');sparkle(ctx,979,291,5,'#f5b9e1');ctx.restore();
+  }
  const url='https://beckydatabase.com/#ranking-angels';
  const strings={
  pt:{rank:'RECORDES DO ANGEL RUSH',mine:'MINHA POSIÇÃO',xp:'PONTOS',breakdown:'RECORDE VALIDADO',bonus:'BÔNUS',demo:'PRÉVIA · SEM RECORDE OFICIAL',sample:'Exemplo',title:'Meu recorde no Angel Rush',download:'Baixar PNG',share:'Compartilhar',x:'Abrir no X',hint:'Dados de exemplo para avaliar o visual. Nada é publicado automaticamente.',ready:'Imagem pronta.',saved:'PNG salvo.',manual:'O texto abre no X. Anexe a imagem PNG baixada.',fallback:'PNG salvo. Anexe no seu aplicativo de preferência.',caption:(n,p,x)=>n+' · '+p+'º lugar nos recordes do Angel Rush, com '+x+' pontos!'},
@@ -78,13 +104,13 @@
   ctx.strokeStyle='#ab87bf77';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(83,173);ctx.lineTo(997,173);ctx.stroke();
   label(ctx,t.rank,540,223,45,'#fff4fc',900,'center',900);
   label(ctx,tt.top,540,276,26,'#ffd890',800);
-  const medal=['#ffdb93','#e3ecfa','#dfa67f','#c6a6e9','#c6a6e9'];
+  gameMotif(ctx);
   top.forEach((row,i)=>{
    const y=318+i*89, own=!!input.mine&&m.place===row.place;
-   rounded(ctx,86,y,908,76,20,own?'#41284b':i===0?'#392645':'#261d35',own?'#f3b0e1':i===0?'#e5bc79':'#765b87',own?3:2);
-   rounded(ctx,103,y+12,54,52,14,'#160f24',medal[i],2);label(ctx,'#'+row.place,130,y+39,25,medal[i],850);
-   label(ctx,row.name,182,y+24,31,'#fff0fa',750,'left',600);label(ctx,copyRecord[m.lang][row.kind]+' · '+duration(row.ticks),182,y+56,21,'#d7c5e0',600,'left',600);
-   label(ctx,fmt(row.total),970,y+40,39,medal[i],900,'right',210);
+   const colors=podium(ctx,i,y,own);
+   rounded(ctx,103,y+12,54,52,14,colors.badge,colors.rank,2);label(ctx,'#'+row.place,130,y+39,25,colors.rank,850);
+   label(ctx,row.name,182,y+24,31,colors.ink,750,'left',600);label(ctx,copyRecord[m.lang][row.kind]+' · '+duration(row.ticks),182,y+56,21,colors.sub,600,'left',600);
+   label(ctx,fmt(row.total),970,y+40,39,colors.score,900,'right',210);
   });
   rounded(ctx,86,780,908,102,24,'#3d2548','#eeb5e1',3);
   if(input.mine){

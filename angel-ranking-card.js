@@ -11,6 +11,31 @@
   function wing(ctx,x,y,size){ctx.save();ctx.translate(x,y);ctx.scale(size/715,size/715);ctx.translate(-280,-65);for(const [color,d] of paths){ctx.fillStyle=color;ctx.fill(new Path2D(d))}ctx.restore()}
   function rounded(ctx,x,y,w,h,r,fill,stroke,width=2){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
   function label(ctx,text,x,y,size,color,weight=700,align='center',max=920){ctx.font=weight+' '+size+'px '+titleFonts;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;let t=String(text);while(ctx.measureText(t).width>max&&t.length>3)t=t.slice(0,-2)+'…';ctx.fillText(t,x,y)}
+  function podium(ctx,i,y,own){
+   const fills=[['#ffe48a','#ffca69','#ffc5bb','#f5a6d7','#e7b4f6'],['#343d62','#2b2340','#35334e'],['#4e2835','#321f33','#3b2634']];
+   const lines=['#edb2af','#aaaee1','#a76274'];
+   const medal=['#493145','#e5dfff','#e6a7a4','#c6a6e9','#c6a6e9'];
+   if(i<3){
+    const g=ctx.createLinearGradient(86,y,994,y+76),stops=i===0?[0,.28,.59,.82,1]:[0,.7,1];fills[i].forEach((c,j)=>g.addColorStop(stops[j],c));
+    ctx.save();if(i===0){ctx.shadowColor='#e9a9c4a8';ctx.shadowBlur=10}
+    rounded(ctx,86,y,908,76,20,g,lines[i],own?3:2);ctx.restore();
+    return {rank:medal[i],ink:i===0?'#29182d':'#fff0fa',sub:i===0?'#50384a':'#d7c5e0',score:i===0?'#29182d':medal[i],badge:i===0?'#fef0d7b0':'#160f24'};
+   }
+   rounded(ctx,86,y,908,76,20,own?'#41284b':'#261d35',own?'#f3b0e1':'#765b87',own?3:2);
+   return {rank:medal[i],ink:'#fff0fa',sub:'#d7c5e0',score:medal[i],badge:'#160f24'};
+  }
+  // Small game-themed ornaments set away from the original header and labels.
+  function sparkle(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x+2,y-2,x+r,y);ctx.quadraticCurveTo(x+2,y+2,x,y+r);ctx.quadraticCurveTo(x-2,y+2,x-r,y);ctx.quadraticCurveTo(x-2,y-2,x,y-r);ctx.fill()}
+  function miniAngel(ctx,x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowBlur=10;ctx.shadowColor='#ffc8f1';let g=ctx.createLinearGradient(-24,-20,26,24);g.addColorStop(0,'#fff4f7');g.addColorStop(.5,'#ffb6dd');g.addColorStop(1,'#9d7ce7');ctx.fillStyle=g;for(const d of [-1,1]){ctx.save();ctx.scale(d,1);ctx.beginPath();ctx.moveTo(0,11);ctx.bezierCurveTo(-5,-9,-17,-28,-32,-30);ctx.bezierCurveTo(-30,-17,-25,-13,-19,-8);ctx.bezierCurveTo(-28,-13,-30,-13,-29,-8);ctx.bezierCurveTo(-26,5,-16,15,0,11);ctx.fill();ctx.restore()}ctx.shadowBlur=0;ctx.fillStyle='#ffdf92';ctx.beginPath();ctx.ellipse(0,-19,8,3,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff1fb';ctx.beginPath();ctx.ellipse(0,1,6,10,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+  function gameMotif(ctx){
+   ctx.save();
+   miniAngel(ctx,120,279,.65);
+   rounded(ctx,148,251,36,38,8,'#8070a92b','#d0c0f0aa',2);
+   label(ctx,'?',166,271,25,'#d8c5f6',800);
+   ctx.save();ctx.translate(201,272);ctx.rotate(-.15);rounded(ctx,-12,-19,28,38,5,'#352746','#f6a7d9b0',2);ctx.restore();
+   ctx.save();ctx.translate(216,275);ctx.rotate(.12);rounded(ctx,-12,-19,28,38,5,'#352746','#f6a7d9b0',2);label(ctx,'♥',2,0,17,'#f6a7d9',800);ctx.restore();
+   sparkle(ctx,939,272,9,'#f7b8e4');sparkle(ctx,959,253,5,'#dfc5f8');sparkle(ctx,917,286,5,'#ffd890');ctx.restore();
+  }
  const url='https://beckydatabase.com/#ranking-angels';
  const strings={
  pt:{rank:'RANKING DOS ANGELS',mine:'MINHA POSIÇÃO',xp:'ASAS XP',breakdown:'MINHAS ASAS XP',bonus:'BÔNUS',demo:'PRÉVIA · SEM XP OFICIAL',sample:'Exemplo',title:'Minha posição no Angel Club',download:'Baixar PNG',share:'Compartilhar',x:'Abrir no X',hint:'Dados de exemplo para avaliar o visual. Nada é publicado automaticamente.',ready:'Imagem pronta.',saved:'PNG salvo.',manual:'O texto abre no X. Anexe a imagem PNG baixada.',fallback:'PNG salvo. Anexe no seu aplicativo de preferência.',caption:(n,p,x)=>n+' · '+p+'º lugar no Ranking dos Angels, com '+x+' Asas XP!'},
@@ -76,13 +101,13 @@
   ctx.strokeStyle='#ab87bf77';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(83,173);ctx.lineTo(997,173);ctx.stroke();
   label(ctx,t.rank,540,223,45,'#fff4fc',900,'center',900);
   label(ctx,tt.top,540,276,26,'#ffd890',800);
-  const medal=['#ffdb93','#e3ecfa','#dfa67f','#c6a6e9','#c6a6e9'];
+  gameMotif(ctx);
   top.forEach((row,i)=>{
    const y=318+i*89, own=!!input.mine&&m.place===i+1;
-   rounded(ctx,86,y,908,76,20,own?'#41284b':i===0?'#392645':'#261d35',own?'#f3b0e1':i===0?'#e5bc79':'#765b87',own?3:2);
-   rounded(ctx,103,y+12,54,52,14,'#160f24',medal[i],2);label(ctx,'#'+(i+1),130,y+39,25,medal[i],850);
-   label(ctx,row.name,182,y+39,34,'#fff0fa',750,'left',625);
-   label(ctx,fmt(row.total),970,y+40,39,medal[i],900,'right',210);
+   const colors=podium(ctx,i,y,own);
+   rounded(ctx,103,y+12,54,52,14,colors.badge,colors.rank,2);label(ctx,'#'+(i+1),130,y+39,25,colors.rank,850);
+   label(ctx,row.name,182,y+39,34,colors.ink,750,'left',625);
+   label(ctx,fmt(row.total),970,y+40,39,colors.score,900,'right',210);
   });
   rounded(ctx,86,780,908,102,24,'#3d2548','#eeb5e1',3);
   if(input.mine){label(ctx,tt.mine+' · #'+fmt(m.place),111,806,23,'#f6c0ea',800,'left',630);label(ctx,m.name,111,847,34,'#fff0fa',850,'left',600);label(ctx,fmt(m.total)+' '+t.xp,970,832,37,'#ffd890',900,'right',315)}else{label(ctx,tt.call,540,832,38,'#ffd890',850,'center',850)}
