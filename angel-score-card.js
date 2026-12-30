@@ -23,7 +23,7 @@
   function label(ctx,text,x,y,size,color,weight=700,align='center',max=920){ctx.font=weight+' '+size+'px '+titleFonts;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;let t=String(text);while(ctx.measureText(t).width>max&&t.length>3)t=t.slice(0,-2)+'…';ctx.fillText(t,x,y)}
   function icon(ctx,g,x,y,c){
     ctx.save();ctx.translate(x,y);ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=5;ctx.lineJoin='round';
-    if(g==='rush'){ctx.rotate(-.08);for(const dx of [-32,0,32]){ctx.beginPath();ctx.moveTo(dx,-45);ctx.lineTo(dx,45);ctx.stroke()}wing(ctx,-39,-35,78)}
+    if(g==='rush'){ctx.rotate(-.08);wing(ctx,-39,-35,78)}
     else if(g==='memory'){ctx.rotate(-.18);rounded(ctx,-48,-35,60,83,9,'#30243f',c,4);ctx.rotate(.36);rounded(ctx,-12,-43,62,84,9,'#392743',c,4);wing(ctx,-2,-26,42)}
     else{rounded(ctx,-48,-48,96,96,22,'#30233d',c,5);label(ctx,'?',0,1,70,c,850)}
     ctx.restore()
