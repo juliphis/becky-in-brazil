@@ -49,7 +49,7 @@ function decoratePodium(row,place){
  const labels={pt:["Angel Master","Angel Elite","Angel em Ascensão"],en:["Angel Master","Angel Elite","Rising Angel"],es:["Angel Master","Angel Elite","Angel en Ascenso"]};
  row.dataset.podium=String(tier);
  const title=document.createElement("span");title.className="podium-title";
- title.textContent=(labels[lang]||labels.pt)[tier-1];row.append(title);
+ title.textContent=(labels[lang]||labels.pt)[tier-1];row.prepend(title);
 }
 function renderRushRecords(){
  const list=$("rushRecordsList");if(!list)return;
