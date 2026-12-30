@@ -37,7 +37,7 @@
    ctx.save();ctx.translate(948,270);const g=ctx.createRadialGradient(0,0,4,0,0,37);g.addColorStop(0,'#ffd89044');g.addColorStop(1,'#ffd89000');ctx.fillStyle=g;ctx.fillRect(-37,-37,74,74);ctx.strokeStyle='#ffd890b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.stroke();miniAngel(ctx,0,4,.48);ctx.restore();
    sparkle(ctx,916,241,6,'#ffe3a0');sparkle(ctx,979,291,5,'#f5b9e1');ctx.restore();
   }
- const url='https://beckydatabase.com/#ranking-angels';
+ const url='https://beckydatabase.com/?ranking=angels';
  const strings={
  pt:{rank:'RECORDES DO ANGEL RUSH',mine:'MINHA POSIÇÃO',xp:'PONTOS',breakdown:'RECORDE VALIDADO',bonus:'BÔNUS',demo:'PRÉVIA · SEM RECORDE OFICIAL',sample:'Exemplo',title:'Meu recorde no Angel Rush',download:'Baixar PNG',share:'Compartilhar',x:'Abrir no X',hint:'Dados de exemplo para avaliar o visual. Nada é publicado automaticamente.',ready:'Imagem pronta.',saved:'PNG salvo.',manual:'O texto abre no X. Anexe a imagem PNG baixada.',fallback:'PNG salvo. Anexe no seu aplicativo de preferência.',caption:(n,p,x)=>n+' · '+p+'º lugar nos recordes do Angel Rush, com '+x+' pontos!'},
  en:{rank:'ANGEL RUSH RECORDS',mine:'MY RANK',xp:'POINTS',breakdown:'VERIFIED RECORD',bonus:'BONUS',demo:'PREVIEW · NO OFFICIAL RECORD',sample:'Sample',title:'My Angel Rush record',download:'Download PNG',share:'Share',x:'Open on X',hint:'Sample data for visual review. Nothing is posted automatically.',ready:'Image ready.',saved:'PNG saved.',manual:'Your text opens on X. Attach the downloaded PNG.',fallback:'PNG saved. Attach it in your preferred app.',caption:(n,p,x)=>n+' · #'+p+' on the Angel Rush records with '+x+' points!'},
@@ -145,7 +145,7 @@
  }
  function caption(m,mode){
   const t=strings[m.lang],tt=topText[m.lang],prefix=m.test?({pt:'[Prévia] ',en:'[Preview] ',es:'[Prueba] '}[m.lang]):'';
-  return prefix+(mode==='individual'&&m.mine?t.caption(m.mine.name,number(m.mine.place,m.lang),number(m.mine.total,m.lang)):tt.caption)+' 🪽 #BeckyArmstrong '+url;
+  return prefix+(mode==='individual'&&m.mine?t.caption(m.mine.name,number(m.mine.place,m.lang),number(m.mine.total,m.lang)):tt.caption)+' 🪽\n\n'+url+'\n\n#BeckyArmstrong #beckysangels';
  }
  function save(file){const a=document.createElement('a'),href=URL.createObjectURL(file);a.href=href;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),15000)}
  const state={revision:0};

@@ -36,7 +36,7 @@
    ctx.save();ctx.translate(216,275);ctx.rotate(.12);rounded(ctx,-12,-19,28,38,5,'#352746','#f6a7d9b0',2);label(ctx,'♥',2,0,17,'#f6a7d9',800);ctx.restore();
    sparkle(ctx,939,272,9,'#f7b8e4');sparkle(ctx,959,253,5,'#dfc5f8');sparkle(ctx,917,286,5,'#ffd890');ctx.restore();
   }
- const url='https://beckydatabase.com/#ranking-angels';
+ const url='https://beckydatabase.com/?ranking=angels';
  const strings={
  pt:{rank:'RANKING DOS ANGELS',mine:'MINHA POSIÇÃO',xp:'ASAS XP',breakdown:'MINHAS ASAS XP',bonus:'BÔNUS',demo:'PRÉVIA · SEM XP OFICIAL',sample:'Exemplo',title:'Minha posição no Angel Club',download:'Baixar PNG',share:'Compartilhar',x:'Abrir no X',hint:'Dados de exemplo para avaliar o visual. Nada é publicado automaticamente.',ready:'Imagem pronta.',saved:'PNG salvo.',manual:'O texto abre no X. Anexe a imagem PNG baixada.',fallback:'PNG salvo. Anexe no seu aplicativo de preferência.',caption:(n,p,x)=>n+' · '+p+'º lugar no Ranking dos Angels, com '+x+' Asas XP!'},
  en:{rank:'ANGEL CLUB LEADERBOARD',mine:'MY RANK',xp:'WINGS XP',breakdown:'MY WINGS XP',bonus:'BONUS',demo:'PREVIEW · NO OFFICIAL XP',sample:'Sample',title:'My Angel Club rank',download:'Download PNG',share:'Share',x:'Open on X',hint:'Sample data for visual review. Nothing is posted automatically.',ready:'Image ready.',saved:'PNG saved.',manual:'Your text opens on X. Attach the downloaded PNG.',fallback:'PNG saved. Attach it in your preferred app.',caption:(n,p,x)=>n+' · #'+p+' on the Angel Club leaderboard with '+x+' Wings XP!'},
@@ -141,7 +141,7 @@
  }
  function caption(m,mode){
   const t=strings[m.lang],tt=topText[m.lang],prefix=m.test?({pt:'[Prévia] ',en:'[Preview] ',es:'[Prueba] '}[m.lang]):'';
-  return prefix+(mode==='individual'&&m.mine?t.caption(m.mine.name,number(m.mine.place,m.lang),number(m.mine.total,m.lang)):tt.caption)+' 🪽 #BeckyArmstrong '+url;
+  return prefix+(mode==='individual'&&m.mine?t.caption(m.mine.name,number(m.mine.place,m.lang),number(m.mine.total,m.lang)):tt.caption)+' 🪽\n\n'+url+'\n\n#BeckyArmstrong #beckysangels';
  }
  function save(file){const a=document.createElement('a'),href=URL.createObjectURL(file);a.href=href;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),15000)}
  const state={revision:0};
