@@ -127,7 +127,7 @@ function flip(b,card){
  else{locked=true;text("memoryStatus",L("Não foi dessa vez. Tente outro par!"));memoryFeedback("wrong");const token=turn;setTimeout(()=>{if(token!==turn)return;renderCard(prev.b,prev.card,false);renderCard(b,card,false);locked=false;text("memoryStatus",L("Escolha duas cartas."));memoryFeedback("")},650)}
 }
 $("resetMemory").onclick=startMemory;$("memoryReplay").onclick=startMemory;
-$("memoryShare").onclick=()=>share("Becky Memory",L("Conquistei ")+lastMemoryXp+L(" Asas XP no Becky Memory!"),"#memory");
+$("memoryShare").onclick=()=>{const x=resultCache.memory;if(!x)return;if(!window.AngelScoreCard){share("Becky Memory",L("Conquistei ")+lastMemoryXp+L(" Asas XP no Becky Memory!"),"#memory");return;}const p=club.current();AngelScoreCard.open({game:"memory",score:x.points,seconds:x.seconds,moves,nickname:p?.name||p?.nickname||"Angel",lang:document.documentElement.lang==="en"?"en":"pt",test:!!window.BDGameTest})};
 let questions=[],current=0,score=0,answered=false,lastQuestXp=0,questBusy=false,questRun=null,questMarks=[],streak=0,comboShown=false,questComboXp=0;
 function sparkle(id){const el=$(id);if(!el)return;el.classList.remove('xp-pop');void el.offsetWidth;el.classList.add('xp-pop')}
 function questProgress(){document.querySelectorAll('#questSteps span').forEach((el,i)=>{el.className=questMarks[i]||(i===current?'current':'');el.textContent=questMarks[i]==='correct'?'✓':questMarks[i]==='wrong'?'×':i+1})}
@@ -151,7 +151,7 @@ try{const r=await club.answer(questRun,choice.index);answered=true;score=r.score
 }
 function finishQuest(result){const xp=resultCopy("quest",result);lastQuestXp=xp.points;resultText("quest",xp);text("questRank",score===6?"ANGEL MASTER":score>=4?"GOLDEN ANGEL":score>=2?"RISING ANGEL":L("ANGEL EM TREINAMENTO"));text("questDetail",score+L(" de 6 respostas corretas.")+(xp.comboXp===10?L(" · +10 Asas XP de combo"):""));$("bar").style.width="100%";$("questionarea").hidden=true;$("questResult").hidden=false;refreshNext()}
 $("next").onclick=async()=>{if(!answered||questBusy||!questRun)return;questBusy=true;$("next").disabled=true;text("next",current===5?L("Calculando resultado…"):L("Carregando…"));try{const r=await club.next(questRun);if(r.result){score=r.score;finishQuest(r.result)}else{current++;questions.push(r.question);showQuestion()}}catch(e){text("feedback",e.message+L(" · Reinicie o desafio para continuar."))}finally{questBusy=false}};$("restart").onclick=startQuest;$("again").onclick=startQuest;
-$("questShare").onclick=()=>share("Angel Quest",L("Conquistei ")+lastQuestXp+L(" Asas XP no Angel Quest!"),"#quest");
+$("questShare").onclick=()=>{const x=resultCache.quest;if(!x)return;if(!window.AngelScoreCard){share("Angel Quest",L("Conquistei ")+lastQuestXp+L(" Asas XP no Angel Quest!"),"#quest");return;}const p=club.current();AngelScoreCard.open({game:"quest",score:x.points,seconds:x.seconds,correct:score,nickname:p?.name||p?.nickname||"Angel",lang:document.documentElement.lang==="en"?"en":"pt",test:!!window.BDGameTest})};
 $("memorySave").onclick=showProfile;$("questSave").onclick=showProfile;
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(clock[view])stopClock(view)}else if(view==="memory"&&memoryStarted&&pairs<6)startClock("memory");else if(view==="quest"&&!nickGate&&questions.length&&!answered&&!questBusy&&$("questResult").hidden)startClock("quest")});
 window.GameRounds={nextChallenge,formatTime};
