@@ -42,6 +42,15 @@ function refreshProfile(){
 }
 let rushRecordCache=null,rushRecordError=false,rushRecordRequest=null,rushShareBusy=false;
 const rushEs={"Histórico · corrida concluída": "Historial · carrera completada", "Histórico · primeiros 5 min": "Historial · primeros 5 min", "Corrida completa": "Carrera completa", "Limite de 60 min": "Límite de 60 min", "RECORDE ANGEL RUSH": "RÉCORD ANGEL RUSH", "PONTOS": "PUNTOS", "Teste local · sem recorde oficial.": "Prueba local · sin récord oficial.", "Pontos brutos validados, separados das Asas XP. Corridas novas: até 60 min; histórico: até 5 min.": "Puntos brutos verificados, independientes de las Alas XP. Carreras nuevas: hasta 60 min; historial: hasta 5 min.", "Não foi possível carregar os recordes.": "No se pudieron cargar los récords.", "Nenhum recorde validado ainda.": "Todavía no hay récords verificados.", "Carregando…": "Cargando…", " · Você": " · Tú", "Validado": "Verificado", "Sua posição: ": "Tu posición: ", "pontos": "puntos", "PLACARES DO ANGEL CLUB": "CLASIFICACIONES DE ANGEL CLUB", "Escolha Asas XP ou os recordes do Rush.": "Elige Alas XP o los récords de Rush.", "Escolher placar": "Elegir clasificación", "🪽 Asas XP": "🪽 Alas XP", "🏆 Recordes do Rush": "🏆 Récords de Rush", "Recordes do Angel Rush": "Récords de Angel Rush", "Maior pontuação de uma corrida, de todos os tempos.": "Mayor puntuación de una carrera de todos los tiempos.", "Seu recorde": "Tu récord", "Como os recordes funcionam?": "¿Cómo funcionan los récords?", "Vale a maior pontuação de uma corrida validada, sem somar partidas. As Asas XP continuam separadas: até 120 XP por dia no Rush. Corridas novas podem durar até 60 minutos; corridas antigas têm até 5 minutos de histórico.": "Cuenta la mejor carrera verificada, sin sumar partidas. Las Alas XP siguen separadas: hasta 120 XP al día en Rush. Las carreras nuevas pueden durar hasta 60 minutos; las antiguas tienen hasta 5 minutos de historial.", "Jogar Angel Rush": "Jugar Angel Rush"};function rushCopy(pt,en){return window.gameLanguage?.()==="es"?rushEs[pt]||pt:window.gameEnglish()?en:pt}
+// Os títulos acompanham a posição de cada placar, sem alterar pontuação.
+function decoratePodium(row,place){
+ const tier=Number(place),lang=window.gameLanguage?.()||"pt";
+ if(tier<1||tier>3||!Number.isInteger(tier))return;
+ const labels={pt:["Angel Master","Angel Elite","Angel em Ascensão"],en:["Angel Master","Angel Elite","Rising Angel"],es:["Angel Master","Angel Elite","Angel en Ascenso"]};
+ row.dataset.podium=String(tier);
+ const title=document.createElement("span");title.className="podium-title";
+ title.textContent=(labels[lang]||labels.pt)[tier-1];row.append(title);
+}
 function renderRushRecords(){
  const list=$("rushRecordsList");if(!list)return;
  const kinds={legacy_full:rushCopy('Histórico · corrida concluída','Legacy · completed run'),legacy_5min:rushCopy('Histórico · primeiros 5 min','Legacy · first 5 min'),full:rushCopy('Corrida completa','Full run'),cap:rushCopy('Limite de 60 min','60 min cap')};
@@ -51,7 +60,7 @@ function renderRushRecords(){
  text('rushRecordsInfo',window.BDGameTest?rushCopy('Teste local · sem recorde oficial.','Local test · no official record.'):rushCopy('Pontos brutos validados, separados das Asas XP. Corridas novas: até 60 min; histórico: até 5 min.','Verified raw points, separate from Wings XP. New runs: up to 60 min; legacy: up to 5 min.'));
  list.replaceChildren();const rows=Array.isArray(rushRecordCache?.ranking)?rushRecordCache.ranking:[];const shareButton=$("rushRecordShare"),card=window.AngelRushRankingCards,locale=window.gameLanguage?.()||"pt";if(shareButton&&card){shareButton.textContent=card.ui[locale].open;shareButton.disabled=rushShareBusy||!rows.length;}
  if(!rows.length){const li=document.createElement('li');li.className='muted';li.textContent=rushRecordError?rushCopy('Não foi possível carregar os recordes.','Could not load records.'):rushRecordCache?rushCopy('Nenhum recorde validado ainda.','No verified record yet.'):rushCopy('Carregando…','Loading…');list.append(li)}
- for(const r of rows){const li=document.createElement('li');li.className='rank-row'+(r.mine?' mine':'');const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small'),pts=document.createElement('b');name.textContent=r.place+'. '+r.name+(r.mine?rushCopy(' · Você',' · You'):'');details.textContent=(kinds[r.kind]||rushCopy('Validado','Verified'))+' · '+formatTime(r.ticks/60);pts.textContent=String(r.raw);info.append(name,details);li.append(info,pts);list.append(li)}
+ for(const r of rows){const li=document.createElement('li');li.className='rank-row'+(r.mine?' mine':'');const info=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small'),pts=document.createElement('b');name.textContent=r.place+'. '+r.name+(r.mine?rushCopy(' · Você',' · You'):'');details.textContent=(kinds[r.kind]||rushCopy('Validado','Verified'))+' · '+formatTime(r.ticks/60);pts.textContent=String(r.raw);info.append(name,details);li.append(info,pts);decoratePodium(li,r.place);list.append(li)}
  const mine=rushRecordCache?.mine; $('rushPersonalBest').textContent=mine?String(mine.raw):rushRecordCache?'—':'…';const outside=mine&&!rows.some(r=>r.mine);$('rushRecordsMine').hidden=!outside;if(outside)text('rushRecordsMine',rushCopy('Sua posição: ','Your rank: ')+mine.place+' · '+mine.raw+' '+rushCopy('pontos','points'));
 }
 const rankTabButtons=[$("xpTab"),$("rushTab")],rankTabPanels=[$("xpRankingPanel"),$("rushRankingPanel")];
@@ -80,7 +89,7 @@ function renderRanking(){
  const list=$("leaderboard");list.replaceChildren();
  if(!entries.length){const li=document.createElement("li");li.className="muted";li.textContent=L("Seu nome pode aparecer aqui. Comece um desafio!");list.append(li)}
  entries.forEach((r,i)=>{const li=document.createElement("li");li.className="rank-row"+(r.mine?" mine":"");const info=document.createElement("div"),name=document.createElement("strong"),details=document.createElement("small"),xp=document.createElement("b");
- name.textContent=(i+1)+". "+r.name+(r.mine?L(" · Você"):"");details.textContent="Rush: "+r.rush+" · Memory: "+r.memory+" · Quest: "+r.quest+L(" · Bônus: ")+r.bonus;xp.textContent=r.total;info.append(name,details);li.append(info,xp);list.append(li)});
+ name.textContent=(i+1)+". "+r.name+(r.mine?L(" · Você"):"");details.textContent="Rush: "+r.rush+" · Memory: "+r.memory+" · Quest: "+r.quest+L(" · Bônus: ")+r.bonus;xp.textContent=r.total;info.append(name,details);li.append(info,xp);decoratePodium(li,i+1);list.append(li)});
 }
 $("rankShare").addEventListener("click",async()=>{
  if(rankShareBusy||!window.AngelRankingCards)return;
