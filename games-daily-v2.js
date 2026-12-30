@@ -65,13 +65,23 @@ rankTabButtons.forEach((button,i)=>{
  button.addEventListener("keydown",event=>{const key=event.key,which=key==="Home"?0:key==="End"?1:["ArrowLeft","ArrowRight"].includes(key)?1-i:-1;if(which>=0){event.preventDefault();selectRankTab(which,true)}});
 });
 function loadRushRecords(){if(rushRecordRequest)return rushRecordRequest;rushRecordError=false;renderRushRecords();rushRecordRequest=Promise.resolve().then(()=>club.rushRecords()).then(data=>{if(!data||!Array.isArray(data.ranking))throw Error('Unexpected record list');rushRecordCache=data}).catch(()=>{rushRecordError=true}).finally(()=>{rushRecordRequest=null;if(view==='ranking')renderRushRecords()});return rushRecordRequest}
+let rankShareBusy=false;
 function renderRanking(){
  renderRushRecords();const entries=club.rank();
+ const shareButton=$("rankShare"),card=window.AngelRankingCards,locale=window.gameLanguage?.()||"pt";if(shareButton&&card){shareButton.textContent=card.ui[locale].open;shareButton.disabled=rankShareBusy||!entries.length;}
  const list=$("leaderboard");list.replaceChildren();
  if(!entries.length){const li=document.createElement("li");li.className="muted";li.textContent=L("Seu nome pode aparecer aqui. Comece um desafio!");list.append(li)}
  entries.forEach((r,i)=>{const li=document.createElement("li");li.className="rank-row"+(r.mine?" mine":"");const info=document.createElement("div"),name=document.createElement("strong"),details=document.createElement("small"),xp=document.createElement("b");
  name.textContent=(i+1)+". "+r.name+(r.mine?L(" · Você"):"");details.textContent="Rush: "+r.rush+" · Memory: "+r.memory+" · Quest: "+r.quest+L(" · Bônus: ")+r.bonus;xp.textContent=r.total;info.append(name,details);li.append(info,xp);list.append(li)});
 }
+$("rankShare").addEventListener("click",async()=>{
+ if(rankShareBusy||!window.AngelRankingCards)return;
+ const button=$("rankShare"),status=$("rankShareStatus"),card=window.AngelRankingCards,lang=()=>window.gameLanguage?.()||"pt";
+ rankShareBusy=true;button.disabled=true;status.hidden=false;status.textContent=card.ui[lang()].loading;
+ try{await club.refresh(true);if(view!=="ranking"||$("xpRankingPanel").hidden)return;const data=card.fromRows(club.rank(),lang(),!!window.BDGameTest);card.open(data);status.hidden=true;}
+ catch{status.textContent=card.ui[lang()].unavailable;}
+ finally{rankShareBusy=false;renderRanking();}
+});
 $("profileForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.currentTarget.querySelector("button");btn.disabled=true;try{await club.select($("nickname").value);text("profileError","");refreshProfile();if(nickGate){guestDecision=true;route()}for(const prefix of ["memory","quest"]){const save=$(prefix+"Save");if(!save.hidden){save.hidden=true;text(prefix+"Delta",L("Pontos registrados · Total: ")+club.getPoints().total+L(" Asas XP."));text(prefix+"Bonus",L("Seu apelido está salvo neste navegador."))}}refreshNext();}catch(err){text("profileError",err.message)}finally{btn.disabled=false}});
 function reconcileProfile(){if(nickGate&&club.current()){guestDecision=true;route()}else refreshProfile()}
 window.addEventListener("angelclubchange",reconcileProfile);
