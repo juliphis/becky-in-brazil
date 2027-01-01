@@ -65,7 +65,23 @@
 #powerTutorial .tap-icon{display:grid;place-items:center;margin:0 auto 2px;width:43px;height:43px;border-radius:50%;border:2px solid #ffdba0;font-size:23px;color:#ffb5d9;animation:tapCue .42s ease-out 2}
 @keyframes tapCue{0%{transform:scale(.9);box-shadow:0 0 0 0 #ffc5e1a0}100%{transform:scale(1);box-shadow:0 0 0 12px #ffc5e100}}
 @media(prefers-reduced-motion:reduce){#powerTutorial .tap-icon{animation:none}}
-.photo-banner[data-bubble="heal"]{background:#224b42;border-color:#7cdfb5;color:#d4ffe7}.photo-banner.warn{border-width:2px}.photo-banner[data-bubble="heal"] small{color:#d4ffe7}.photo-banner[data-bubble="heal"].warn,.photo-banner[data-bubble="heal"].spawn,.photo-banner[data-bubble="heal"].collected{border-color:#a5ffd6;box-shadow:0 0 12px #83efad80;background:#285b4e}.photo-banner[data-bubble="heal"] .photo-banner-portrait{border-color:#9affce}#life.healed{color:#b2ffdc;text-shadow:0 0 12px #67eeb2}</style></head>
+.photo-banner[data-bubble="heal"]{background:#224b42;border-color:#7cdfb5;color:#d4ffe7}.photo-banner.warn{border-width:2px}.photo-banner[data-bubble="heal"] small{color:#d4ffe7}.photo-banner[data-bubble="heal"].warn,.photo-banner[data-bubble="heal"].spawn,.photo-banner[data-bubble="heal"].collected{border-color:#a5ffd6;box-shadow:0 0 12px #83efad80;background:#285b4e}.photo-banner[data-bubble="heal"] .photo-banner-portrait{border-color:#9affce}#life.healed{color:#b2ffdc;text-shadow:0 0 12px #67eeb2}
+@media (max-width: 700px), (pointer: coarse) {
+html.rush-focus,html.rush-focus body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+html.rush-focus body{position:fixed;inset:0;width:100%;margin:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html.rush-focus main{height:100dvh;min-height:0;display:flex;flex-direction:column;gap:6px;padding:7px 10px max(7px,env(safe-area-inset-bottom));box-sizing:border-box}
+html.rush-focus main>*{flex:none}
+html.rush-focus .hud{gap:5px}
+html.rush-focus .stat{padding:5px 7px}
+html.rush-focus .phase{padding:2px 3px 0}
+html.rush-focus #track{flex:1 1 0;min-height:0}
+html.rush-focus #game{width:100%;height:100%;min-height:0}
+html.rush-focus .controls{gap:6px;touch-action:none}
+html.rush-focus .controls button{min-height:48px;touch-action:none}
+html.rush-focus #note{display:none}
+html.rush-focus #rushSaveStatus{min-height:1.4em}
+}
+</style></head>
 <body>
 <main><form id="rushNick" hidden><label for="rushNickname">Seu apelido para o desafio diário</label><input id="rushNickname" required minlength="2" maxlength="20" autocomplete="nickname"><button class="lang" type="submit">Salvar apelido</button><small id="rushNickError"></small></form>
 <header class="top"><div>BECKY DATABASE <span> / ANGEL CLUB</span></div><div class="top-actions"><button class="lang" id="sound" aria-label="Silenciar efeitos" aria-pressed="true">🔊</button><button class="lang" id="lang">EN</button></div></header>
@@ -100,7 +116,11 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'), ctx=canvas.getContext('2d');
-const rushEmbedded=window.parent!==window&&new URLSearchParams(location.search).get('embed')==='1';if(rushEmbedded)document.documentElement.classList.add('rush-embedded');function notifyRushPlaying(on){if(!rushEmbedded)return;document.body.classList.toggle('rush-fit',on);parent.postMessage({type:on?'rush-started':'rush-ended'},location.origin)}
+const rushEmbedded=window.parent!==window&&new URLSearchParams(location.search).get('embed')==='1';if(rushEmbedded)document.documentElement.classList.add('rush-embedded');function notifyRushPlaying(on){
+ document.documentElement.classList.toggle('rush-focus',on);
+ document.body.classList.toggle('rush-fit',on&&rushEmbedded);
+ if(rushEmbedded)parent.postMessage({type:on?'rush-started':'rush-ended'},location.origin);
+}
 const phases=[{name:'Here Right Now',top:'#1c103a',mid:'#2c174c',bottom:'#150d29',border:'#c68cff',glow:'#a66eff'},{name:'Skin',top:'#32172b',mid:'#512642',bottom:'#261126',border:'#f7a4ca',glow:'#e86caa'},{name:'Stuck in Between',top:'#14313b',mid:'#244253',bottom:'#10232b',border:'#8ad8da',glow:'#57c3dc'},{name:'Unsaid',top:'#1a2552',mid:'#25385b',bottom:'#11192e',border:'#a8b9ff',glow:'#8999f6'},{name:'Tonight',top:'#33223b',mid:'#4a3047',bottom:'#27172c',border:'#ffdf92',glow:'#ecc178'},{name:'Encore',top:'#311542',mid:'#4b265d',bottom:'#140c28',border:'#f1b0f4',glow:'#cf85ff'}];
 const phaseIndex=sec=>Math.min(5,Math.floor(sec/18));
 const W=420,H=580,PLAYER_Y=H-95, laneX=l=>W*(.18+.32*l), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -225,7 +245,7 @@ async function start(){
  }catch(e){$('rushNickError').textContent=e.message;sayRecovery(e.message);flash(e.message,3);if(!submission)recovery.release()}
 }
 function move(n){if(state==='running'||state==='countdown'){enableAudio();lane=clamp(n,0,2)}}
-function pause(){if(state!=='running'&&state!=='countdown')return;state='paused';accumulator=0;submission?.save();updateStage();updatePower();updateShield();show('pauseLayer');$('toast').classList.remove('show');$('recoverPause').hidden=false;$('recoverPause').textContent=recoveryMessage(submission?.snapshot())}
+function pause(){if(state!=='running'&&state!=='countdown')return;state='paused';accumulator=0;submission?.save();notifyRushPlaying(false);updateStage();updatePower();updateShield();show('pauseLayer');$('toast').classList.remove('show');$('recoverPause').hidden=false;$('recoverPause').textContent=recoveryMessage(submission?.snapshot())}
 function resume(){if(state!=='paused')return;if(!submission?.save()||!canAdvance()){sayRecovery(recoveryMessage(submission?.snapshot()));void submission?.retry();return}enableAudio();state=countdown>0?'countdown':'running';updateStage();updatePower();updateShield();last=0;show(null);notifyRushPlaying(true);canvas.focus({preventScroll:true})}
 function onReceipt(receipt){
  dailyResult=receipt.dailyResult||null;officialRecord=receipt.record||null;
@@ -346,12 +366,23 @@ function loop(now){const dt=last?Math.min(.1,(now-last)/1000):0;last=now;step(dt
 let startX=null,startY=null;
 canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||!['running','countdown'].includes(state))return;startX=e.clientX;startY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
 canvas.addEventListener('pointerup',e=>{if(!e.isPrimary||startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;startY=null;if(Math.abs(dx)>18){lastTap=null;move(lane+(dx>0?1:-1));return}if(Math.abs(dy)>22){lastTap=null;return}const rect=canvas.getBoundingClientRect(),target=clamp(Math.floor((e.clientX-rect.left)/rect.width*3),0,2),now=performance.now(),ready=state==='running'&&engine?.charge&&!firePending;move(target);if(ready&&lastTap&&lastTap.lane===target&&lastTap.type===e.pointerType&&now-lastTap.at<=310&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<=42){lastTap=null;fire();return}lastTap=ready?{at:now,lane:target,x:e.clientX,y:e.clientY,type:e.pointerType}:null;});
-canvas.addEventListener('pointercancel',()=>{startX=null;lastTap=null});
+canvas.addEventListener('pointercancel',()=>{startX=null;startY=null;lastTap=null});
+canvas.addEventListener('lostpointercapture',()=>{startX=null;startY=null});
 function updateRushNext(){if(!dailyResult||!officialRecord){$('rushNext').hidden=true;return;}const d=club.completedToday(),g=['memory','quest'].find(k=>!d[k])||'ranking',names={quest:'Angel Quest',memory:'Becky Memory',ranking:tx('ranking','leaderboard','ranking')},hashes={quest:'#angel-quest',memory:'#becky-memory',ranking:'#ranking-angels'};const a=$('rushNext');a.textContent=(g==='ranking'?tx('Ver meu ranking','See leaderboard','Ver mi ranking'):tx('Continuar desafio: ','Continue challenge: ','Continuar desafío: '))+(g==='ranking'?'':names[g]);a.href='/'+(lang==='es'?(window.BDGameTest?'?modo=teste&lang=es':'?lang=es'):(window.BDGameTest?'?modo=teste':''))+hashes[g];a.hidden=false;a.onclick=e=>{if(parent!==window){e.preventDefault();parent.postMessage({type:'daily-next',route:g},location.origin)}}}
 $('rushNick').hidden=true;void club.refresh(false).then(()=>{$('rushNick').hidden=!!club.current()}).catch(e=>{$('rushNickError').textContent=e.message});$('rushNick').onsubmit=async e=>{e.preventDefault();try{await club.select($('rushNickname').value);$('rushNick').hidden=true;start()}catch(err){$('rushNickError').textContent=err.message}};
 window.addEventListener('angelclubchange',()=>{if(club.current())$('rushNick').hidden=true});$('rushRetry').onclick=()=>void submission?.retry();window.addEventListener('online',()=>{if(!starting&&submission?.snapshot().waiting)void submission.retry()});
 window.addEventListener('pagehide',()=>{if(submission)submission.save();recovery.release()});window.addEventListener('pageshow',e=>{if(e.persisted&&submission&&!recovery.held())location.reload()});window.addEventListener('beforeunload',e=>{const r=submission?.snapshot();if(r&&!r.record&&!r.expired){submission.save();e.preventDefault();e.returnValue=''}});
-$('power').onclick=fire;$('sound').onclick=()=>{soundOn=!soundOn;if(soundOn)enableAudio();updateSound()};$('left').onclick=()=>move(lane-1);$('right').onclick=()=>move(lane+1);$('play').onclick=()=>start();$('again').onclick=()=>start();$('restart').onclick=()=>start();$('pause').onclick=()=>state==='paused'?resume():pause();$('resume').onclick=resume;$('lang').onclick=()=>{lang=({pt:'en',en:'es',es:'pt'})[lang];updateText()};
+$('power').onclick=fire;$('sound').onclick=()=>{soundOn=!soundOn;if(soundOn)enableAudio();updateSound()};for (const [id,delta] of [['left',-1],['right',1]]) {
+ const button=$(id);
+ button.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||!['running','countdown'].includes(state))return;
+  e.preventDefault();button.setPointerCapture?.(e.pointerId);move(lane+delta);
+ });
+ // Keyboard/assistive clicks remain supported. Pointer action was already handled.
+ button.addEventListener('click',e=>{if(e.detail===0)move(lane+delta)});
+}
+document.addEventListener('touchmove',e=>{if(document.documentElement.classList.contains('rush-focus')&&matchMedia('(max-width: 700px), (pointer: coarse)').matches&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(document.documentElement.classList.contains('rush-focus'))e.preventDefault()});$('play').onclick=()=>start();$('again').onclick=()=>start();$('restart').onclick=()=>start();$('pause').onclick=()=>state==='paused'?resume():pause();$('resume').onclick=resume;$('lang').onclick=()=>{lang=({pt:'en',en:'es',es:'pt'})[lang];updateText()};
 document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','Escape','f','F'].includes(e.key)&&['running','countdown','paused'].includes(state)){if(e.key===' '&&e.target instanceof HTMLButtonElement)return;e.preventDefault();if(e.key==='ArrowLeft')move(lane-1);if(e.key==='ArrowRight')move(lane+1);if(e.key.toLowerCase()==='f')fire();if(e.key===' '||e.key==='Escape')state==='paused'?resume():pause()}});
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==='rush-language'){lang=e.data.lang==='es'?'es':e.data.lang==='en'?'en':'pt';updateText()}if(e.data?.type==='rush-pause')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});window.addEventListener('blur',()=>{if(state==='running')pause()});
