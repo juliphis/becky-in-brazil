@@ -1538,6 +1538,91 @@
         .agenda-source-note a{color:var(--rosa);font-weight:700}
         @media(max-width:600px){.agenda-interactive{padding:14px 10px}.agenda-weekdays,.agenda-days{gap:3px}.agenda-weekdays span{font-size:9px}.agenda-day,.agenda-empty{min-height:66px}.agenda-day{font-size:11px;border-radius:7px;padding:5px 2px}.agenda-day-thumb{height:37px}.agenda-day-label{font-size:6px}.agenda-day-thumb .travel-symbol,.agenda-day-thumb .travel-flag{font-size:16px}.agenda-selected-event{gap:8px;padding:10px;align-items:center}.agenda-selected-mascots{width:88px;height:76px}.agenda-selected-icon{width:48px;flex-basis:48px;font-size:32px}.agenda-selected-date{font-size:21px}.agenda-selected-copy strong{font-size:12px}.agenda-selected-copy p{font-size:10px}}
 
+
+        /* Agenda: hierarquia visual e leitura compacta em sete colunas. */
+        .agenda-interactive .agenda-day{gap:4px;padding:7px 3px 6px;justify-content:flex-start}
+        .agenda-interactive .agenda-date-line{gap:3px;min-height:18px;font-size:14px;white-space:nowrap}
+        .agenda-interactive .agenda-date-flag{font-size:12px;line-height:1;flex:none;opacity:.9}
+        .agenda-interactive .agenda-day.has-event{color:var(--texto);border-color:rgba(231,166,216,.24)}
+        .agenda-interactive .agenda-day.agenda-show{border-color:rgba(242,204,115,.64);background:rgba(242,204,115,.055);color:var(--amarelo-claro)}
+        .agenda-interactive .agenda-day.agenda-show .agenda-day-label{color:var(--amarelo-claro);font-weight:800}
+        .agenda-interactive .agenda-day.agenda-travel{border-color:rgba(190,173,211,.19);background:rgba(255,255,255,.018);color:var(--texto)}
+        .agenda-interactive .agenda-day[aria-pressed=true]{border-color:var(--rosa);background:rgba(231,166,216,.18);color:var(--branco)}
+        .agenda-interactive .agenda-day-thumb.travel-route{background:transparent;gap:2px;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);max-width:66px;align-items:center;justify-items:center}
+        .agenda-interactive .agenda-day-thumb.travel-route .travel-flag{font-size:15px;line-height:1;filter:none}
+        .agenda-interactive .agenda-day-thumb.travel-route .travel-plane{font-size:12px;line-height:1;text-shadow:none;color:#c3aecf}
+        .agenda-interactive .agenda-day-label{font-size:10px;letter-spacing:0;text-transform:none;line-height:1.15}
+        .agenda-interactive .agenda-compact-label{display:none}
+        .agenda-interactive .agenda-full-label{font-size:10px;line-height:1.15;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--texto);font-weight:600}
+        .agenda-interactive .agenda-show .agenda-full-label{color:var(--amarelo-claro)}
+        .agenda-interactive .agenda-other .agenda-full-label{margin:auto 0}
+        .agenda-interactive .agenda-day-thumb.sleep img{opacity:.78;max-width:88%}
+        .agenda-interactive .agenda-day.agenda-other .agenda-day-label{margin:auto 0;font-weight:600}
+        .agenda-interactive .agenda-selected-copy p{font-size:12px;line-height:1.45}
+        .agenda-interactive .agenda-legend{line-height:1.4}
+        @media(max-width:600px){
+          .agenda-interactive{padding:12px 6px}
+          .agenda-interactive .agenda-weekdays,.agenda-interactive .agenda-days{gap:3px}
+          .agenda-interactive .agenda-day,.agenda-interactive .agenda-empty{min-height:74px}
+          .agenda-interactive .agenda-day{padding:5px 1px 4px;gap:3px}
+          .agenda-interactive .agenda-date-line{gap:2px;min-height:16px;font-size:12px}
+          .agenda-interactive .agenda-date-flag{font-size:9px}
+          .agenda-interactive .agenda-day-thumb{height:34px}
+          .agenda-interactive .agenda-day-thumb.travel-route{max-width:36px;gap:0}
+          .agenda-interactive .agenda-day-thumb.travel-route .travel-flag{font-size:clamp(8px,2.35vw,10px)}
+          .agenda-interactive .agenda-day-thumb.travel-route .travel-plane{font-size:9px}
+          .agenda-interactive .agenda-day-label{font-size:8px;line-height:1.2;letter-spacing:0}
+          .agenda-interactive .agenda-compact-label{display:block}
+          .agenda-interactive .agenda-full-label{display:none}
+          .agenda-interactive .agenda-selected-event{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;padding:12px}
+          .agenda-interactive .agenda-selected-date{grid-column:1;grid-row:1}
+          .agenda-interactive .agenda-selected-mascots,.agenda-interactive .agenda-selected-icon{grid-column:1;grid-row:2;max-width:70px}
+          .agenda-interactive .agenda-selected-icon.travel-selected-icon{min-width:0;width:70px;font-size:13px;letter-spacing:0}
+          .agenda-interactive .agenda-selected-copy{grid-column:2;grid-row:1/span 2}
+          .agenda-interactive .agenda-selected-copy p{font-size:11px}
+        }
+
+
+        /* Agenda: alternativa cronológica, sem remover o calendário visual. */
+        .agenda-interactive [hidden]{display:none!important}
+        .agenda-viewbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+        .agenda-view-switch{display:flex;gap:3px;padding:3px;border:1px solid rgba(231,166,216,.25);border-radius:10px;background:rgba(0,0,0,.14)}
+        .agenda-view-switch button{font:600 12px/1.2 Arial,sans-serif;border:1px solid transparent;border-radius:7px;padding:9px 15px;color:var(--texto);background:transparent;cursor:pointer}
+        .agenda-view-switch button[aria-pressed=true]{color:#24172e;background:#e7a6d8;border-color:#e7a6d8}
+        .agenda-view-hint{font-size:11px;color:var(--texto);opacity:.85}
+        .agenda-next-summary{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1px solid rgba(234,201,123,.28);border-radius:10px;background:rgba(234,201,123,.045)}
+        .agenda-next-summary .next-date{flex:none;min-width:39px;text-align:center;color:var(--amarelo-claro);font:bold 19px/1 Georgia,serif}
+        .agenda-next-summary .next-date small{display:block;font:700 9px/1.4 Arial,sans-serif}
+        .agenda-next-summary strong{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--amarelo-claro)}
+        .agenda-next-summary p{margin:3px 0 0;font-size:13px;color:var(--branco)}
+        .agenda-event-list{display:grid;gap:8px}
+        .agenda-list-heading{margin:8px 0 4px;color:var(--rosa);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.055em}
+        .agenda-list-row{display:grid;grid-template-columns:42px minmax(0,1fr) 60px;align-items:start;gap:12px;padding:13px;border:1px solid rgba(231,166,216,.20);border-radius:10px;background:rgba(255,255,255,.025)}
+        .agenda-list-row.is-show{border-color:rgba(242,204,115,.42);background:rgba(242,204,115,.045)}
+        .agenda-list-row.is-travel{border-color:rgba(190,173,211,.15)}
+        .agenda-list-row.is-past{opacity:.72}
+        .agenda-list-date{font:600 24px/1 Georgia,serif;color:var(--branco);text-align:center;border-right:1px solid rgba(231,166,216,.17);padding-right:8px}
+        .agenda-list-date small{display:block;font:700 10px/1.5 Arial,sans-serif;color:var(--texto);margin-top:3px}
+        .agenda-list-type{display:block;font-size:10px;letter-spacing:.045em;color:var(--rosa);font-weight:700;text-transform:uppercase;margin-bottom:4px}
+        .agenda-list-row.is-show .agenda-list-type,.agenda-list-row.is-show .agenda-list-date{color:var(--amarelo-claro)}
+        .agenda-list-copy strong{display:block;color:var(--branco);font-size:14px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+        .agenda-list-copy p{margin:5px 0 0;color:var(--texto);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+        .agenda-list-visual{height:56px;min-width:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--amarelo-claro)}
+        .agenda-list-visual img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+        .agenda-list-empty{padding:22px;text-align:center;color:var(--texto);font-size:13px;border:1px dashed rgba(231,166,216,.25);border-radius:10px}
+        @media(max-width:600px){
+          .agenda-viewbar{gap:7px;margin:0 0 10px}
+          .agenda-view-switch{width:100%;box-sizing:border-box}
+          .agenda-view-switch button{flex:1;min-width:0;font-size:13px;padding:9px 5px}
+          .agenda-view-hint{display:none}
+          .agenda-next-summary{padding:9px}
+          .agenda-list-row{grid-template-columns:35px minmax(0,1fr) 48px;gap:8px;padding:11px 7px}
+          .agenda-list-date{font-size:21px;padding-right:5px}
+          .agenda-list-visual{height:48px;font-size:12px}
+          .agenda-list-copy strong{font-size:13px}
+          .agenda-list-copy p{font-size:11px}
+        }
+
         /* ==================================
            14. RESPONSIVIDADE
         ================================== */
@@ -3373,21 +3458,26 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
 <button aria-label="Próximo mês" id="agendaNextMonth" type="button">›</button>
 </div>
 </div>
+<div class="agenda-viewbar">
+<div class="agenda-view-switch" role="group" aria-label="Visualização da agenda"><button id="agendaListMode" type="button" aria-pressed="true">Lista</button><button id="agendaGridMode" type="button" aria-pressed="false">Calendário</button></div>
+<span class="agenda-view-hint" id="agendaViewHint">Escolha como acompanhar os compromissos</span></div>
+<div class="agenda-next-summary" id="agendaNextSummary" hidden></div>
 <div aria-hidden="true" class="agenda-weekdays">
 <span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
 </div>
 <div aria-label="Dias do mês" class="agenda-days" id="agendaDays"></div>
+<div class="agenda-event-list" id="agendaEventList" aria-label="Compromissos do mês" hidden></div>
 <div aria-live="polite" class="agenda-selected-event">
 <img alt="Ilustração do compromisso selecionado" class="agenda-selected-mascots" id="agendaSelectedImage"/><span aria-hidden="true" class="agenda-selected-icon" hidden="" id="agendaSelectedIcon"></span>
-<div class="agenda-selected-date" id="agendaSelectedDate">12<small>DEZ</small></div>
+<div class="agenda-selected-date" id="agendaSelectedDate">2<small>JAN</small></div>
 <div class="agenda-selected-copy">
-<strong id="agendaEventTitle">Viagem — Taipei para Manila</strong>
-<p id="agendaEventDetails">Sábado · Deslocamento indicado na agenda oficial.</p>
-<span class="agenda-kind" id="agendaEventKind">VIAGEM</span>
+<strong id="agendaEventTitle">Sem compromisso divulgado</strong>
+<p id="agendaEventDetails">A agenda publicada não informa compromissos para esta data. 💤</p>
+<span class="agenda-kind" id="agendaEventKind">SEM AGENDA DIVULGADA</span>
 </div>
 </div>
 <div class="agenda-legend"><span>😴 Cachorrinhos: dias sem compromisso divulgado</span><span>As bandeiras indicam o país do compromisso ou destino da viagem.</span></div>
-<p class="agenda-source-note">
+<p class="agenda-source-note" id="agendaSourceNote">
                             Consulte a
                             <a href="https://x.com/beckyentofc/status/2121913683983094260" rel="noopener noreferrer" target="_blank">publicação original da equipe no X ↗</a>.
                         </p>
@@ -5043,6 +5133,13 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
         const shortMonthsEN=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
         const weekdaysEN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
         function english(){return document.documentElement.lang==="en";}
+        function spanish(){return document.documentElement.lang==="es";}
+        const monthsES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+        const shortMonthsES=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+        function localized(ev,field){if(!ev)return "";const lang=english()?"en":spanish()?"es":"pt";return ev[lang]?.[field]||translateAgendaText(ev[field]||"");}
+        const kinds={en:{"Gravação":"Recording","Trabalho":"Work","Viagem":"Travel","Evento":"Event","Show":"Show","Sem agenda divulgada":"No announced schedule"},es:{"Gravação":"Grabación","Trabalho":"Trabajo","Viagem":"Viaje","Evento":"Evento","Show":"Concierto","Sem agenda divulgada":"Sin agenda anunciada"}};
+        function localKind(v){return (kinds[english()?"en":spanish()?"es":"pt"]||{})[v]||translateAgendaText(v);}
+        function localText(pt,en,es){return english()?en:spanish()?es:pt;}
         function translateAgendaText(text){if(!english())return text;return text.replace(/Segunda-feira/g,"Monday").replace(/Terça-feira/g,"Tuesday").replace(/Quarta-feira/g,"Wednesday").replace(/Quinta-feira/g,"Thursday").replace(/Sexta-feira/g,"Friday").replace(/Sábado/g,"Saturday").replace(/Domingo/g,"Sunday").replace(/Sem compromisso divulgado/g,"No event announced").replace(/Nenhum compromisso cadastrado/g,"No event listed").replace(/A agenda publicada não informa compromissos para esta data\. 💤/g,"No events have been announced for this date. 💤").replace(/Esta data está fora do período da agenda publicada\./g,"This date is outside the published schedule period.").replace(/Horário não divulgado/g,"Time not announced").replace(/Shooting confidencial/g,"Confidential shoot").replace(/Evento confidencial/g,"Confidential event").replace(/Apresentação realizada/g,"Past performance").replace(/Próxima etapa/g,"Next stop").replace(/Turnê/g,"Tour").replace(/Trabalho/g,"Work").replace(/Música/g,"Music").replace(/Viagem/g,"Travel").replace(/Evento/g,"Event").replace(/Ensaio/g,"Rehearsal").replace(/Show/g,"Show").replace(/Exposição/g,"Exhibition").replace(/Sem agenda divulgada/g,"No announced schedule");}
         const art={
           characters:'assets/portal/agenda-personagens.webp',
@@ -5075,7 +5172,23 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
           "2026-12-12":{title:"Voo — Taipei para Manila",details:"Sábado · Voo de Taipei, Taiwan, para Manila, Filipinas.",category:"Viagem",kind:"Viagem",travel:true,fromFlag:"🇹🇼",toFlag:"🇵🇭",flag:"🇵🇭",short:"Taipei → Manila"},
           "2026-12-13":{title:"UNSPOKEN 1ST WORLD TOUR — Manila",details:"Domingo · Samsung Hall, Taguig · 17h (PST) / 16h (ICT), conforme a agenda publicada.",category:"Música",kind:"Show",short:"RUNAWAY CONCERT",flag:"🇵🇭",short:"UNSPOKEN — Manila"},
           "2026-12-14":{title:"Voo — Manila para Bangkok",details:"Segunda-feira · Voo de Manila, Filipinas, para Bangkok, Tailândia.",category:"Viagem",kind:"Viagem",travel:true,fromFlag:"🇵🇭",toFlag:"🇹🇭",flag:"🇹🇭",short:"Manila → Bangkok"},
-          "2027-01-24":{title:"UNSPOKEN 1ST WORLD TOUR — São Paulo",details:"Domingo · Teatro Renault, São Paulo · 20h.",category:"Música",kind:"Show",flag:"🇧🇷",short:"UNSPOKEN — São Paulo"},
+          "2027-01-04":{"title":"Gravação confidencial","details":"Segunda-feira · Horário não divulgado.","category":"Trabalho","kind":"Gravação","short":"GRAVAÇÃO","en":{"title":"Confidential recording","details":"Monday · Time not announced.","short":"RECORDING"},"es":{"title":"Grabación confidencial","details":"Lunes · Horario no anunciado.","short":"GRABACIÓN"}},
+          "2027-01-05":{"title":"Gravação confidencial","details":"Terça-feira · Horário não divulgado.","category":"Trabalho","kind":"Gravação","short":"GRAVAÇÃO","en":{"title":"Confidential recording","details":"Tuesday · Time not announced.","short":"RECORDING"},"es":{"title":"Grabación confidencial","details":"Martes · Horario no anunciado.","short":"GRABACIÓN"}},
+          "2027-01-07":{"title":"Shooting confidencial","details":"Quinta-feira · Horário não divulgado.","category":"Trabalho","kind":"Trabalho","short":"SHOOTING","en":{"title":"Confidential shoot","details":"Thursday · Time not announced.","short":"SHOOTING"},"es":{"title":"Sesión de fotos confidencial","details":"Jueves · Horario no anunciado.","short":"SHOOTING"}},
+          "2027-01-08":{"title":"Evento confidencial","details":"Sexta-feira · Horário não divulgado.","category":"Evento","kind":"Evento","short":"CONFIDENCIAL","en":{"title":"Confidential event","details":"Friday · Time not announced.","short":"CONFIDENTIAL"},"es":{"title":"Evento confidencial","details":"Viernes · Horario no anunciado.","short":"CONFIDENCIAL"}},
+          "2027-01-12":{"title":"Shooting confidencial","details":"Terça-feira · Horário não divulgado.","category":"Trabalho","kind":"Trabalho","short":"SHOOTING","en":{"title":"Confidential shoot","details":"Tuesday · Time not announced.","short":"SHOOTING"},"es":{"title":"Sesión de fotos confidencial","details":"Martes · Horario no anunciado.","short":"SHOOTING"}},
+          "2027-01-13":{"title":"Voo: Bangkok → Cidade do México","details":"Quarta-feira · Deslocamento de Bangkok para Cidade do México, conforme a agenda oficial.","category":"Viagem","kind":"Viagem","short":"Bangkok → Cidade do México","en":{"title":"Flight: Bangkok → Mexico City","details":"Wednesday · Travel from Bangkok to Mexico City, per the official schedule.","short":"Bangkok → Mexico City"},"es":{"title":"Vuelo: Bangkok → Ciudad de México","details":"Miércoles · Traslado de Bangkok a Ciudad de México, según la agenda oficial.","short":"Bangkok → Ciudad de México"},"travel":true,"fromFlag":"🇹🇭","toFlag":"🇲🇽","flag":"🇲🇽"},
+          "2027-01-15":{"title":"UNSPOKEN 1ST WORLD TOUR: Cidade do México","details":"Sexta-feira · Auditorio BB · 20h (local) / 09h do dia 16 (Tailândia) / 23h (Brasília).","category":"Música","kind":"Show","short":"UNSPOKEN · Cidade do México","en":{"title":"UNSPOKEN 1ST WORLD TOUR: Mexico City","details":"Friday · Auditorio BB · 20h (local time) / 09h on Jan 16 (Thailand) / 23h (Brasília).","short":"UNSPOKEN · Mexico City"},"es":{"title":"UNSPOKEN 1ST WORLD TOUR: Ciudad de México","details":"Viernes · Auditorio BB · 20h (hora local) / 09h del día 16 (Tailandia) / 23h (Brasilia).","short":"UNSPOKEN · Ciudad de México"},"flag":"🇲🇽"},
+          "2027-01-16":{"title":"Voo: Cidade do México → Guadalajara","details":"Sábado · Deslocamento de Cidade do México para Guadalajara, conforme a agenda oficial.","category":"Viagem","kind":"Viagem","short":"Cidade do México → Guadalajara","en":{"title":"Flight: Mexico City → Guadalajara","details":"Saturday · Travel from Mexico City to Guadalajara, per the official schedule.","short":"Mexico City → Guadalajara"},"es":{"title":"Vuelo: Ciudad de México → Guadalajara","details":"Sábado · Traslado de Ciudad de México a Guadalajara, según la agenda oficial.","short":"Ciudad de México → Guadalajara"},"travel":true,"fromFlag":"🇲🇽","toFlag":"🇲🇽","flag":"🇲🇽"},
+          "2027-01-17":{"title":"UNSPOKEN 1ST WORLD TOUR: Guadalajara","details":"Domingo · Teatro Moncayo · 18h (local) / 07h do dia 18 (Tailândia) / 21h (Brasília).","category":"Música","kind":"Show","short":"UNSPOKEN · Guadalajara","en":{"title":"UNSPOKEN 1ST WORLD TOUR: Guadalajara","details":"Sunday · Teatro Moncayo · 18h (local time) / 07h on Jan 18 (Thailand) / 21h (Brasília).","short":"UNSPOKEN · Guadalajara"},"es":{"title":"UNSPOKEN 1ST WORLD TOUR: Guadalajara","details":"Domingo · Teatro Moncayo · 18h (hora local) / 07h del día 18 (Tailandia) / 21h (Brasilia).","short":"UNSPOKEN · Guadalajara"},"flag":"🇲🇽"},
+          "2027-01-18":{"title":"Voo: Guadalajara → Lima","details":"Segunda-feira · Deslocamento de Guadalajara para Lima, conforme a agenda oficial.","category":"Viagem","kind":"Viagem","short":"Guadalajara → Lima","en":{"title":"Flight: Guadalajara → Lima","details":"Monday · Travel from Guadalajara to Lima, per the official schedule.","short":"Guadalajara → Lima"},"es":{"title":"Vuelo: Guadalajara → Lima","details":"Lunes · Traslado de Guadalajara a Lima, según la agenda oficial.","short":"Guadalajara → Lima"},"travel":true,"fromFlag":"🇲🇽","toFlag":"🇵🇪","flag":"🇵🇪"},
+          "2027-01-20":{"title":"UNSPOKEN 1ST WORLD TOUR: Lima","details":"Quarta-feira · Auditorio del Pentagonito · 19h (local) / 07h do dia 21 (Tailândia) / 21h (Brasília).","category":"Música","kind":"Show","short":"UNSPOKEN · Lima","en":{"title":"UNSPOKEN 1ST WORLD TOUR: Lima","details":"Wednesday · Auditorio del Pentagonito · 19h (local time) / 07h on Jan 21 (Thailand) / 21h (Brasília).","short":"UNSPOKEN · Lima"},"es":{"title":"UNSPOKEN 1ST WORLD TOUR: Lima","details":"Miércoles · Auditorio del Pentagonito · 19h (hora local) / 07h del día 21 (Tailandia) / 21h (Brasilia).","short":"UNSPOKEN · Lima"},"flag":"🇵🇪"},
+          "2027-01-21":{"title":"Voo: Lima → Santiago","details":"Quinta-feira · Deslocamento de Lima para Santiago, conforme a agenda oficial.","category":"Viagem","kind":"Viagem","short":"Lima → Santiago","en":{"title":"Flight: Lima → Santiago","details":"Thursday · Travel from Lima to Santiago, per the official schedule.","short":"Lima → Santiago"},"es":{"title":"Vuelo: Lima → Santiago","details":"Jueves · Traslado de Lima a Santiago, según la agenda oficial.","short":"Lima → Santiago"},"travel":true,"fromFlag":"🇵🇪","toFlag":"🇨🇱","flag":"🇨🇱"},
+          "2027-01-22":{"title":"UNSPOKEN 1ST WORLD TOUR: Santiago","details":"Sexta-feira · Teatro La Cúpula · 20h (local) / 06h do dia 23 (Tailândia) / 20h (Brasília).","category":"Música","kind":"Show","short":"UNSPOKEN · Santiago","en":{"title":"UNSPOKEN 1ST WORLD TOUR: Santiago","details":"Friday · Teatro La Cúpula · 20h (local time) / 06h on Jan 23 (Thailand) / 20h (Brasília).","short":"UNSPOKEN · Santiago"},"es":{"title":"UNSPOKEN 1ST WORLD TOUR: Santiago","details":"Viernes · Teatro La Cúpula · 20h (hora local) / 06h del día 23 (Tailandia) / 20h (Brasilia).","short":"UNSPOKEN · Santiago"},"flag":"🇨🇱"},
+          "2027-01-23":{"title":"Voo: Santiago → São Paulo","details":"Sábado · Deslocamento de Santiago para São Paulo, conforme a agenda oficial.","category":"Viagem","kind":"Viagem","short":"Santiago → São Paulo","en":{"title":"Flight: Santiago → São Paulo","details":"Saturday · Travel from Santiago to São Paulo, per the official schedule.","short":"Santiago → São Paulo"},"es":{"title":"Vuelo: Santiago → São Paulo","details":"Sábado · Traslado de Santiago a São Paulo, según la agenda oficial.","short":"Santiago → São Paulo"},"travel":true,"fromFlag":"🇨🇱","toFlag":"🇧🇷","flag":"🇧🇷"},
+          "2027-01-24":{"title":"UNSPOKEN 1ST WORLD TOUR: São Paulo","details":"Domingo · Teatro Renault · 20h (local) / 06h do dia 25 (Tailândia) / 20h (Brasília).","category":"Música","kind":"Show","short":"UNSPOKEN · São Paulo","en":{"title":"UNSPOKEN 1ST WORLD TOUR: São Paulo","details":"Sunday · Teatro Renault · 20h (local time) / 06h on Jan 25 (Thailand) / 20h (Brasília).","short":"UNSPOKEN · São Paulo"},"es":{"title":"UNSPOKEN 1ST WORLD TOUR: São Paulo","details":"Domingo · Teatro Renault · 20h (hora local) / 06h del día 25 (Tailandia) / 20h (Brasilia).","short":"UNSPOKEN · São Paulo"},"flag":"🇧🇷"},
+          "2027-01-25":{"title":"Voo: São Paulo → Bangkok","details":"Segunda-feira · Deslocamento de São Paulo para Bangkok, conforme a agenda oficial.","category":"Viagem","kind":"Viagem","short":"São Paulo → Bangkok","en":{"title":"Flight: São Paulo → Bangkok","details":"Monday · Travel from São Paulo to Bangkok, per the official schedule.","short":"São Paulo → Bangkok"},"es":{"title":"Vuelo: São Paulo → Bangkok","details":"Lunes · Traslado de São Paulo a Bangkok, según la agenda oficial.","short":"São Paulo → Bangkok"},"travel":true,"fromFlag":"🇧🇷","toFlag":"🇹🇭","flag":"🇹🇭"},
+          "2027-01-28":{"title":"Evento a anunciar","details":"Quinta-feira · Local e horário a confirmar.","category":"Evento","kind":"Evento","short":"EVENT TBA","en":{"title":"Event to be announced","details":"Thursday · Venue and time to be confirmed.","short":"EVENT TBA"},"es":{"title":"Evento por anunciar","details":"Jueves · Lugar y horario por confirmar.","short":"EVENT TBA"}},
           "2026-12-16":{title:"Shooting — Confidential",details:"Quarta-feira · Shooting confidencial · 8h30 às 18h (ICT), conforme a agenda publicada.",category:"Trabalho",kind:"Trabalho",short:"SHOOTING CONFIDENCIAL"},
           "2026-12-17":{title:"Shooting — Confidential",details:"Quinta-feira · Shooting confidencial · 8h30 às 18h (ICT), conforme a agenda publicada.",category:"Trabalho",kind:"Trabalho",short:"SHOOTING CONFIDENCIAL"},
           "2026-12-20":{title:"Shooting — Confidential",details:"Domingo · Shooting confidencial. Horário não divulgado.",category:"Trabalho",kind:"Trabalho",short:"SHOOTING CONFIDENCIAL"},
@@ -5084,8 +5197,9 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
           "2027-02-07":{title:"UNSPOKEN — Paris: Live with Classical Musicians",details:"Domingo · Paris, França · apresentação ao vivo com músicos clássicos. Horário e local específico não informados no cartaz.",category:"Música",kind:"Show",flag:"🇫🇷",short:"UNSPOKEN — PARIS"}
         };
         function isPublishedAgendaDate(dateKey){
-          return dateKey >= "2026-11-16" && dateKey <= "2026-12-31";
+          return dateKey >= "2026-11-16" && dateKey <= "2027-01-31";
         }
+        function countryFlag(ev,k){return ev.flag||(k.startsWith("2027-01")?"":"🇹🇭");}
         function visualFor(ev,dateKey){
           if(!ev){
             if(isPublishedAgendaDate(dateKey))return {src:art.dogs,label:"",kind:"Sem agenda divulgada",rest:true};
@@ -5094,10 +5208,10 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
           const title=(ev.title||"").toLowerCase();
           if(title.includes("tod’s")||title.includes("tods"))return {src:art.tods,label:"TOD’S",kind:"Moda",objectPosition:"center top"};
           if(title.includes("miu miu")||title.includes("miumiu"))return {src:art.miumiu,label:"MIU MIU",kind:"Moda",objectPosition:"center top"};
-          if(title.includes("shooting")||title.includes("gravação confidencial"))return {src:art.characters,label:"SHOOTING CONFIDENCIAL",kind:"Trabalho",character:true};
-          if(ev.travel)return {src:null,label:ev.short||ev.title,kind:"Viagem",travel:true,fromFlag:ev.fromFlag||"🇹🇭",toFlag:ev.toFlag||ev.flag||"🇹🇭"};
-          if(ev.category==="Música"||/concert|world tour|live final stage|becky’s birthday/.test(title))return {src:art.music,label:ev.short||ev.title,kind:ev.kind||"Show",objectPosition:"center 12%"};
-          return {src:null,label:ev.short||ev.title,kind:ev.kind||ev.category||"Evento",flag:ev.flag||"🇹🇭",icon:""};
+          if(title.includes("shooting")||title.includes("gravação confidencial"))return {src:art.characters,label:localized(ev,"short"),kind:ev.kind||"Trabalho",character:true};
+          if(ev.travel)return {src:null,label:localized(ev,"short")||localized(ev,"title"),kind:"Viagem",travel:true,fromFlag:ev.fromFlag||"🇹🇭",toFlag:ev.toFlag||ev.flag||"🇹🇭"};
+          if(ev.category==="Música"||/concert|world tour|live final stage|becky’s birthday/.test(title))return {src:art.music,label:localized(ev,"short")||localized(ev,"title"),kind:ev.kind||"Show",objectPosition:"center 12%"};
+          return {src:null,label:localized(ev,"short")||localized(ev,"title"),kind:ev.kind||ev.category||"Evento",flag:ev.flag||"🇹🇭",icon:""};
         }
         const todayLocal=new Date();
         let year=todayLocal.getFullYear(),month=todayLocal.getMonth(),selectedKey=key(year,month,todayLocal.getDate());
@@ -5105,54 +5219,111 @@ main > section[id], #inicio, #characters, #novidades { scroll-margin-top: 0 !imp
         function addThumb(parent,ev,dateKey){
           const v=visualFor(ev,dateKey);
           if(!ev && !v.rest)return;
+          const compactLabel=ev?(v.travel?localText("Voo","Flight","Vuelo"):ev.category==="Música"?localText("Show","Show","Show"):v.character?(ev.kind==="Gravação"?localText("Grav.","Rec.","Grab."):localText("Fotos","Shoot","Fotos")):v.kind==="Moda"?v.label:localText("Evento","Event","Evento")):"";
+
           if(v.src){
             const wrap=document.createElement("span");wrap.className="agenda-day-thumb"+(v.rest?" sleep":"")+(v.character?" character":"");
             const img=document.createElement("img");img.src=v.src;img.alt="";img.loading="lazy";
             if(v.objectPosition)img.style.objectPosition=v.objectPosition;
             if(v.fit)img.style.objectFit=v.fit;
             wrap.appendChild(img);parent.appendChild(wrap);
-            if(v.label){const label=document.createElement("span");label.className="agenda-day-label";label.textContent=v.label;parent.appendChild(label);}
+            if(v.label){const label=document.createElement("span");label.className="agenda-day-label";label.textContent=compactLabel;const full=document.createElement("span");full.className="agenda-full-label";full.textContent=v.label;label.className+=" agenda-compact-label";parent.appendChild(label);parent.appendChild(full);}
           }else if(v.travel){
             const wrap=document.createElement("span");wrap.className="agenda-day-thumb travel-route";
             const from=document.createElement("span");from.className="travel-flag";from.textContent=v.fromFlag;
             const plane=document.createElement("span");plane.className="travel-plane";plane.textContent="✈";plane.setAttribute("aria-hidden","true");
             const to=document.createElement("span");to.className="travel-flag";to.textContent=v.toFlag;
             wrap.append(from,plane,to);parent.appendChild(wrap);
-            const label=document.createElement("span");label.className="agenda-day-label";label.textContent=v.label;parent.appendChild(label);
+            const label=document.createElement("span");label.className="agenda-day-label";label.textContent=compactLabel;const full=document.createElement("span");full.className="agenda-full-label";full.textContent=v.label;label.className+=" agenda-compact-label";parent.appendChild(label);parent.appendChild(full);
           }else if(v.label){
-            const label=document.createElement("span");label.className="agenda-day-label";label.textContent=v.label;parent.appendChild(label);
+            const label=document.createElement("span");label.className="agenda-day-label";label.textContent=compactLabel;const full=document.createElement("span");full.className="agenda-full-label";full.textContent=v.label;label.className+=" agenda-compact-label";parent.appendChild(label);parent.appendChild(full);
           }
         }
         function selectDate(k,d,m){
           selectedKey=k;const ev=events[k],v=visualFor(ev,k);
-          selectedDate.innerHTML=String(d)+"<small>"+(english()?shortMonthsEN[m]:shortMonths[m])+"</small>";
-          eventTitle.textContent=translateAgendaText(ev?ev.title:(v.rest?"Sem compromisso divulgado":"Nenhum compromisso cadastrado"));
-          eventDetails.textContent=translateAgendaText(ev?ev.details:(v.rest?"A agenda publicada não informa compromissos para esta data. 💤":"Esta data está fora do período da agenda publicada."));
-          eventKind.textContent=translateAgendaText(v.kind||"");
+          selectedDate.innerHTML=String(d)+"<small>"+(english()?shortMonthsEN[m]:spanish()?shortMonthsES[m]:shortMonths[m])+"</small>";
+          eventTitle.textContent=ev?localized(ev,"title"):(v.rest?localText("Sem compromisso divulgado","No event announced","Sin compromiso anunciado"):localText("Nenhum compromisso cadastrado","No event listed","Ningún evento registrado"));
+          eventDetails.textContent=ev?localized(ev,"details"):(v.rest?localText("A agenda publicada não informa compromissos para esta data. 💤","No events have been announced for this date. 💤","No se han anunciado compromisos para esta fecha. 💤"):localText("Esta data está fora do período da agenda publicada.","This date is outside the published schedule period.","Esta fecha queda fuera del período de la agenda publicada."));
+          eventKind.textContent=localKind(v.kind||"");
           selectedImage.hidden=!v.src;selectedIcon.hidden=!!v.src;
-          selectedIcon.textContent=ev?(v.travel?(v.fromFlag+"  ✈  "+v.toFlag):(ev.flag||"🇹🇭")):"";
+          selectedIcon.textContent=ev?(v.travel?(v.fromFlag+"  ✈  "+v.toFlag):countryFlag(ev,k)):"";
           selectedIcon.classList.toggle("travel-selected-icon",!!v.travel);
           if(v.src){selectedImage.src=v.src;selectedImage.alt=ev?"Imagem ilustrativa: "+(v.label||ev.title):"Dois cachorrinhos dormindo juntos";}
           daysContainer.querySelectorAll(".agenda-day").forEach(b=>b.setAttribute("aria-pressed",b.dataset.date===selectedKey?"true":"false"));
         }
+
+        let viewMode="list";
+        const gridMode=document.getElementById("agendaGridMode"),listMode=document.getElementById("agendaListMode"),listEl=document.getElementById("agendaEventList"),nextSummary=document.getElementById("agendaNextSummary"),viewHint=document.getElementById("agendaViewHint");
+        function showMode(mode){
+          viewMode=mode;
+          if(!gridMode||!listMode||!listEl)return;
+          const list=mode==="list";
+          gridMode.setAttribute("aria-pressed",String(!list));listMode.setAttribute("aria-pressed",String(list));
+          const container=daysContainer.parentElement;
+          if(container)for(const el of container.querySelectorAll(".agenda-weekdays,.agenda-days,.agenda-selected-event,.agenda-legend"))el.hidden=list;
+          listEl.hidden=!list;
+        }
+        function renderList(){
+          if(!listEl||!nextSummary)return;
+          gridMode.textContent=localText("Calendário","Calendar","Calendario");
+          listMode.textContent=localText("Lista","List","Lista");
+          if(viewHint)viewHint.textContent=localText("Escolha como acompanhar os compromissos","Choose how to follow the schedule","Elige cómo seguir la agenda");
+          listEl.replaceChildren();nextSummary.replaceChildren();
+          const todayKey=key(todayLocal.getFullYear(),todayLocal.getMonth(),todayLocal.getDate()),prefix=key(year,month,1).slice(0,7);
+          const keys=Object.keys(events).filter(k=>k.startsWith(prefix)).sort(),next=keys.find(k=>k>=todayKey);
+          nextSummary.hidden=!next;
+          function el(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;}
+          if(next){
+            const date=el("span","next-date",String(Number(next.slice(-2))));date.appendChild(el("small","",english()?shortMonthsEN[month]:spanish()?shortMonthsES[month]:shortMonths[month]));
+            const copy=el("div");copy.appendChild(el("strong","",next===todayKey?localText("Hoje","Today","Hoy"):localText("Próximo compromisso","Next event","Próximo evento")));copy.appendChild(el("p","",localized(events[next],"title")));nextSummary.append(date,copy);
+          }
+          if(!keys.length){listEl.appendChild(el("p","agenda-list-empty",localText("Nenhum compromisso divulgado neste mês.","No events announced this month.","No hay eventos anunciados este mes.")));showMode(viewMode);return;}
+          let prior=null;
+          for(const k of [...keys.filter(k=>k>=todayKey),...keys.filter(k=>k<todayKey)]){
+            const past=k<todayKey,ev=events[k],v=visualFor(ev,k);
+            if(prior!==past){listEl.appendChild(el("h4","agenda-list-heading",past?localText("Compromissos anteriores","Past events","Eventos anteriores"):localText("Próximos compromissos","Upcoming events","Próximos eventos")));prior=past;}
+            const row=el("article","agenda-list-row"+(past?" is-past":"")+(ev.travel?" is-travel":ev.category==="Música"?" is-show":""));
+            const date=el("div","agenda-list-date",String(Number(k.slice(-2))));
+            const weekday=new Date(year,month,Number(k.slice(-2))).toLocaleDateString(english()?"en-US":spanish()?"es-ES":"pt-BR",{weekday:"short"});date.appendChild(el("small","",weekday.replace(".","").toUpperCase()));
+            const copy=el("div","agenda-list-copy");copy.appendChild(el("span","agenda-list-type",localKind(v.kind)+(ev.travel?"  "+v.fromFlag+" ✈ "+v.toFlag:countryFlag(ev,k)?"  "+countryFlag(ev,k):"")));
+            copy.appendChild(el("strong","",localized(ev,"title")));copy.appendChild(el("p","",localized(ev,"details")));
+            const visual=el("div","agenda-list-visual");
+            if(v.src){const img=el("img");img.src=v.src;img.alt="";img.loading="lazy";if(v.objectPosition)img.style.objectPosition=v.objectPosition;visual.appendChild(img);}
+            else visual.textContent=ev.travel?"✈":"";
+            row.append(date,copy,visual);listEl.appendChild(row);
+          }
+          showMode(viewMode);
+        }
+        if(gridMode&&listMode){gridMode.addEventListener("click",()=>showMode("grid"));listMode.addEventListener("click",()=>showMode("list"));}
         function render(){
-          monthTitle.innerHTML='<span class="agenda-month-name">'+(english()?monthsEN[month]:months[month])+'</span> <span class="agenda-month-year">'+year+'</span>';daysContainer.innerHTML="";
+          monthTitle.innerHTML='<span class="agenda-month-name">'+(english()?monthsEN[month]:spanish()?monthsES[month]:months[month])+'</span> <span class="agenda-month-year">'+year+'</span>';daysContainer.innerHTML="";
+          const labels=english()?["SUN","MON","TUE","WED","THU","FRI","SAT"]:spanish()?["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"]:["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+          document.querySelectorAll(".agenda-weekdays span").forEach((el,i)=>el.textContent=labels[i]);
+          const legend=document.querySelectorAll(".agenda-legend span");
+          if(legend.length===2){legend[0].textContent=localText("😴 Cachorrinhos: dias sem compromisso divulgado","😴 Puppies: days with no announced events","😴 Perritos: días sin compromisos anunciados");legend[1].textContent=localText("As bandeiras indicam o país do compromisso ou destino da viagem.","Flags indicate the event country or travel destination.","Las banderas indican el país del evento o el destino del viaje.");}
+          const note=document.getElementById("agendaSourceNote");
+          if(note){
+            const january=year===2027&&month===0;
+            note.replaceChildren(document.createTextNode(january?localText("Fonte: agenda de 1 a 31 de janeiro de 2027, Becky Entertainment. ","Source: January 1–31, 2027 schedule, Becky Entertainment. ","Fuente: agenda del 1 al 31 de enero de 2027, Becky Entertainment. "):localText("Consulte a ","See the ","Consulta la ")));
+            const a=document.createElement("a");a.href=january?"https://x.com/beckyentofc":"https://x.com/beckyentofc/status/2121913683983094260";a.target="_blank";a.rel="noopener noreferrer";a.textContent=january?localText("Perfil oficial da equipe no X ↗","Official team profile on X ↗","Perfil oficial del equipo en X ↗"):localText("publicação original da equipe no X ↗","original team post on X ↗","publicación original del equipo en X ↗");note.appendChild(a);
+          }
           const first=new Date(year,month,1).getDay(),total=new Date(year,month+1,0).getDate();
           for(let i=0;i<first;i++){const e=document.createElement("span");e.className="agenda-empty";e.setAttribute("aria-hidden","true");daysContainer.appendChild(e);}
           for(let d=1;d<=total;d++){
             const k=key(year,month,d),ev=events[k],b=document.createElement("button");
-            b.type="button";b.className="agenda-day"+(ev?" has-event":"");b.dataset.date=k;
-            b.setAttribute("aria-label",english()?(d+" "+monthsEN[month]+(ev?", "+translateAgendaText(ev.title):", no event listed")):(d+" de "+months[month]+(ev?", "+ev.title:", dia sem compromisso cadastrado")));
+            b.type="button";b.className="agenda-day"+(ev?" has-event"+(ev.travel?" agenda-travel":ev.category==="Música"?" agenda-show":visualFor(ev,k).src?"":" agenda-other"):"");b.dataset.date=k;
+            b.setAttribute("aria-label",localText(d+" de "+months[month],d+" "+monthsEN[month],d+" de "+monthsES[month])+(ev?", "+localized(ev,"title"):localText(", dia sem compromisso cadastrado",", no event listed",", sin compromiso anunciado")));
             b.setAttribute("aria-pressed",k===selectedKey?"true":"false");
             const dateLine=document.createElement("span");dateLine.className="agenda-date-line";
             const n=document.createElement("span");n.textContent=d;dateLine.appendChild(n);
-            if(ev){const f=document.createElement("span");f.className="agenda-date-flag";f.textContent=ev.flag||"🇹🇭";f.setAttribute("aria-label","País do compromisso");dateLine.appendChild(f);}
+            if(ev&&!ev.travel&&countryFlag(ev,k)){const f=document.createElement("span");f.className="agenda-date-flag";f.textContent=countryFlag(ev,k);f.setAttribute("aria-label","País do compromisso");dateLine.appendChild(f);}
             b.appendChild(dateLine);addThumb(b,ev,k);
-            if(ev)b.title=ev.title;
+            if(ev)b.title=localized(ev,"title");
             b.addEventListener("click",()=>selectDate(k,d,month));daysContainer.appendChild(b);
           }
           if(selectedKey.startsWith(year+"-"+String(month+1).padStart(2,"0")))selectDate(selectedKey,Number(selectedKey.slice(-2)),month);
           else selectDate(key(year,month,1),1,month);
+          renderList();
         }
         prevButton.addEventListener("click",()=>{month--;if(month<0){month=11;year--;}render();});
         nextButton.addEventListener("click",()=>{month++;if(month>11){month=0;year++;}render();});
